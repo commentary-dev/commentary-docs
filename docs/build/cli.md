@@ -5,18 +5,18 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
+updated: 2026-11-23
 appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.3.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.3.1** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.3.0 --help
-npm install --global @commentary-dev/cli@0.3.0
+npx @commentary-dev/cli@0.3.1 --help
+npm install --global @commentary-dev/cli@0.3.1
 commentary login
 ```
 

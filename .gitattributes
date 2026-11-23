@@ -1,0 +1,3 @@
+# Released contract inputs are verified byte for byte on every platform.
+docs/api/openapi.json text eol=lf
+docs/api/mcp-tools.md text eol=lf

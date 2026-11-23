@@ -11,18 +11,22 @@ package identity and executable hash.
 
 The checked-in snapshot is pinned to:
 
-- Package: `@commentary-dev/cli@0.3.0`
+- Package: `@commentary-dev/cli@0.3.1`
 - App baseline: `b2486cd5911817911a0b153ac444c8d695e91bf1`
-- npm tarball SHA-256: `8213004c10627d7fa2e57e60465133906664fa5b32171eb70d879fcf025f1d20`
-- Packaged `dist/index.js` SHA-256: `a379829d988fed621dc17431a1f42bbc7391a216d5f644eb85008181095ceb48`
-- Capture date: `2026-10-25`
+- npm tarball SHA-256: `d65f29dfa9d454154f261cfecb2445c0bf65c1b0b623888730ae94c44c38ed3f`
+- Packaged `dist/index.js` SHA-256: `17372e1d007805ab36fdd40ae00747ad5027934366a296061b3d4d7b078b5ff4`
+- Capture date: `2026-11-23`
+
+The 0.3.1 package has the same 288 recursive help snapshots as the archived
+0.3.0 reference. This refresh retains the verified application contract and
+does not introduce candidate SDK commands.
 
 From the commentary repository root, retrieve and unpack the exact package:
 
 ```powershell
 New-Item -ItemType Directory -Force .data\cli-release-audit | Out-Null
-npm pack @commentary-dev/cli@0.3.0 --pack-destination .data\cli-release-audit
-tar -xzf .data\cli-release-audit\commentary-dev-cli-0.3.0.tgz -C .data\cli-release-audit
+npm pack @commentary-dev/cli@0.3.1 --pack-destination .data\cli-release-audit
+tar -xzf .data\cli-release-audit\commentary-dev-cli-0.3.1.tgz -C .data\cli-release-audit
 npm install --prefix .data\cli-release-audit\package --omit=dev --ignore-scripts --no-audit --no-fund
 ```
 
@@ -33,7 +37,7 @@ root that contains `release-content.json` and `migration-ledger.csv`:
 Push-Location C:\code\commentary-docs
 node docs\scripts\capture-cli-help.mjs `
   --package-dir C:\code\commentary\.data\cli-release-audit\package `
-  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.3.0.tgz
+  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.3.1.tgz
 Pop-Location
 ```
 

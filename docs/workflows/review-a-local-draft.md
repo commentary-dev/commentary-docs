@@ -5,7 +5,7 @@ slug: workflows/review-a-local-draft
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
+updated: 2026-11-23
 appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
 order: 4
 ---
@@ -38,7 +38,7 @@ npx @commentary-dev/cli comments --format markdown --open
 
 Example artifact: `docs/spec.md` has a “Data retention” section and a reviewer asks for the deletion window and affected stores. After editing locally and syncing, the review shows the new current revision while the previous revision stays readable. The original thread remains available at its semantic anchor for follow-up.
 
-The CLI requires Node.js 22 or newer. Version 0.3.0 of `@commentary-dev/cli` is the published package used by these commands. See [CLI setup](../build/cli-draft-reviews.md).
+The CLI requires Node.js 22 or newer. Version 0.3.1 of `@commentary-dev/cli` is the published package used by these commands. See [CLI setup](../build/cli-draft-reviews.md).
 
 ## Close the loop
 

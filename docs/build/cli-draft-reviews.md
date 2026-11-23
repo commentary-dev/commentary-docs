@@ -5,26 +5,26 @@ slug: build/cli-draft-reviews
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
+updated: 2026-11-23
 appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
 order: 2
 ---
 
 
-Use the CLI when local files are the editing surface and reviewers need a shared hosted review. The published package is `@commentary-dev/cli` version **0.3.0**. Node.js **22 or newer** is required.
+Use the CLI when local files are the editing surface and reviewers need a shared hosted review. The published package is `@commentary-dev/cli` version **0.3.1**. Node.js **22 or newer** is required.
 
 ## Install and authenticate
 
 Try it without a global install:
 
 ```bash
-npx @commentary-dev/cli@0.3.0 --help
+npx @commentary-dev/cli@0.3.1 --help
 ```
 
 Or install it globally:
 
 ```bash
-npm install --global @commentary-dev/cli@0.3.0
+npm install --global @commentary-dev/cli@0.3.1
 commentary --help
 ```
 

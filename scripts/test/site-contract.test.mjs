@@ -29,6 +29,18 @@ test("publication is bounded, unique, and tied to a verified released app", () =
     else assert.ok(!f.publicPath.includes("/_releases/"));
   }
 });
+test("DOCS-002 packaged CLI guidance and help use the same released version", async () => {
+  const cli = baseline.packages["@commentary-dev/cli"];
+  assert.equal(manifest.packages["@commentary-dev/cli"], cli);
+  assert.ok(!manifest.packages["@commentary-dev/agent-sdk"]);
+  for (const slug of ["build/cli", "build/cli-draft-reviews", "reference/cli"]) {
+    const exportFile = manifest.files.find(file => file.publicPath === `/docs/${slug}.md`);
+    assert.ok(exportFile, slug);
+    const markdown = await fs.readFile(path.join(root, "dist", exportFile.path), "utf8");
+    assert.ok(markdown.includes(`@commentary-dev/cli@${cli}`), slug);
+  }
+});
+
 test("only release-reviewed authored pages become public", async () => {
   const publicRoutes = new Set(manifest.files.map((f) => f.publicPath));
   for (const file of await walk(path.join(root, "docs"))) {

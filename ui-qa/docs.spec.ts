@@ -6,6 +6,7 @@ const routes = [
   { path: '/docs/build/plugins/commentary-forms', name: 'forms-plugin' },
   { path: '/docs', name: 'home' },
   { path: '/docs/start', name: 'start' },
+  { path: '/docs/reference/cli', name: 'cli-reference' },
   { path: '/docs/workflows/review-a-local-draft', name: 'local-draft' },
   { path: '/docs/reference/api/add-review-participant', name: 'api-operation' },
 ];

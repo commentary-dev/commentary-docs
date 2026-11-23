@@ -6,7 +6,7 @@ section: reference
 contentType: reference
 published: true
 appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-10-25
+updated: 2026-11-23
 ---
 
 Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment.

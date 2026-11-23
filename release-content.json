@@ -39,7 +39,8 @@
       "sourceDocs": [
         "docs/commentary-cli.md",
         "docs/draft-reviews.md"
-      ]
+      ],
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/build/cli.md",
@@ -54,7 +55,8 @@
         "docs/commentary-cli.md",
         "docs/projects-quickstarts.md",
         "docs/tracker-portability.md"
-      ]
+      ],
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/build/developer-access.md",
@@ -563,13 +565,13 @@
       "section": "reference",
       "contentType": "reference",
       "title": "Commentary CLI reference",
-      "description": "Complete recursive command and option reference captured from the published Commentary CLI 0.3.0 binary.",
+      "description": "Complete recursive command and option reference captured from the published Commentary CLI 0.3.1 binary.",
       "published": true,
       "appBaselineSha": "b2486cd5911817911a0b153ac444c8d695e91bf1",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/draft-reviews.md",
@@ -583,7 +585,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/interactions.md",
@@ -597,7 +599,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/packages.md",
@@ -611,7 +613,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/projects-trackers.md",
@@ -625,7 +627,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/review-sessions-evidence.md",
@@ -639,7 +641,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/webhooks.md",
@@ -653,7 +655,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/cli/workspace-inbox.md",
@@ -667,7 +669,7 @@
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/reference/interactions.md",
@@ -1185,7 +1187,8 @@
       "sourceDocs": [
         "docs/commentary-cli.md",
         "docs/draft-reviews.md"
-      ]
+      ],
+      "updated": "2026-11-23"
     },
     {
       "path": "docs/workflows/review-a-pull-request.md",

@@ -6,12 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_NAME = "@commentary-dev/cli";
-const PACKAGE_VERSION = "0.3.0";
-const DIST_SHA256 = "a379829d988fed621dc17431a1f42bbc7391a216d5f644eb85008181095ceb48";
-const TARBALL_SHA256 = "8213004c10627d7fa2e57e60465133906664fa5b32171eb70d879fcf025f1d20";
+const PACKAGE_VERSION = "0.3.1";
+const DIST_SHA256 = "17372e1d007805ab36fdd40ae00747ad5027934366a296061b3d4d7b078b5ff4";
+const TARBALL_SHA256 = "d65f29dfa9d454154f261cfecb2445c0bf65c1b0b623888730ae94c44c38ed3f";
 const APP_BASELINE_SHA = "b2486cd5911817911a0b153ac444c8d695e91bf1";
 const SOURCE_DOC = "docs/commentary-cli.md";
-const RELEASE_DATE = "2026-10-25";
+const CAPTURE_DATE = "2026-11-23";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultOutputRoot = path.resolve(scriptDir, "../..");
 const runFile = promisify(execFile);
@@ -160,7 +160,7 @@ const hub = [
   "Root help output from the released executable:",
   fence(rootHelp),
 ].join("\n\n");
-pageItems.push({ path: "docs/reference/cli.md", slug: "reference/cli", section: "reference", contentType: "reference", title: "Commentary CLI reference", description: "Complete recursive command and option reference captured from the published Commentary CLI 0.3.0 binary.", body: hub });
+pageItems.push({ path: "docs/reference/cli.md", slug: "reference/cli", section: "reference", contentType: "reference", title: "Commentary CLI reference", description: `Complete recursive command and option reference captured from the published Commentary CLI ${PACKAGE_VERSION} binary.`, body: hub });
 for (const group of groups) {
   const familyEntries = group.commands.flatMap((family) => byFamily.get(family) || []);
   const body = [
@@ -194,7 +194,7 @@ for (const page of pageItems) {
     `contentType: ${page.contentType}`,
     "published: true",
     `appBaselineSha: ${APP_BASELINE_SHA}`,
-    `updated: ${RELEASE_DATE}`,
+    `updated: ${CAPTURE_DATE}`,
     "---",
     "",
     page.body,
@@ -203,7 +203,7 @@ for (const page of pageItems) {
   const outputPath = path.join(outputRoot, page.path);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, frontmatter, "utf8");
-  const entry = { path: page.path, slug: page.slug, section: page.section, contentType: page.contentType, title: page.title, description: page.description, published: true, appBaselineSha: APP_BASELINE_SHA, sourceDocs: [SOURCE_DOC], updated: RELEASE_DATE };
+  const entry = { path: page.path, slug: page.slug, section: page.section, contentType: page.contentType, title: page.title, description: page.description, published: true, appBaselineSha: APP_BASELINE_SHA, sourceDocs: [SOURCE_DOC], updated: CAPTURE_DATE };
   const existingIndex = manifest.entries.findIndex((candidate) => candidate.slug === page.slug);
   if (existingIndex >= 0) manifest.entries[existingIndex] = entry;
   else manifest.entries.push(entry);

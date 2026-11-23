@@ -5,7 +5,7 @@
   "verifiedAt": "2026-10-26T00:35:06Z",
   "evidence": "Successful production deployment: https://github.com/srulyt/commentary/actions/runs/40242509661; /api/health build.gitSha and Azure production web/worker immutable image digest matched the release target. Source audit from 4e7ac7718cfb098807ce32a01b8223f575ab7cf7 found no documented product behavior or API/MCP contract changes. Published npm versions and released skills tag verified independently.",
   "packages": {
-    "@commentary-dev/cli": "0.3.0",
+    "@commentary-dev/cli": "0.3.1",
     "@commentary-dev/review-sdk": "0.3.3",
     "@commentary-dev/forms-sdk": "0.1.0",
     "commentary-skills": "0.6.2"

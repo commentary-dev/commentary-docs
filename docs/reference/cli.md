@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.3.0 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.3.1 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
 appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-10-25
+updated: 2026-11-23
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.3.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.3.1` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `8213004c10627d7fa2e57e60465133906664fa5b32171eb70d879fcf025f1d20`; the packaged executable SHA-256 is `a379829d988fed621dc17431a1f42bbc7391a216d5f644eb85008181095ceb48`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `d65f29dfa9d454154f261cfecb2445c0bf65c1b0b623888730ae94c44c38ed3f`; the packaged executable SHA-256 is `17372e1d007805ab36fdd40ae00747ad5027934366a296061b3d4d7b078b5ff4`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 
