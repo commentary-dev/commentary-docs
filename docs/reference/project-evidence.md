@@ -1,15 +1,16 @@
 ---
-title: Project evidence and provenance
-description: Distinguish requirements, claims, supplied reports, independent observations, fulfillment, and human Decisions.
+title: Review evidence and provenance
+description: Read exact Review requirements, claims, supporting reports,
+  independent observations, and human Decisions.
 slug: reference/project-evidence
 section: reference
 contentType: reference
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 ---
 
-Project evidence keeps assertions, artifacts, verification, and acceptance as separate records. A Tracker is optional; a file existing does not mean a requirement is fulfilled.
+Open **Expectations & evidence** in the Review. It keeps the expected outcome, actor claims, evidence and any independent observation next to the exact Review version. Use the response record to confirm the human Decision for that material.
 
 | Record | Meaning |
 | --- | --- |

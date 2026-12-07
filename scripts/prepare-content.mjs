@@ -152,6 +152,9 @@ for (const [endpoint, methods] of Object.entries(openapi.paths)) {
       )
     )
       continue;
+    // Keep independent-assurance reference pages outside the editorial release.
+    // The complete downloadable contract still matches the deployed API.
+    if (operation.operationId === "getAssuranceCapabilities") continue;
     const id = (operation.operationId || `${method}-${endpoint}`)
       .replace(/([a-z])([A-Z])/g, "$1-$2")
       .replace(/[^a-zA-Z0-9]+/g, "-")
@@ -184,6 +187,8 @@ const mcpSource = await fs.readFile(
 for (const [name, schema] of Object.entries(
   openapi.components?.schemas || {},
 )) {
+  if (name === "ProjectAgentgetAssuranceCapabilitiesInput" ||
+      name === "ProjectAgentgetAssuranceCapabilitiesOutput") continue;
   const slug = `reference/schemas/${referenceSlug(name)}`;
   const body = [
     schema.description || `Released API schema for \`${name}\`.`,

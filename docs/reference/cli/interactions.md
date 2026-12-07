@@ -5,8 +5,8 @@ slug: reference/cli/interactions
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
 Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment.
@@ -134,28 +134,20 @@ Usage: commentary interaction [options] [command]
 Create, inspect, revise, cancel, and wait for durable Interactions.
 
 Options:
-  -h, --help                         display help for command
+  -h, --help                                       display help for command
 
 Commands:
-  create [options]                   Create an Interaction for an authorized
-                                     Resource.
-  get [options] <interaction-id>     Get one Interaction and its current strong
-                                     ETag.
-  list [options]                     List a deterministic cursor page of
-                                     Interactions.
-  revise [options] <interaction-id>  Create an immutable revision using the
-                                     current ETag.
-  cancel [options] <interaction-id>  Cancel an Interaction using the current
-                                     ETag.
-  wait [options] <interaction-id>    Poll until an Interaction reaches a
-                                     terminal state or the timeout expires.
-  update [options] <interaction-id>  Conditionally update a non-decision
-                                     lifecycle state.
-  messages                           Read conversation and send new agent
-                                     replies.
-  guidance                           Retrieve and acknowledge future guidance as
-                                     the creating agent.
-  help [command]                     display help for command
+  create [options]                                 Create an Interaction for an authorized Resource.
+  get [options] <interaction-id>                   Get one Interaction and its current strong ETag.
+  list [options]                                   List a deterministic cursor page of Interactions.
+  revise [options] <interaction-id>                Create an immutable revision using the current ETag.
+  cancel [options] <interaction-id>                Cancel an Interaction using the current ETag.
+  wait [options] <interaction-id>                  Poll until an Interaction reaches a terminal state or the timeout expires.
+  update [options] <interaction-id>                Conditionally update a non-decision lifecycle state.
+  remind [options] <interaction-id> <revision-id>  Remind the recipient about the current unanswered direct request.
+  messages                                         Read conversation and send new agent replies.
+  guidance                                         Retrieve and acknowledge future guidance as the creating agent.
+  help [command]                                   display help for command
 
 HTTP v1 only: the server owns validation, authorization, policy, and lifecycle rules.
 
@@ -322,6 +314,20 @@ Options:
   --correlation-id <id>    Request correlation id.
   --file <path>            Read the JSON request from a file.
   --stdin                  Read the JSON request from standard input.
+  --etag <etag>            Exact strong ETag from the previous read or mutation.
+  --idempotency-key <key>  Caller-generated retry key, at most 200 characters.
+  -h, --help               display help for command
+```
+
+### `commentary interaction remind --help`
+
+```text
+Usage: commentary interaction remind [options] <interaction-id> <revision-id>
+
+Remind the recipient about the current unanswered direct request.
+
+Options:
+  --correlation-id <id>    Request correlation id.
   --etag <etag>            Exact strong ETag from the previous read or mutation.
   --idempotency-key <key>  Caller-generated retry key, at most 200 characters.
   -h, --help               display help for command

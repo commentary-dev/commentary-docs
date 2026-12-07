@@ -5,8 +5,8 @@ slug: reference/cli/workspace-inbox
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
 Released command help for delegated workspace resources, queues, and Inbox operations.

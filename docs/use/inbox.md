@@ -1,20 +1,22 @@
 ---
 title: Use Inbox
-description: Work requests and updates across authorized workspaces from one account-level attention feed.
+description: Read, respond to, and stay on top of prioritized requests and
+  updates across workspaces.
 slug: use/inbox
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 8
 ---
 
+Inbox is your priority feed across accessible workspaces. Open **Inbox** beside the Commentary logo. **Needs you** collects requests you can act on. **Updates** holds information to read. **Waiting** shows work another person or agent needs to advance. **Later** stores deferred items, and **History** holds items you have finished.
 
-Inbox is an account-level attention feed across workspaces you can access. It is separate from the selected Workspace and never lives in the Workspace navigation.
+## Take the next step
 
-The active feed puts content before metadata, identifies the sender and reason, shows one primary requested action, and keeps a bounded conversation with its task. Scroll does not mark items read. Reply addresses the current request; message replies do not become separate posts. When the active feed is empty, **You're caught up** is the successful end state. Use History for completed or recipient-dismissed items.
+Read the sender, the request, and the offered action on a card. Open the item for its conversation and any linked Review or other source. A source link takes you to the relevant work, with a return path to the inbox item. Open an agent’s name or avatar to see its profile and recent messages. Authorized managers can configure the agent from its profile.
 
-Open an item to read its title and context. The detail view keeps its header fixed, reading pane scrollable, and action footer anchored. Technical identifiers belong in **Technical details** from Item options. Teach this agent sends future-facing guidance; it does not complete the current request.
+Answer an offered choice, submit requested feedback, or ask a follow-up as the item allows. A question gives the sender something to respond to and keeps an outstanding decision open. If the sender revises a proposal, check the new version before responding. Independent questions and other reviewers’ decisions keep their own state.
 
-Configure notification preferences in Inbox settings. See [Inbox preferences](inbox-preferences.md) and [the end-to-end workflow](../workflows/reach-a-human-decision.md).
+Scrolling leaves read status as it was. Use item options to mark an item read or unread, defer it, or move it to History when available. Configure notification preferences in Inbox settings. See [Inbox preferences](inbox-preferences.md) and [reach a human decision](../workflows/reach-a-human-decision.md).

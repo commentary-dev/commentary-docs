@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 ---
 
 Review packages use immutable manifests and content-addressed private assets. Use the generated HTTP and MCP operations for exact payload and precondition shapes; do not implement against guessed schemas.

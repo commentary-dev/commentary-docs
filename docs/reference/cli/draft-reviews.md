@@ -5,8 +5,8 @@ slug: reference/cli/draft-reviews
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
 Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.
@@ -43,17 +43,47 @@ Usage: commentary collaboration [options] [command]
 Read or configure collaboration on any review source.
 
 Options:
-  -h, --help           display help for command
+  -h, --help               display help for command
 
 Commands:
-  settings [options]   Use the shared review collaboration API.
-  configure [options]  Conditionally update Polls and Consensus settings.
-  decision [options]   Use the shared review collaboration API.
-  decide [options]     Use the shared review collaboration API.
-  polls [options]      Use the shared review collaboration API.
-  poll [options]       Use the shared review collaboration API.
-  gate [options]       Use the shared review collaboration API.
-  help [command]       display help for command
+  code-comments [options]  List review threads for an exact source path.
+  code-comment [options]   Create a review comment for an exact code range.
+  settings [options]       Use the shared review collaboration API.
+  configure [options]      Conditionally update Polls and Consensus settings.
+  decision [options]       Use the shared review collaboration API.
+  decide [options]         Use the shared review collaboration API.
+  polls [options]          Use the shared review collaboration API.
+  poll [options]           Use the shared review collaboration API.
+  gate [options]           Use the shared review collaboration API.
+  help [command]           display help for command
+```
+
+### `commentary collaboration code-comment --help`
+
+```text
+Usage: commentary collaboration code-comment [options]
+
+Create a review comment for an exact code range.
+
+Options:
+  --file <path>  Read review, filePath and optional code comment data from a
+                 JSON file.
+  --stdin        Read JSON from standard input.
+  -h, --help     display help for command
+```
+
+### `commentary collaboration code-comments --help`
+
+```text
+Usage: commentary collaboration code-comments [options]
+
+List review threads for an exact source path.
+
+Options:
+  --file <path>  Read review, filePath and optional code comment data from a
+                 JSON file.
+  --stdin        Read JSON from standard input.
+  -h, --help     display help for command
 ```
 
 ### `commentary collaboration configure --help`
@@ -431,7 +461,8 @@ Options:
   --consensus                   Enable Consensus on the new review.
   --description <description>   Optional review description shown in Commentary.
   --content-type <type>         Content type (choices: "auto", "markdown",
-                                "html", "plain_text", default: "auto")
+                                "html", "plain_text", "source_code", default:
+                                "auto")
   --watch                       Keep running and upload a new revision whenever
                                 tracked files change.
   --no-open                     Do not open the browser after creating the
@@ -600,7 +631,7 @@ Add files to the linked draft review and upload a new revision.
 Options:
   --message <summary>    Revision summary shown in Commentary.
   --content-type <type>  Content type (choices: "auto", "markdown", "html",
-                         "plain_text", default: "auto")
+                         "plain_text", "source_code", default: "auto")
   --include <glob>       Include glob for directory tracking. May be repeated.
   --exclude <glob>       Exclude glob for directory tracking. May be repeated.
   --dry-run              Print files that would be tracked without uploading a

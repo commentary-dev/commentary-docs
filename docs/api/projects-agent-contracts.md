@@ -1,28 +1,102 @@
 # Projects agent contracts v1
 
-The current implementation exposes 158 domain operations through HTTP v1, six MCP tools and Agent SDK 0.2.0. Check deployed paths/tools/capabilities: a scope or catalog entry alone grants neither availability nor authority. The legacy x-commentary-reserved-project-contract extension name remains compatibility metadata; these operations are implemented registrations.
+This catalog freezes Projects interfaces. CP-005 implements five private upload
+HTTP operations under `/api/v1/review-packages/uploads`; see the
+[upload contract](../engineering/package-uploads.md). CP-007 implements durable
+Projects lifecycle/associations and browser/public HTTP foundations; see
+[Project domain](../engineering/project-domain.md) for Agent versus human manager
+authority, strong parent ETags, persistent retry and independent linked-source
+access. CP-009/010 implement Tracker records/schema/query/view HTTP services.
+CP-014 implements immutable Draft-backed package publication, revision and private
+file download HTTP services; see [package publication](../engineering/review-packages.md).
+CP-033 activates six consolidated MCP tools and typed Agent SDK 0.2.0 methods
+for the implemented Session/source/evidence and other domain services. Check
+deployed discovery before use. See the [exact operation inventory](agent-capability-matrix.md)
+and [adapter/compatibility guide](../engineering/project-agent-parity.md).
 
-## Canonical contracts
+The [OpenAPI contract](openapi.json) publishes the schema catalog under
+`x-commentary-reserved-project-contract`, separately from implemented `paths`
+and MCP tool discovery. The catalog includes version `1`, a SHA-256 digest,
+strict input/output schemas, operation IDs, action families, required scopes,
+conditional headers, license keys and implementation owners. Unknown transport
+fields are rejected; domain services also enforce semantic validation and current
+authorization. Changes require a new reviewed digest and compatible fixtures.
 
-[OpenAPI JSON](openapi.json), [YAML](openapi.yaml), [HTTP reference](reference.md), [MCP schemas](mcp-tools.md), [contract snapshot](projects-agent-v1.json) and the [operation/action/SDK/CLI matrix](agent-capability-matrix.md) are copied from app canonical generation and checked byte-for-byte. Do not hand-edit generated artifacts. [Validated workflow fixtures](../examples/projects-workflows.json) include upload hashes and exact correction requests.
+## Frozen transport matrix
 
-| MCP tool | HTTP family | CLI | SDK group |
-| --- | --- | --- | --- |
-| commentary_projects | /api/v1/projects | project | projects |
-| commentary_trackers | /api/v1/trackers | tracker | trackers |
-| review_package | /api/v1/review-packages | package | reviewPackages |
-| project_review_session | /api/v1/project-review-sessions | review-session | projectReviews |
-| codebase_review | /api/v1/source-snapshots | source-snapshot | sourceSnapshots |
-| project_evidence | /api/v1/project-evidence | evidence | evidence |
+| Domain / MCP family | HTTP path family | CLI family | Browser | Renderer SDK |
+|---|---|---|---|---|
+| `commentary_projects` | `/api/v1/projects` | `project` | Lifecycle and associations | Granted context/navigation |
+| `commentary_trackers` | `/api/v1/trackers` | `tracker` | Schemas, records, eight native views, portability | Granted record/view operations |
+| `review_package` | `/api/v1/review-packages` | `package` | Upload/publication and rendered review | Safe resource navigation |
+| `project_review_session` | `/api/v1/project-review-sessions` | `review-session` | Exact manifests and rendered review | Safe review navigation |
+| `codebase_review` | `/api/v1/source-snapshots` | `source-snapshot` | Exact source exploration | Granted navigation |
+| `project_evidence` | `/api/v1/project-evidence` | `evidence` | Claims and independent receipts | Authorized summaries |
 
-MCP arguments are {action,input,etag?,idempotencyKey?}; input includes path identities and domain fields. SDK method names camel-case actions. Calls dispatch canonical HTTP handlers, retaining current scopes, workspace-bound grants, memberships/participation, independent Resource/source checks, entitlement, cancellation and durable receipts. Human management/Decisions, personal visits and renderer mounts retain browser authority. Existing native comment/Interaction services remain primary.
+All catalog operations now have canonical HTTP and MCP/SDK adapters. Core durable
+workflows are verified through all transports; native UI and renderer deployment
+retain their domain and final-convergence lanes. Existing review,
+comment and Interaction tooling remains authoritative. Only eligible humans
+create Decisions through the existing browser UI; agents request and read them.
 
-## Consent and retries
+## Consent and effective permission
 
-Separate read/write scopes use commentary.projects, trackers, review_packages, project_reviews and source_snapshots; evidence adds read/write/verify, and trackers adds writeback. Existing grants/default consent do not gain scopes. Git dispatch additionally needs current provider write authority; Azure writes fail unsupported_provider_write without dispatch. Free/usable Pro-preview keys remain server enforced.
+New explicit scopes are `commentary.projects.read/write`,
+`commentary.trackers.read/write/writeback`, `commentary.review_packages.read/write`,
+`commentary.project_reviews.read/write`, `commentary.source_snapshots.read/write`
+and `commentary.evidence.read/write/verify`. Each slash denotes separate scopes.
+Defaults, legacy token grants and the existing standard API/MCP preset retain
+their original permissions. New writes, writeback and verification are sensitive
+selections. No human Decision-write scope exists.
 
-Declared mutations require exact strong If-Match and Idempotency-Key. Missing preconditions fail 428, invalid/stale ETags fail 412, changed intent with the same key conflicts. Reuse original body/ETag/key after an indeterminate response; reconcile current state before new intent. Responses preserve the existing data/error/correlation envelopes. Optional replay headers can be absent; null/unknown must not be inferred false. Private errors expose no hidden metadata. Preserve actual server codes and CLI exits rather than translating from historical planning examples.
+Effective permission intersects scope, fixed workspace binding, current
+membership/agent grant, restricted participation, original Resource rights,
+current source access and entitlement. Project links confer no access. Discovery
+must filter unimplemented and denied operations without resource metadata.
+Consent, source authorization and Pro-preview notices are separate checks.
+Core agent access is Free (`projects.agent_api`, `trackers.agent_api`,
+`review_packages.agent_api`, `project_reviews.agent_api`). Advanced renderer,
+writeback and evidence features preserve no-billing preview usability and notices.
+GitHub writeback needs both tracker write and writeback plus current provider
+write authority. Azure write attempts return `unsupported_provider_write`.
 
-Literal resumable uploads support terminal-free clients; only CLI collects/watches directories. Event polling/SSE is bounded; cursor gaps demand current-state reconciliation. Human Decisions cannot be imported/created by any Agent operation. Tracker renderers use a separate credential-free host broker, never Agent tokens.
+## Conditional writes and errors
 
-See [quickstarts](../projects-quickstarts.md), [compatibility/recovery](../projects-compatibility.md), [Developer access](../developer-access.md) and [Tracker SDK isolation](../tracker-renderers.md). Provider, native harness and genuine human acceptance remain independently verified release boundaries.
+HTTP responses reuse the v1 `{ "data": ... }` envelope, `X-Correlation-Id`,
+strong `ETag` (`"resource-id:v1"`) and `Idempotency-Replayed`. Existing CLI JSON
+adds `ok`, `etag`, `correlationId` and `idempotencyReplayed`; errors retain
+`{ "ok": false, "error": { "code", "message", "exitCode", ... } }`.
+MCP maps logical input fields to action arguments and returns its normal
+structured-result wrapper. Large CLI payloads use files/stdin, with explicit
+ETag, idempotency and correlation options.
+
+Mutation schemas declare required `If-Match` and `Idempotency-Key`. Missing
+preconditions fail `428`; weak/wildcard/multiple/stale ETags fail `412`.
+Retrying the same scoped intent must replay the durable original result;
+reusing a key for a different payload/version conflicts. Domain services must
+persist the intent/result and Activity fact transactionally; contract hashing
+alone supplies no durable idempotency.
+
+Errors use `{ "error": { "version": "1", "code", "message",
+"correlationId", "retryable", "details"? } }`. Only validation/schema failures
+carry field diagnostics. Authorization errors reveal no hidden resources.
+The catalog fixes invalid payload, authorization, not found, conflict/stale,
+source unavailable, unsupported provider, limit and retryable categories.
+Preserve CLI exits: auth/permission `3`, network `4`, generic API `5`, stale
+`7`, validation/not-found/conflict `8`, server `9`, negative terminal `10`,
+timeout `124`, interruption `130`. Existing API error codes are unchanged.
+
+## Uploads, versions and asynchronous clients
+
+HTTP/MCP reserve upload handles, status and bounded base64 chunk transfer for
+clients without filesystem access (4 MiB decoded chunk ceiling). Only CLI owns
+directory collection, local hashes, packaging and watch. MCP cannot read local
+files or start a persistent agent. Server transfer handlers additionally validate
+actual bytes/checksums, actor/resource bindings and expiry before publication.
+
+Clients negotiate supported contract versions; no common version returns
+`contract_version_unsupported`, never a silent downgrade. Renderer protocol
+`commentary-tracker-v1` uses an authorized host broker with no app credentials,
+human Decision or direct provider-write operations. Existing durable Interactions
+remain usable between calls. Cursor polling, bounded waits and webhook
+reconnection are supplied by the later event task, not by persistent MCP calls.

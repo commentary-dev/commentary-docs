@@ -5,8 +5,8 @@ slug: workflows/reach-a-human-decision
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 7
 ---
 
@@ -41,4 +41,4 @@ Re-read the gate after the content changes. A later revision can make earlier de
 
 The review history shows who expressed a stance, who made the decision, what exact revision applied it, and whether the discussion or human approval is complete. If the review changes while a decision is underway, refresh the current gate and resolve against the new revision. Do not replay stale intent; clients should use conditional versions and stable operation keys.
 
-If a feature is turned off, participation freezes while history remains readable. Re-enabling evaluates current content and requires re-reading the decision state. Continue to [project evidence and acceptance](project-tracker-acceptance.md) when the review belongs to a larger initiative.
+If a feature is turned off, participation freezes while history remains readable. Re-enabling evaluates current content and requires re-reading the decision state. Continue to [project coordination and acceptance](project-tracker-acceptance.md) when the review belongs to a larger initiative.

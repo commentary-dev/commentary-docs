@@ -5,13 +5,13 @@ slug: build/agent-skills
 section: build
 contentType: guide
 published: true
-updated: 2026-10-26
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 10
 ---
 
 
-This guide covers the published [commentary-skills v0.6.2 release](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.6.2), at source commit `6903701f26de9076dc47823adca92037be3edd1e`. Its portable skills guide compatible agents through authorized Commentary workflows. A skill is instruction content, not an access grant, API token, human decision, or provider permission.
+This guide covers the published [commentary-skills v0.7.0 release](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.7.0), at source commit `e1292847f8d9f2c0f5d37f603117ad4f63ac7ec9`. Its portable skills guide compatible agents through authorized Commentary workflows. A skill is instruction content, not an access grant, API token, human decision, or provider permission.
 
 ## Choose a plugin or a skill
 
@@ -24,16 +24,16 @@ Keep using the individual pages below when you know the task you need. Every ski
 For a supported agent, use the npx installer to download a complete skill without cloning the repository:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-draft-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-draft-review
 ```
 
 Use Node.js 22.20 or newer and follow the prompts to select your agent and scope. Native [Claude Code and GitHub Copilot plugin installs](plugins.md#choose-an-installation-method) add the whole bundle. GitHub CLI and Microsoft Copilot Cowork installation are also covered there.
 
-For manual installation, download the published [v0.6.2 source](https://github.com/commentary-dev/commentary-skills/tree/v0.6.2) and copy the complete selected `skills/<skill-name>/` folder into your agent’s documented skills directory. Preserve references and metadata. Refresh the agent’s skill list, then try the invocation on that skill’s page.
+For manual installation, download the published [v0.7.0 source](https://github.com/commentary-dev/commentary-skills/tree/v0.7.0) and copy the complete selected `skills/<skill-name>/` folder into your agent’s documented skills directory. Preserve references and metadata. Refresh the agent’s skill list, then try the invocation on that skill’s page.
 
 ## Pick a task-specific skill
 
-The published v0.6.2 release contains the following 21 skills. Each page explains purpose, installation, invocation, workflow, environment, and authority limits.
+The following 21 skills cover the Inbox, Review, Forms, and Research plugins. The released catalog also includes [Projects](https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/plugins/commentary-projects) and [Engineering Review](https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/plugins/commentary-engineering-review). For a dedicated guide conversation agent, use [the responder setup](/docs/build/review-conversations#dedicated-responder). Each page explains purpose, installation, invocation, workflow, environment, and authority limits.
 
 ### Durable human-in-the-loop work
 

@@ -5,18 +5,18 @@ slug: build/live-preview-sdk
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 5
 ---
 
 
-The published browser package is `@commentary-dev/review-sdk` version **0.3.3**. It is a browser and DOM integration for an app you own; load it only in a review or preview build. It supports selected-element comments when running inside an authorized Live Preview Review.
+The published browser package is `@commentary-dev/review-sdk` version **0.3.4**. It is a browser and DOM integration for an app you own; load it only in a review or preview build. It supports selected-element comments when running inside an authorized Live Preview Review.
 
 ## Install and initialize
 
 ```bash
-npm install @commentary-dev/review-sdk@0.3.3
+npm install @commentary-dev/review-sdk@0.3.4
 ```
 
 Set the parent origin before loading the SDK. Include only origins you intend to trust:

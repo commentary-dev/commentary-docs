@@ -5,8 +5,8 @@ slug: reference/cli/projects-trackers
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
 Released command help for Project resources, typed Trackers, records, views, imports, and proposals.
@@ -27,6 +27,7 @@ Commands:
   create [options]    createProject; scopes: commentary.projects.write.
   list [options]      listProjects; scopes: commentary.projects.read.
   get [options]       getProject; scopes: commentary.projects.read.
+  launch
   status [options]    getProjectStatus; scopes: commentary.projects.read.
   progress
   update [options]    updateProject; scopes: commentary.projects.write.
@@ -34,6 +35,7 @@ Commands:
   restore [options]   restoreProject; scopes: commentary.projects.write.
   complete [options]  completeProject; scopes: commentary.projects.write.
   resources
+  trackers
   relationships
   participants
   references
@@ -148,6 +150,69 @@ Options:
   --cursor <value>       Server cursor query.
   --limit <value>        Server limit query. (default: "25")
   -h, --help             display help for command
+```
+
+### `commentary project launch --help`
+
+```text
+Usage: commentary project launch [options] [command]
+
+Options:
+  -h, --help        display help for command
+
+Commands:
+  get [options]     getProjectLaunch; scopes: commentary.projects.read,
+                    commentary.trackers.read.
+  plan [options]    planProjectLaunch; scopes: commentary.projects.write.
+  record [options]  recordProjectLaunch; scopes: commentary.projects.write.
+  help [command]    display help for command
+```
+
+#### `commentary project launch get --help`
+
+```text
+Usage: commentary project launch get [options]
+
+getProjectLaunch; scopes: commentary.projects.read, commentary.trackers.read.
+
+Options:
+  --project <id>         Explicit Resource identity.
+  --correlation-id <id>  Request correlation ID.
+  -h, --help             display help for command
+```
+
+#### `commentary project launch plan --help`
+
+```text
+Usage: commentary project launch plan [options]
+
+planProjectLaunch; scopes: commentary.projects.write.
+
+Options:
+  --project <id>           Explicit Resource identity.
+  --correlation-id <id>    Request correlation ID.
+  --etag <etag>            Exact strong ETag from the previous read.
+  --idempotency-key <key>  Reuse only for an exact retry.
+  --file <path>            JSON/YAML request object.
+  --stdin                  Read the request object from standard input.
+  -h, --help               display help for command
+```
+
+#### `commentary project launch record --help`
+
+```text
+Usage: commentary project launch record [options]
+
+recordProjectLaunch; scopes: commentary.projects.write.
+
+Options:
+  --project <id>           Explicit Resource identity.
+  --correlation-id <id>    Request correlation ID.
+  --etag <etag>            Exact strong ETag from the previous read.
+  --idempotency-key <key>  Reuse only for an exact retry.
+  --file <path>            JSON/YAML request object.
+  --stdin                  Read the request object from standard input.
+  -h, --help               display help for command
 ```
 
 ### `commentary project list --help`
@@ -463,12 +528,15 @@ Usage: commentary project resources list [options]
 listProjectResources; scopes: commentary.projects.read.
 
 Options:
-  --project <id>         Explicit Resource identity.
-  --correlation-id <id>  Request correlation ID.
-  --cursor <value>       Server cursor query.
-  --limit <value>        Server limit query. (default: "25")
-  --section <value>      Server section query.
-  -h, --help             display help for command
+  --project <id>             Explicit Resource identity.
+  --correlation-id <id>      Request correlation ID.
+  --cursor <value>           Server cursor query.
+  --limit <value>            Server limit query. (default: "25")
+  --section <value>          Server section query.
+  --search <value>           Server search query.
+  --owner-viewer-id <value>  Server ownerViewerId query.
+  --work-state <value>       Server workState query.
+  -h, --help                 display help for command
 ```
 
 #### `commentary project resources unlink --help`
@@ -513,6 +581,36 @@ Options:
   --correlation-id <id>  Request correlation ID.
   --cursor <value>       Server cursor query.
   -h, --help             display help for command
+```
+
+### `commentary project trackers --help`
+
+```text
+Usage: commentary project trackers [options] [command]
+
+Options:
+  -h, --help        display help for command
+
+Commands:
+  create [options]  createProjectTracker; scopes: commentary.projects.write.
+  help [command]    display help for command
+```
+
+#### `commentary project trackers create --help`
+
+```text
+Usage: commentary project trackers create [options]
+
+createProjectTracker; scopes: commentary.projects.write.
+
+Options:
+  --project <id>           Explicit Resource identity.
+  --correlation-id <id>    Request correlation ID.
+  --etag <etag>            Exact strong ETag from the previous read.
+  --idempotency-key <key>  Reuse only for an exact retry.
+  --file <path>            JSON/YAML request object.
+  --stdin                  Read the request object from standard input.
+  -h, --help               display help for command
 ```
 
 ### `commentary project update --help`

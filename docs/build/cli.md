@@ -5,18 +5,18 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-11-23
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.3.1** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.4.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.3.1 --help
-npm install --global @commentary-dev/cli@0.3.1
+npx @commentary-dev/cli@0.4.0 --help
+npm install --global @commentary-dev/cli@0.4.0
 commentary login
 ```
 
@@ -105,19 +105,18 @@ commentary --workspace ws_123 package publish ./walkthrough --manifest ./walkthr
 
 Commands are generated from implemented operation contracts. Confirm current actions with `commentary project --help` or `commentary tracker --help` and deployment capability before writing. Mutations declare exact ETag/idempotency requirements; use typed JSON/YAML request files or stdin, not guessed flags. Preview schema changes/imports before applying. On conflicts, retain the intended values, read current state, reconcile, then send the revised operation with a new key.
 
-## Review guides, snapshots, and evidence
+## Guided Reviews and exact responses
 
-The CLI can compose immutable Project Review Sessions (shown in the UI as Review guides), publish and inspect source snapshots, and attach evidence. It can request exact human acceptance but cannot supply it:
+The `reviews` commands prepare a Guide, read and edit Expectations & evidence, work with Conversations, and request a human response for an exact version.
 
 ```bash
-commentary --workspace ws_123 review-session create --file session.json --idempotency-key session-1 --json
-commentary --workspace ws_123 review-session manifest session_123 session_revision_1 --json
-commentary --workspace ws_123 review-session request-review session_123 --file acceptance.json --etag '"session_123:v1"' --idempotency-key acceptance-1 --json
-commentary --workspace ws_123 review-session acceptance get session_123 --json
-commentary --workspace ws_123 evidence attach --file evidence.json --idempotency-key evidence-1 --json
+commentary --workspace ws_123 --json reviews create --file review.json --idempotency-key create-1
+commentary --workspace ws_123 --json reviews get review_123
+commentary --workspace ws_123 --json reviews room read review_123 --revision review_revision_1 --view record
+commentary --workspace ws_123 reviews responder run
 ```
 
-Build the complete exact target manifest from authorized reads. `request-review` creates an Interaction for an eligible human; later revisions do not inherit the Decision. Supplied reports remain caller claims. Independent provider verification requires its own consent, source access, and server observation workflow.
+Use the exact IDs and authorization returned by the deployed app. The responder runs on an always-on host with its assigned agent credential. See [Guide authoring](/docs/build/guided-reviews), [Conversations and the responder](/docs/build/review-conversations), and [exact Review requests](/docs/build/review-api-workflows).
 
 ## Recovery and limits
 

@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+
+const releaseBaseline = JSON.parse(readFileSync(new URL('../release-baseline.json', import.meta.url), 'utf8'));
 
 const routes = [
   { path: '/docs/build/plugins', name: 'plugins' },
@@ -149,6 +152,7 @@ test('mobile readers retain working content and navigation without JavaScript', 
 
 // DOCS-001: discover a workflow bundle, then install a focused skill.
 test('plugin discovery connects outcomes, included skills, and installation choices', async ({ page }) => {
+  const skillsRef = releaseBaseline.skillsSource.ref;
   await page.goto('/docs/build');
   await page.locator('main').getByRole('link', { name: 'Plugins by workflow and installation' }).click();
   await expect(page).toHaveURL(/\/docs\/build\/plugins$/);
@@ -160,8 +164,8 @@ test('plugin discovery connects outcomes, included skills, and installation choi
   await page.locator('main').getByRole('link', { name: 'Copy the installation commands' }).click();
   await expect(page).toHaveURL(/#installation-options$/);
   await expect(page.locator('#installation-options')).toBeInViewport();
-  await expect(page.locator('main')).toContainText('npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-creation');
-  await expect(page.locator('main')).toContainText('gh skill install commentary-dev/commentary-skills commentary-form-creation@v0.6.2 --agent github-copilot');
+  await expect(page.locator('main')).toContainText(`npx skills add https://github.com/commentary-dev/commentary-skills/tree/${skillsRef}/skills/commentary-form-creation`);
+  await expect(page.locator('main')).toContainText(`gh skill install commentary-dev/commentary-skills commentary-form-creation@${skillsRef} --agent github-copilot`);
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
   await page.locator('.pagefind-ui__search-input').fill('Commentary Forms plugin');
   await expect(page.locator('.pagefind-ui__result-link[href="/docs/build/plugins/commentary-forms"]').first()).toBeVisible();

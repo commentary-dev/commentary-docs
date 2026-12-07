@@ -5,8 +5,8 @@ slug: reference/cli/webhooks
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
 Released command help for scoped webhook subscriptions and delivery receipts.
@@ -26,7 +26,7 @@ Options:
 Commands:
   list [options]                             Read a subscription page.
   get [options] <subscription-id>            Read a subscription and its ETag.
-  create [options]                           Create a subscription from endpointUrl/eventTypes JSON.
+  create [options]                           Create a subscription from endpointUrl/eventTypes JSON, with responderAgentId for a Review responder.
   update [options] <subscription-id>         Conditionally change a subscription using its exact ETag.
   disable [options] <subscription-id>        Conditionally change a subscription using its exact ETag.
   rotate-secret [options] <subscription-id>  Conditionally change a subscription using its exact ETag.
@@ -39,7 +39,8 @@ Commands:
 ```text
 Usage: commentary webhook create [options]
 
-Create a subscription from endpointUrl/eventTypes JSON.
+Create a subscription from endpointUrl/eventTypes JSON, with responderAgentId
+for a Review responder.
 
 Options:
   --correlation-id <id>    Request correlation id.

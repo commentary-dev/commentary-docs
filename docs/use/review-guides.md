@@ -1,28 +1,28 @@
 ---
 title: Review guides
-description: Compose a versioned walkthrough from exact deliverables and keep guide discussion scoped to the source it reviewed.
+description: Follow a reading path, inspect the source, review expectations and
+  evidence, and discuss the exact material.
 slug: use/review-guides
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 ---
 
-A Review guide brings ordered deliverables into one document-first reading flow. Create it from **Reviews & guides** in a Project or the relevant workspace, choose a purpose and version, then add exact ready package, document, source, or other supported immutable revisions.
+Open a Review and choose **Prepare review** from **Review actions**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
 
-## Compose a reliable guide
+## Read the Guide and inspect the source
 
-1. Write a short purpose that helps a reviewer understand why the guide exists.
-2. Add only source targets the intended reviewers can access. Each target records its Resource reference, revision, and digest; a mutable branch URL or `latest` pointer is not an exact identity.
-3. Order the contents for the reader. Publish a composition when the set or order changes. The published manifest is immutable; choosing another target revision creates a new composition.
-4. Review the guide in its ordered reading shell. Use Previous/Next or Contents to move between items. Keep Preview/Raw independent from the selected target version.
-5. Use Questions for discussion tied to the guide composition or exact artifact. Investigations are assigned work through Interactions, not a second conversation history.
+1. Choose the reading path that fits the work you are doing. Switch paths from the Guide whenever you need a different perspective.
+2. Follow the sections in order or use the contents to jump to a specific section. A guide may include Markdown, diagrams, excerpts, and links to exact material.
+3. Open a source excerpt to see the complete file and its review tools. Use the guide return link to resume the section you came from.
+4. Open **Expectations & evidence** for the Review’s complete set of questions, expectations, claims, and supporting evidence. The Guide can highlight selected entries.
 
-Questions preserve original context. Updating or detaching an item does not retarget old comments. Reading and replying checks current access again; inaccessible source history is withheld. New artifact-scoped questions require the active composition.
+## Discuss and decide
 
-## Revise and accept
+Open **Conversations** to start or resume a shared thread. Use the context action on a section, selected text, record entry, or source range to attach an exact citation. Keep comments anchored in Source review when the feedback belongs on the source itself.
 
-Read the current guide manifest before editing. Make corrected source artifacts first, revise only affected targets, and preserve unaffected pinned revisions. If an earlier Decision was tied to the old manifest, it remains historical and does not carry to the new composition. Request exact human acceptance against the complete new target set when required.
+A conversation can propose an update to Expectations & evidence. An eligible editor checks and applies it from the thread. For an explicit decision or formal feedback, send a response request from the Review. The recipient can use the relevant reading path, inspect the material, and respond at the requested version.
 
-The ordinary UI calls this a **Review guide**; the API/domain uses Project Review Session and routes such as `/api/project-review-sessions`. See [exact acceptance](../workflows/request-exact-acceptance.md), [Project coordination](../workflows/project-tracker-acceptance.md), and [generated API operations](https://commentary.dev/docs/reference/api-operations).
+For guide syntax, exact material links, and the responder, see [Build guided Reviews](/docs/build/guided-reviews) and [Review conversations](/docs/build/review-conversations).

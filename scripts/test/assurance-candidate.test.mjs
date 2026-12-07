@@ -15,6 +15,6 @@ test('assurance candidate stays outside public pages, exports, sitemap and searc
   assert.ok(!(await fs.readFile(file,'utf8')).includes(marker),file);
  }
  const baseline=await readJson(path.join(root,'release-baseline.json'));
- assert.equal(baseline.packages['commentary-skills'],'0.6.2');
+ assert.equal(manifest.packages['commentary-skills'], baseline.packages['commentary-skills']);
  assert.ok(baseline.unpublishedPackages.includes('@commentary-dev/agent-sdk'));
 });

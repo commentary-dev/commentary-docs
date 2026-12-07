@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.3.1 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.4.0 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
-updated: 2026-11-23
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-07
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.3.1` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.4.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `d65f29dfa9d454154f261cfecb2445c0bf65c1b0b623888730ae94c44c38ed3f`; the packaged executable SHA-256 is `17372e1d007805ab36fdd40ae00747ad5027934366a296061b3d4d7b078b5ff4`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `8c548c3c1b5fbdbc2727f6e5345933c7b610c2614bdaad8225c97f5b404c94fa`; the packaged executable SHA-256 is `dd79650935f9a91eb8978a8929c894c54d829c82c112895bea5108d6b4446737`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 
@@ -29,7 +29,7 @@ Family pages preserve the recursive help snapshots for every command family and 
 
 - [Review packages](/docs/reference/cli/packages) — Released command help for validating and publishing static walkthrough packages.
 
-- [Review sessions, snapshots, and evidence](/docs/reference/cli/review-sessions-evidence) — Released command help for immutable review sessions, source snapshots, and evidence records.
+- [Guided Reviews, assessments, and evidence](/docs/reference/cli/review-sessions-evidence) — Released command help for Reviews, reading paths, conversations, profiles, assessments, and evidence.
 
 ## Global help
 
@@ -76,12 +76,21 @@ Commands:
                                   proposals.
   webhook                         Manage scoped outbound subscriptions and
                                   delivery receipts.
+  assessments                     Exact human requests, finite agent assessments
+                                  and native finding responses.
   project                         Optional Projects and independently authorized
                                   Resource links.
   tracker                         Schema-defined Trackers, records, native views
                                   and portable Git proposals.
+  expectations                    Reusable Review Profiles and their published
+                                  versions.
+  assurance                       Resumable Review and independent assessment
+                                  workflows. Receipts contain protected context;
+                                  keep them private.
   package                         Publish and review complete static walkthrough
                                   directories.
+  reviews                         Exact Reviews, authored guides, Expectations &
+                                  evidence, conversations and response requests.
   review-session                  Compose immutable review manifests and request
                                   exact human Decisions.
   source-snapshot                 Publish and inspect authorized exact source

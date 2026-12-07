@@ -1,51 +1,26 @@
 ---
 title: Projects
-description: Organize an initiative around a goal, linked source resources, review guides, evidence, and lifecycle.
+description: Coordinate ownership and next actions, and open related Reviews and Trackers.
 slug: use/projects
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 order: 11
 ---
 
+Projects coordinate who does what next. Open **Work** in your Workspace and choose **Projects**. The list surfaces projects waiting for your decision and shows a short summary of the next handoff when one is available.
 
-A Project coordinates an initiative; it does not replace the original Reviews, Forms, or other linked objects. Open **Coordinate → Projects** and select **New project**. Write a title, goal, desired outcomes, and optional background, then choose visibility and any participants.
+## Find the next action
 
-Start empty or choose an editable template:
-
-- Simple checklist
-- PM feature initiative
-- Product research / strategy
-- Software implementation review
-- Launch readiness
-- Architecture review
-- Agent-generated walkthrough
-
-For a template, choose whether to include its editable Tracker and example records. Planned deliverables are suggestions; they do not create review artifacts. Software and Architecture review templates can also download a stakeholder-review ZIP with an overview and six audience pages, or a portable JSON template. Downloads create no Commentary resources.
-
-Use the sections this way:
-
-- **Overview:** authored goal, desired outcomes, blockers, and progress context.
-- **Contents:** original resources grouped by role; titles open objects and separate options inspect associations.
-- **Reviews & guides:** individual reviews and ordered Review guides.
-- **Evidence:** a searchable evidence collection and bounded inspector.
-- **Activity:** changes to the Project.
-- **Settings:** visibility, participants, and lifecycle.
+- **Overview** shows the next handoff, who it is waiting on, and the action you can take. Open it to inspect the source or work item, then follow the Project return link to resume.
+- **Work** shows tasks, linked resources, and Trackers. A Tracker is optional when the Project already has enough structure for the work.
+- **Reviews** links to the Reviews used to consider source and request feedback or a decision. Open a Review’s **Expectations & evidence** to verify what supports it.
+- **History** gives you the Project’s changes and review history. Use **Settings** for participants, visibility, and lifecycle.
 
 ## Link and govern resources
 
-Bring people into the workspace through Members before adding them to Project participation. Managers govern participation and lifecycle; contributors maintain authorized Project content; reviewers read and comment within their existing access. Registered agents need a workspace-bound Agent grant and do not govern human reviewer eligibility.
+Choose **New project**, describe the outcome, and assign the next action as the work becomes clear. Start from an editable template when it describes the job. A link opens the original resource under its own access rules. Give people access at the source when they need to see it.
 
-Use a Resource title to open the original object. Use its separate options to inspect or remove the association. A Resource may link to multiple workspaces or Projects without being copied. Linking does not grant source access: if a reader lacks authorization, the Resource is omitted, including its title, count, and revision. Related/implements relationships are associations only; they do not create an access hierarchy.
-
-Search and lifecycle/visibility filters apply before pagination. **Recently changed** reflects shared changes; it is not personal visit history. Keep the selected section and filters in the URL when sharing a Project location.
-
-## Change lifecycle safely
-
-Completing a Project changes its lifecycle status; it does not imply human acceptance, verification, or evidence currency. Archive preserves linked Resources but blocks ordinary Project edits. An authorized manager can restore it. Unlink removes only the association and leaves the original Resource intact.
-
-When two people edit concurrently, retain your local draft, load the latest Project version, compare the change, and explicitly reconcile before saving. Do not retry stale edits against a new version without reviewing the difference.
-
-Filters apply before pagination. Search and continuation remain in the URL where applicable. See the [Project and Tracker workflow](../workflows/project-tracker-acceptance.md) and [exact human acceptance](../workflows/request-exact-acceptance.md).
+Project and Tracker progress tell you how the work is moving. Read the exact decision and its material from the Review. See [coordinate project work](../workflows/project-tracker-acceptance.md).

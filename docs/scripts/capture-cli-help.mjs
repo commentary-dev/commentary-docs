@@ -6,12 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_NAME = "@commentary-dev/cli";
-const PACKAGE_VERSION = "0.3.1";
-const DIST_SHA256 = "17372e1d007805ab36fdd40ae00747ad5027934366a296061b3d4d7b078b5ff4";
-const TARBALL_SHA256 = "d65f29dfa9d454154f261cfecb2445c0bf65c1b0b623888730ae94c44c38ed3f";
-const APP_BASELINE_SHA = "b2486cd5911817911a0b153ac444c8d695e91bf1";
+const PACKAGE_VERSION = "0.4.0";
+const DIST_SHA256 = "dd79650935f9a91eb8978a8929c894c54d829c82c112895bea5108d6b4446737";
+const TARBALL_SHA256 = "8c548c3c1b5fbdbc2727f6e5345933c7b610c2614bdaad8225c97f5b404c94fa";
+const APP_BASELINE_SHA = "5e252e66b816d23b32c12550c434ca82c53ffbe6";
 const SOURCE_DOC = "docs/commentary-cli.md";
-const CAPTURE_DATE = "2026-11-23";
+const CAPTURE_DATE = "2026-12-07";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultOutputRoot = path.resolve(scriptDir, "../..");
 const runFile = promisify(execFile);
@@ -134,7 +134,7 @@ const groups = [
   { slug: "webhooks", title: "Webhooks", description: "Released command help for scoped webhook subscriptions and delivery receipts.", commands: ["webhook"] },
   { slug: "projects-trackers", title: "Projects and Trackers", description: "Released command help for Project resources, typed Trackers, records, views, imports, and proposals.", commands: ["project","tracker"] },
   { slug: "packages", title: "Review packages", description: "Released command help for validating and publishing static walkthrough packages.", commands: ["package"] },
-  { slug: "review-sessions-evidence", title: "Review sessions, snapshots, and evidence", description: "Released command help for immutable review sessions, source snapshots, and evidence records.", commands: ["review-session","source-snapshot","evidence"] },
+  { slug: "review-sessions-evidence", title: "Guided Reviews, assessments, and evidence", description: "Released command help for Reviews, reading paths, conversations, profiles, assessments, and evidence.", commands: ["reviews","review-session","source-snapshot","evidence","expectations","assessments","assurance"] },
 ];
 const commandFamilies = new Set(groups.flatMap((group) => group.commands));
 const topLevel = new Set(helpEntries.filter((entry) => entry.commandPath.length === 1).map((entry) => entry.commandPath[0]));

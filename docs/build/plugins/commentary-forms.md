@@ -5,8 +5,8 @@ slug: build/plugins/commentary-forms
 section: build
 contentType: guide
 published: true
-updated: 2026-10-26
-appBaselineSha: b2486cd5911817911a0b153ac444c8d695e91bf1
+updated: 2026-12-07
+appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
 ---
 
 Use the Forms plugin when you need structured feedback that people can answer clearly and your team can act on. The bundle covers both the implementation and the quality of the questions, so collecting responses is connected to a real decision.
@@ -37,7 +37,7 @@ Use the Forms plugin to design a short release-feedback Form. Start with the dec
 
 ## Included skills
 
-The [published v0.6.2 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.6.2/catalog/plugins.yaml) contains 6 skills in this bundle (plugin version 0.4.3). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
+The [published v0.7.0 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.7.0/catalog/plugins.yaml) contains 6 skills in this bundle (plugin version 0.4.3). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
 
 | Skill | What it contributes |
 | --- | --- |
@@ -74,19 +74,19 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-forms@commentary-skills
 ```
 
-These marketplace commands use the repository's current default branch, which can be newer than the v0.6.2 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.6.2 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.6.2/commentary-forms-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
+These marketplace commands use the repository's current default branch, which can be newer than the v0.7.0 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.7.0 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.7.0/commentary-forms-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
 
 ### Other agents: install the skills with npx
 
-Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.6.2:
+Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.7.0:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-creation
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-design
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-rendering
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-results
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/commentary-form-result-visualizations
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.6.2/skills/design-effective-forms
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-form-creation
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-form-design
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-form-rendering
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-form-results
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-form-result-visualizations
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/design-effective-forms
 ```
 
 This installs standalone skills, not the native plugin wrapper or MCP configuration. Connect [MCP](../mcp.md) or install and authenticate the [CLI](../cli.md) when the selected workflow requires it. See [all installation methods](../plugins.md#choose-an-installation-method), including GitHub CLI and Microsoft Copilot Cowork.
