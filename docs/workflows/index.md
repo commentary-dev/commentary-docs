@@ -5,8 +5,8 @@ slug: workflows
 section: workflows
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 1
 ---
 
@@ -24,4 +24,6 @@ These guides walk through complete outcomes, including what to prepare, what eac
 9. [Review a knowledge-base update](review-a-knowledge-update.md)
 10. [Publish a versioned Review package](publish-review-package.md)
 11. [Request exact human acceptance](request-exact-acceptance.md)
+12. [Open and follow a workspace Decision](../use/decisions.md)
+13. [Trace and curate Git-backed guidance](../use/knowledge.md)
 

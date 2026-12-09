@@ -5,13 +5,13 @@ slug: workflows/review-a-knowledge-update
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 10
 ---
 
 
-Use Knowledge Brain review for a branch that changes source notes, generated wiki pages, claims, citations, an Open Knowledge Format bundle, or agent-maintained project memory.
+Use Knowledge Brain review for a branch that changes source notes, generated wiki pages, claims, citations, an Open Knowledge Format bundle, or agent-maintained project memory. To discover references, explore their links, or follow suggestions across repositories, start in [workspace Knowledge](../use/knowledge.md).
 
 ## Open the review
 
@@ -26,7 +26,7 @@ before using the workflow on your own knowledge base.
 
 Example artifact set: `sources/cache-policy.md` explains a 7-day retention decision, `wiki/session-cache.md` summarizes it, and `outputs/release-brief.md` recommends rollout. Trace the brief back to the source, then check whether the wiki and claim citations reflect the same policy. The navigator should expose each role together so reviewers can catch a generated page that cites an old source.
 
-![Knowledge Brain workspace](../assets/knowledge-brain-review.png)
+![The public Open Knowledge Format review with grouped files, source controls, and the index document](../assets/knowledge-brain-review.jpg)
 
 ## Check trust and consistency
 

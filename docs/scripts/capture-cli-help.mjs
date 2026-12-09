@@ -6,12 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_NAME = "@commentary-dev/cli";
-const PACKAGE_VERSION = "0.4.0";
-const DIST_SHA256 = "dd79650935f9a91eb8978a8929c894c54d829c82c112895bea5108d6b4446737";
-const TARBALL_SHA256 = "8c548c3c1b5fbdbc2727f6e5345933c7b610c2614bdaad8225c97f5b404c94fa";
-const APP_BASELINE_SHA = "5e252e66b816d23b32c12550c434ca82c53ffbe6";
+const PACKAGE_VERSION = "0.5.0";
+const DIST_SHA256 = "314c3aba76154afd174cab21c3af76f5aebdb7e1f507fba339283363e87b92ce";
+const TARBALL_SHA256 = "01e1a4b63336cbfbfa50fd88a7cd7555105e27e507d993d2b29adc83c3b133fa";
+const APP_BASELINE_SHA = "c54f852298d28800e551a1ad9d2d39d8f86320b8";
 const SOURCE_DOC = "docs/commentary-cli.md";
-const CAPTURE_DATE = "2026-12-07";
+const CAPTURE_DATE = "2026-12-09";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultOutputRoot = path.resolve(scriptDir, "../..");
 const runFile = promisify(execFile);
@@ -65,14 +65,12 @@ async function capture(packageRoot, executable) {
   const visited = new Set();
   const queue = [[]];
   const entries = [];
-  async function worker() {
-    while (queue.length) {
-      const commandPath = queue.shift();
-      if (!commandPath) break;
+  while (queue.length) {
+    await Promise.all(queue.splice(0, 8).map(async (commandPath) => {
       const key = commandPath.join(" ");
-      if (visited.has(key)) continue;
+      if (visited.has(key)) return;
       visited.add(key);
-      if (entries.length >= 400) fail("Command tree exceeded the 400-command safety limit.");
+      if (visited.size > 500) fail("Command tree exceeded the 500-command safety limit.");
       let output;
       try {
         const result = await runFile(process.execPath, [executable, ...commandPath, "--help"], {
@@ -96,9 +94,8 @@ async function capture(packageRoot, executable) {
       if (!output?.startsWith("Usage: commentary")) fail(`Help output was invalid for commentary ${key || "(root)"}.`);
       entries.push({ commandPath, output: output.trimEnd() });
       for (const command of parseCommands(output)) queue.push([...commandPath, command]);
-    }
+    }));
   }
-  await Promise.all(Array.from({ length: 4 }, () => worker()));
   return entries.sort((a, b) => compareText(a.commandPath.join(" "), b.commandPath.join(" ")));
 }
 function fence(output) {
@@ -129,8 +126,9 @@ if (options.tarball) {
 const helpEntries = await capture(packageRoot, executable);
 const groups = [
   { slug: "draft-reviews", title: "Draft Reviews", description: "Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.", commands: ["abandon","collaboration","comments","login","logout","next-comment","open","pull","rebase","reply","resolve","restore","review","revision","revisions","sessions","share","status","sync","track","upload","wait-comment","watch","whoami"] },
-  { slug: "interactions", title: "Interactions and Decisions", description: "Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment.", commands: ["decision","fulfillment","interaction"] },
+  { slug: "interactions", title: "Interactions and Decisions", description: "Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.", commands: ["decision","fulfillment","interaction"] },
   { slug: "workspace-inbox", title: "Workspace and Inbox", description: "Released command help for delegated workspace resources, queues, and Inbox operations.", commands: ["inbox","workspace"] },
+  { slug: "conversations-knowledge", title: "Conversations and Knowledge", description: "Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.", commands: ["conversation","knowledge"] },
   { slug: "webhooks", title: "Webhooks", description: "Released command help for scoped webhook subscriptions and delivery receipts.", commands: ["webhook"] },
   { slug: "projects-trackers", title: "Projects and Trackers", description: "Released command help for Project resources, typed Trackers, records, views, imports, and proposals.", commands: ["project","tracker"] },
   { slug: "packages", title: "Review packages", description: "Released command help for validating and publishing static walkthrough packages.", commands: ["package"] },

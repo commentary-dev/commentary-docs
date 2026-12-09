@@ -5,8 +5,8 @@ slug: use
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 1
 ---
 
@@ -25,6 +25,8 @@ Find guidance for the everyday work of reading, discussing, organizing, and shar
 - [Organize initiatives with Projects](use/projects.md)
 - [Publish immutable Review packages](use/review-packages.md)
 - [Track typed work](use/trackers.md)
+- [Open and follow a workspace Decision](use/decisions.md)
+- [Explore and curate Git-backed Knowledge](use/knowledge.md)
 - [Run research studies](use/research-studies.md)
 - [Review forms and knowledge bases](use/forms-and-knowledge.md)
 - [Review rendered Markdown, HTML, and visual artifacts](use/rendered-content.md)

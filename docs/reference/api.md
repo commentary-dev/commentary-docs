@@ -5,8 +5,8 @@ slug: reference/api
 section: reference
 contentType: reference
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 2
 ---
 
@@ -27,7 +27,7 @@ Pagination is bounded and may use opaque cursors. Follow the returned continuati
 
 ## Select a transport
 
-- Use the **CLI** when local files are your source for a Draft Review.
+- Use the **CLI** for Draft Reviews from local files and its published workspace command families.
 - Use **HTTP** for a service or script that needs direct endpoint control.
 - Use **MCP** for compatible assistants that discover tools at runtime.
 - Use the **browser SDK** only for a browser preview integration such as Live Preview Review or custom Forms rendering.
@@ -36,4 +36,4 @@ Open the [generated endpoint reference](https://commentary.dev/docs/reference/ap
 
 ## Product-specific guides
 
-[Interactions](interactions.md), [webhooks](../build/webhooks.md), [Forms](../build/forms.md), and [Projects/Trackers](../build/projects-trackers.md) explain workflow boundaries before you copy an operation example.
+[Interactions](interactions.md), [webhooks](../build/webhooks.md), [Forms](../build/forms.md), and [Projects/Trackers](../build/projects-trackers.md) explain workflow boundaries before you copy an operation example. See [Decisions, Knowledge, Conversations, and listener presence](../build/decision-knowledge.md) for the workspace workflow and its released endpoints.

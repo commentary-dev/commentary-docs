@@ -11,20 +11,20 @@ package identity and executable hash.
 
 The checked-in snapshot is pinned to:
 
-- Package: `@commentary-dev/cli@0.4.0`
-- App baseline: `5e252e66b816d23b32c12550c434ca82c53ffbe6`
-- npm tarball SHA-256: `8c548c3c1b5fbdbc2727f6e5345933c7b610c2614bdaad8225c97f5b404c94fa`
-- Packaged `dist/index.js` SHA-256: `dd79650935f9a91eb8978a8929c894c54d829c82c112895bea5108d6b4446737`
-- Capture date: `2026-12-07`
+- Package: `@commentary-dev/cli@0.5.0`
+- App baseline: `c54f852298d28800e551a1ad9d2d39d8f86320b8`
+- npm tarball SHA-256: `01e1a4b63336cbfbfa50fd88a7cd7555105e27e507d993d2b29adc83c3b133fa`
+- Packaged `dist/index.js` SHA-256: `314c3aba76154afd174cab21c3af76f5aebdb7e1f507fba339283363e87b92ce`
+- Capture date: `2026-12-09`
 
-The published package covers guided Reviews, Expectations & evidence, Review conversations, and the dedicated responder. Its executable and recursive help are captured from the exact registry tarball.
+The published package covers guided Reviews, Expectations & evidence, the dedicated Review responder, scoped Conversations, Decision cases, and Knowledge. Its executable and recursive help are captured from the exact registry tarball.
 
 From the commentary repository root, retrieve and unpack the exact package:
 
 ```powershell
 New-Item -ItemType Directory -Force .data\cli-release-audit | Out-Null
-npm pack @commentary-dev/cli@0.4.0 --pack-destination .data\cli-release-audit
-tar -xzf .data\cli-release-audit\commentary-dev-cli-0.4.0.tgz -C .data\cli-release-audit
+npm pack @commentary-dev/cli@0.5.0 --pack-destination .data\cli-release-audit
+tar -xzf .data\cli-release-audit\commentary-dev-cli-0.5.0.tgz -C .data\cli-release-audit
 npm install --prefix .data\cli-release-audit\package --omit=dev --ignore-scripts --no-audit --no-fund
 ```
 
@@ -35,7 +35,7 @@ root that contains `release-content.json` and `migration-ledger.csv`:
 Push-Location C:\code\commentary-docs
 node docs\scripts\capture-cli-help.mjs `
   --package-dir C:\code\commentary\.data\cli-release-audit\package `
-  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.4.0.tgz
+  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.5.0.tgz
 Pop-Location
 ```
 

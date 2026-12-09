@@ -31413,14 +31413,15 @@ paths:
       tags:
         - MCP
       summary: Call Commentary MCP over Streamable HTTP JSON-RPC.
-      description: "Authenticated tools/list advertises: commentary_agent_profile,
-        inbox_saved_view, interaction, commentary_forms, commentary_research,
-        github_app_access, draft_review, review_comments, web_app_review,
-        review_participants, review_settings, review_polls, review_gate_status,
-        review_document, brain_review, commentary_reviews,
-        commentary_assessments, commentary_review_profiles, commentary_projects,
-        commentary_trackers, review_package, project_review_session,
-        codebase_review, project_evidence."
+      description: "Authenticated tools/list advertises: commentary_agent_presence,
+        commentary_conversations, commentary_decisions, commentary_knowledge,
+        commentary_agent_profile, inbox_saved_view, interaction,
+        commentary_forms, commentary_research, github_app_access, draft_review,
+        review_comments, web_app_review, review_participants, review_settings,
+        review_polls, review_gate_status, review_document, brain_review,
+        commentary_reviews, commentary_assessments, commentary_review_profiles,
+        commentary_projects, commentary_trackers, review_package,
+        project_review_session, codebase_review, project_evidence."
       security:
         - bearerAuth: []
       requestBody:
@@ -79076,7 +79077,7 @@ paths:
                         - repo
                         - branchRef
                       additionalProperties: false
-                collaboration: &a147
+                collaboration: &a153
                   type: object
                   additionalProperties: false
                   properties:
@@ -79315,7 +79316,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: &a148
+            schema: &a154
               type: object
               additionalProperties: false
               required:
@@ -79903,6 +79904,432 @@ paths:
                   type: string
                 grantId:
                   type: string
+  /api/v1/knowledge:
+    get:
+      operationId: readKnowledge
+      tags:
+        - Knowledge
+      summary: Read workspace Knowledge
+      description: Returns source-authorized metadata, graph, curation records, or a
+        single exact document.
+      security:
+        - bearerAuth:
+            - commentary.knowledge.read
+      parameters:
+        - &a147
+          name: workspaceId
+          in: query
+          schema:
+            type: string
+          description: Workspace bound to the account credential.
+        - name: view
+          in: query
+          schema:
+            type: string
+          description: Choose map, artifact, or suggestion. Omit for the workspace overview.
+        - name: id
+          in: query
+          schema:
+            type: string
+          description: Artifact or suggestion identifier.
+        - name: revision
+          in: query
+          schema:
+            type: string
+          description: Optional exact Git commit for an artifact.
+        - name: project
+          in: query
+          schema:
+            type: string
+          description: Filter queue records to this authorized Project.
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Filter title, path and source metadata.
+      responses: &a148
+        "200":
+          description: Current projection or operation receipt.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data: {}
+        "400":
+          description: Invalid or unsupported request.
+        "401":
+          description: Authentication required.
+        "403":
+          description: Current workspace, credential or source permission required.
+        "404":
+          description: Resource unavailable.
+        "409":
+          description: Current version, retry, or lease conflicts.
+    post:
+      operationId: submitKnowledgeAction
+      tags:
+        - Knowledge
+      summary: Submit Knowledge curation work
+      description: A registered Agent can suggest, claim, and report work. An
+        independently trusted curator with the approval scope can approve
+        eligible suggestions.
+      security:
+        - bearerAuth:
+            - commentary.knowledge.write
+      parameters:
+        - *a147
+        - &a149
+          name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Repeat the same key and body after a lost response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+              properties:
+                action:
+                  type: string
+                  enum:
+                    - create
+                    - approve
+                    - claim
+                    - result
+                id:
+                  type: string
+                version:
+                  type: integer
+                lease:
+                  type: string
+                artifact:
+                  type: string
+                related:
+                  type: string
+                relatedRevision:
+                  type: string
+                kind:
+                  type: string
+                  enum:
+                    - missing
+                    - outdated
+                    - conflict
+                    - improvement
+                    - map
+                    - question
+                title:
+                  type: string
+                detail:
+                  type: string
+                recommendation:
+                  type: string
+                origin:
+                  type: object
+                result:
+                  type: object
+      responses: *a148
+  /api/v1/agents/me/presence:
+    post:
+      operationId: reportAgentPresence
+      tags:
+        - Agents
+      summary: Report the authenticated Agent's listener state
+      description: Start with a runtime and start key. Renew or stop with the returned
+        lease. A lease expires in 60 seconds and grants no access.
+      security:
+        - bearerAuth:
+            - commentary.agents.presence
+      parameters:
+        - *a147
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+                - runtime
+              properties:
+                action:
+                  type: string
+                  enum:
+                    - start
+                    - renew
+                    - stop
+                runtime:
+                  type: string
+                key:
+                  type: string
+                lease:
+                  type: string
+                capabilities:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - review
+                      - inbox
+                      - knowledge
+                      - decisions
+                  uniqueItems: true
+      responses: *a148
+  /api/v1/decisions:
+    get:
+      operationId: readDecisionCases
+      tags:
+        - Decisions
+      summary: Read authorized cases or assigned questions
+      description: The current workspace grant and all linked source checks apply to
+        the collection and each exact case.
+      security:
+        - bearerAuth:
+            - commentary.decisions.read
+      parameters:
+        - *a147
+        - name: id
+          in: query
+          schema:
+            type: string
+          description: Case identifier.
+        - name: view
+          in: query
+          schema:
+            type: string
+          description: Use assigned for unanswered questions assigned to this agent.
+        - name: project
+          in: query
+          schema:
+            type: string
+          description: Limit the collection to an authorized Project.
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Search decision questions.
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          description: Continue the current collection.
+      responses: *a148
+    post:
+      operationId: submitDecisionCaseAction
+      tags:
+        - Decisions
+      summary: Contribute to an authorized Decision case
+      description: Agents may propose, answer assigned questions and report
+        fulfillment. Human approval and ballots require the browser.
+      security:
+        - bearerAuth:
+            - commentary.decisions.write
+      parameters:
+        - *a147
+        - *a149
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+              properties:
+                action:
+                  type: string
+                  enum:
+                    - create
+                    - open
+                    - amend
+                    - contribute
+                    - report
+                    - resolve
+                id:
+                  type: string
+                version:
+                  type: integer
+                terms:
+                  type: object
+                kind:
+                  type: string
+                body:
+                  type: string
+                title:
+                  type: string
+                format:
+                  type: string
+                  enum:
+                    - markdown
+                revision:
+                  type: string
+                targetId:
+                  type: string
+                outcomeId:
+                  type: string
+                relationId:
+                  type: string
+                status:
+                  type: string
+                  enum:
+                    - complete
+                    - partial
+                    - failed
+                evidence:
+                  type: array
+                  items:
+                    type: object
+      responses: *a148
+  /api/v1/conversations:
+    get:
+      operationId: readScopedConversations
+      tags:
+        - Conversations
+      summary: Read conversations or listener invitations in an authorized scope
+      description: Shared threads follow the host's access. Private threads require
+        the initiating owner or an explicitly scoped agent.
+      security:
+        - bearerAuth:
+            - commentary.reviews.read
+        - bearerAuth:
+            - commentary.knowledge.read
+        - bearerAuth:
+            - commentary.decisions.read
+      parameters:
+        - *a147
+        - &a150
+          name: scope
+          in: query
+          schema:
+            type: string
+            enum:
+              - review
+              - knowledge
+              - decisions
+          description: Conversation host.
+          required: true
+        - &a151
+          name: id
+          in: query
+          schema:
+            type: string
+          description: Review or Decision ID, or the Knowledge workspace ID.
+          required: true
+        - &a152
+          name: revision
+          in: query
+          schema:
+            type: string
+          description: Required exact revision for a Review.
+        - name: thread
+          in: query
+          schema:
+            type: string
+          description: Read a specific thread.
+        - name: audience
+          in: query
+          schema:
+            type: string
+          description: Use private for private Review threads or invitations.
+        - name: view
+          in: query
+          schema:
+            type: string
+          description: Use invitations for the registered agent's waiting work or mentions
+            for eligible participants.
+        - name: before
+          in: query
+          schema:
+            type: string
+          description: Continue to older messages.
+        - name: after
+          in: query
+          schema:
+            type: string
+          description: Continue messages, threads or invitations.
+        - name: at
+          in: query
+          schema:
+            type: string
+          description: Start a message page at the selected message.
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Filter eligible participants.
+      responses: *a148
+    post:
+      operationId: writeScopedConversation
+      tags:
+        - Conversations
+      summary: Start a public thread or send an authorized reply
+      description: Agents can post in their authorized scope. A human starts private
+        threads in the browser. Conversation messages cannot record approvals or
+        votes.
+      security:
+        - bearerAuth:
+            - commentary.reviews.read
+            - commentary.reviews.write
+        - bearerAuth:
+            - commentary.knowledge.read
+            - commentary.knowledge.write
+        - bearerAuth:
+            - commentary.decisions.read
+            - commentary.decisions.write
+      parameters:
+        - *a147
+        - *a150
+        - *a151
+        - *a152
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+                - retry
+              properties:
+                action:
+                  type: string
+                  enum:
+                    - start
+                    - send
+                retry:
+                  type: string
+                title:
+                  type: string
+                thread:
+                  type: string
+                message:
+                  type: string
+                citations:
+                  type: array
+                  items:
+                    type: object
+                mentions:
+                  type: array
+                  items:
+                    type: string
+                initial:
+                  type: object
+                  description: Optional first message for a new Knowledge or Decision thread.
+                work:
+                  type: object
+                  description: For a Decision or Knowledge request reply, send phase=draft,
+                    requestId, kind, exact target, title and body. A Knowledge
+                    relationship draft also includes the related artifact and
+                    revision. The response stays in the original thread until a
+                    person submits it through the workspace.
+      responses: *a148
 components:
   securitySchemes:
     bearerAuth:
@@ -80511,6 +80938,12 @@ components:
         - commentary.evidence.read
         - commentary.evidence.write
         - commentary.evidence.verify
+        - commentary.decisions.read
+        - commentary.decisions.write
+        - commentary.agents.presence
+        - commentary.knowledge.read
+        - commentary.knowledge.write
+        - commentary.knowledge.approve
     TokenTarget:
       type: string
       description: Target string such as account, github:owner/repo,
@@ -82412,6 +82845,10 @@ components:
               name:
                 type: string
                 enum:
+                  - commentary_agent_presence
+                  - commentary_conversations
+                  - commentary_decisions
+                  - commentary_knowledge
                   - commentary_agent_profile
                   - inbox_saved_view
                   - interaction
@@ -82462,7 +82899,7 @@ components:
                     type: boolean
                 additionalProperties: false
     ReviewRef: *a141
-    ReviewCollaboration: *a147
+    ReviewCollaboration: *a153
     ReviewCollaborationState:
       type: object
       required:
@@ -82526,7 +82963,7 @@ components:
           items:
             type: object
       additionalProperties: false
-    ReviewDecisionMutation: *a148
+    ReviewDecisionMutation: *a154
     WorkspaceNotificationContext:
       type: object
       additionalProperties: false
@@ -82927,7 +83364,7 @@ components:
           maxLength: 240
         avatar:
           type: string
-          enum: &a149
+          enum: &a155
             - initials
             - bot
             - sparkles
@@ -82937,7 +83374,7 @@ components:
             - leaf
         accent:
           type: string
-          enum: &a150
+          enum: &a156
             - blue
             - violet
             - green
@@ -82950,7 +83387,7 @@ components:
           type:
             - string
             - "null"
-        introductionMarkdown: &a151
+        introductionMarkdown: &a157
           type: string
           maxLength: 6000
           description: Markdown introduction published to authorized Inbox recipients.
@@ -82977,11 +83414,11 @@ components:
           maxLength: 240
         avatar:
           type: string
-          enum: *a149
+          enum: *a155
         accent:
           type: string
-          enum: *a150
-        introductionMarkdown: *a151
+          enum: *a156
+        introductionMarkdown: *a157
     ProjectAgentpreparePackageUploadInput:
       type: object
       additionalProperties: false
@@ -106269,24 +106706,24 @@ components:
         - protocol
         - operations
       properties:
-        key: &a152
+        key: &a158
           type: string
           minLength: 1
           maxLength: 100
-        name: &a153
+        name: &a159
           type: string
           minLength: 1
           maxLength: 200
-        kind: &a154
+        kind: &a160
           type: string
           enum:
             - hosted
             - external
-        protocol: &a155
+        protocol: &a161
           type: string
           enum:
             - commentary-tracker-v1
-        operations: &a156
+        operations: &a162
           type: array
           maxItems: 14
           uniqueItems: true
@@ -106307,18 +106744,18 @@ components:
               - changes
               - openResource
               - openReview
-        trackerId: *a152
-        packageId: *a152
-        packageRevisionId: *a152
-        uploadId: *a152
-        entry: &a157
+        trackerId: *a158
+        packageId: *a158
+        packageRevisionId: *a158
+        uploadId: *a158
+        entry: &a163
           type: string
           maxLength: 1024
-        externalUrl: &a158
+        externalUrl: &a164
           type: string
           format: uri
           maxLength: 2048
-        anchors: &a159
+        anchors: &a165
           type: array
           maxItems: 100
           items:
@@ -106328,9 +106765,9 @@ components:
               - id
               - pageId
             properties:
-              id: *a152
-              pageId: *a152
-              blockId: *a152
+              id: *a158
+              pageId: *a158
+              blockId: *a158
       allOf:
         - anyOf:
             - required:
@@ -106375,18 +106812,18 @@ components:
         - operations
         - anchors
       properties:
-        key: *a152
-        name: *a153
-        kind: *a154
-        protocol: *a155
-        operations: *a156
-        trackerId: *a152
-        packageId: *a152
-        packageRevisionId: *a152
-        entry: *a157
-        externalUrl: *a158
-        anchors: *a159
-        id: *a152
+        key: *a158
+        name: *a159
+        kind: *a160
+        protocol: *a161
+        operations: *a162
+        trackerId: *a158
+        packageId: *a158
+        packageRevisionId: *a158
+        entry: *a163
+        externalUrl: *a164
+        anchors: *a165
+        id: *a158
         version:
           type: integer
           minimum: 1

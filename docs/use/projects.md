@@ -5,8 +5,8 @@ slug: use/projects
 section: use
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 11
 ---
 
@@ -23,4 +23,4 @@ Projects coordinate who does what next. Open **Work** in your Workspace and choo
 
 Choose **New project**, describe the outcome, and assign the next action as the work becomes clear. Start from an editable template when it describes the job. A link opens the original resource under its own access rules. Give people access at the source when they need to see it.
 
-Project and Tracker progress tell you how the work is moving. Read the exact decision and its material from the Review. See [coordinate project work](../workflows/project-tracker-acceptance.md).
+Project and Tracker progress show how work is moving. Read exact review acceptance in its Review. Use [Workspace Decisions](decisions.md) when the initiative needs a recorded choice, approval, or blocker shared with other work. A Decision can link back to its Project and to the exact Review evidence. See [coordinate project work](../workflows/project-tracker-acceptance.md).

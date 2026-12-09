@@ -16,6 +16,7 @@ OpenAPI version: `3.1.0`
 | `PATCH` | `/api/v1/agents/me` | Update the authenticated Agent profile | commentary.agents.profile.write |
 | `DELETE` | `/api/v1/agents/me/avatar` | Remove image from the authenticated Agent profile | commentary.agents.profile.write |
 | `PUT` | `/api/v1/agents/me/avatar` | Update the authenticated Agent profile | commentary.agents.profile.write |
+| `POST` | `/api/v1/agents/me/presence` | Report the authenticated Agent's listener state | commentary.agents.presence |
 | `POST` | `/api/v1/assessments/reviews/{requestId}/cancel` | cancelReviewAssessment | commentary.assessments.request, commentary.reviews.read, commentary.reviews.write |
 | `POST` | `/api/v1/assessments/reviews/{requestId}/results` | completeReviewAssessment | commentary.assessments.execute, commentary.reviews.read |
 | `POST` | `/api/v1/assessments/reviews/{requestId}/retry` | retryReviewAssessment | commentary.assessments.request, commentary.reviews.read, commentary.reviews.write |
@@ -43,6 +44,10 @@ OpenAPI version: `3.1.0`
 | `POST` | `/api/v1/brain/review/ready` | Mark a Knowledge Brain requested revision ready for review. | commentary.comments.write |
 | `GET` | `/api/v1/brain/review/requested-revisions` | List requested revisions for a Knowledge Brain review. | commentary.review.read |
 | `GET` | `/api/v1/brain/reviews` | List Knowledge Brain reviews available to the token. | commentary.review.read |
+| `GET` | `/api/v1/conversations` | Read conversations or listener invitations in an authorized scope | commentary.reviews.read, commentary.knowledge.read, commentary.decisions.read |
+| `POST` | `/api/v1/conversations` | Start a public thread or send an authorized reply | commentary.reviews.read, commentary.reviews.write, commentary.knowledge.read, commentary.knowledge.write, commentary.decisions.read, commentary.decisions.write |
+| `GET` | `/api/v1/decisions` | Read authorized cases or assigned questions | commentary.decisions.read |
+| `POST` | `/api/v1/decisions` | Contribute to an authorized Decision case | commentary.decisions.write |
 | `GET` | `/api/v1/draft-reviews` | List draft reviews owned by the account-scoped token principal. | commentary.review.read |
 | `POST` | `/api/v1/draft-reviews` | Create a draft review session, optionally with initial file content. | commentary.comments.write |
 | `DELETE` | `/api/v1/draft-reviews/{sessionId}` | Permanently delete a draft review from active Commentary storage. | commentary.draft_reviews.delete |
@@ -116,6 +121,8 @@ OpenAPI version: `3.1.0`
 | `POST` | `/api/v1/interactions/{interactionId}/messages/{messageId}/revisions` | Append an author-owned conversational reply correction. | session/public |
 | `POST` | `/api/v1/interactions/{interactionId}/review-escalation` | Explicitly link an Interaction revision to one canonical human review Resource. | session/public |
 | `POST` | `/api/v1/interactions/{interactionId}/revisions` | Create an immutable Interaction revision. | commentary.interactions.update |
+| `GET` | `/api/v1/knowledge` | Read workspace Knowledge | commentary.knowledge.read |
+| `POST` | `/api/v1/knowledge` | Submit Knowledge curation work | commentary.knowledge.write |
 | `GET` | `/api/v1/project-evidence` | listProjectEvidence | commentary.evidence.read |
 | `POST` | `/api/v1/project-evidence` | attachProjectEvidence | commentary.evidence.write |
 | `GET` | `/api/v1/project-evidence/{evidenceId}` | getProjectEvidence | commentary.evidence.read |
@@ -420,5 +427,5 @@ OpenAPI version: `3.1.0`
 
 ## Scopes
 
-`commentary.review.settings.write`, `commentary.agents.profile.write`, `commentary.review.read`, `commentary.comments.read`, `commentary.comments.write`, `commentary.comments.status`, `commentary.review.share`, `commentary.draft_reviews.delete`, `commentary.draft_reviews.share`, `commentary.review.submit`, `commentary.forms.read`, `commentary.forms.write`, `commentary.forms.submit`, `commentary.forms.writeback`, `commentary.research.read`, `commentary.research.write`, `commentary.brain.evals.read`, `commentary.brain.evals.write`, `commentary.interactions.create`, `commentary.interactions.read`, `commentary.interactions.update`, `commentary.interactions.cancel`, `commentary.interactions.fulfillment`, `commentary.inbox.read`, `commentary.workspaces.read`, `commentary.workspaces.resources.write`, `commentary.webhooks.read`, `commentary.webhooks.write`, `commentary.assessments.read`, `commentary.assessments.request`, `commentary.assessments.execute`, `commentary.review_profiles.read`, `commentary.review_profiles.write`, `commentary.changes.read`, `commentary.changes.write`, `commentary.projects.read`, `commentary.projects.write`, `commentary.trackers.read`, `commentary.trackers.write`, `commentary.trackers.writeback`, `commentary.review_packages.read`, `commentary.review_packages.write`, `commentary.project_reviews.read`, `commentary.project_reviews.write`, `commentary.reviews.read`, `commentary.reviews.write`, `commentary.source_snapshots.read`, `commentary.source_snapshots.write`, `commentary.evidence.read`, `commentary.evidence.write`, `commentary.evidence.verify`
+`commentary.review.settings.write`, `commentary.agents.profile.write`, `commentary.review.read`, `commentary.comments.read`, `commentary.comments.write`, `commentary.comments.status`, `commentary.review.share`, `commentary.draft_reviews.delete`, `commentary.draft_reviews.share`, `commentary.review.submit`, `commentary.forms.read`, `commentary.forms.write`, `commentary.forms.submit`, `commentary.forms.writeback`, `commentary.research.read`, `commentary.research.write`, `commentary.brain.evals.read`, `commentary.brain.evals.write`, `commentary.interactions.create`, `commentary.interactions.read`, `commentary.interactions.update`, `commentary.interactions.cancel`, `commentary.interactions.fulfillment`, `commentary.inbox.read`, `commentary.workspaces.read`, `commentary.workspaces.resources.write`, `commentary.webhooks.read`, `commentary.webhooks.write`, `commentary.assessments.read`, `commentary.assessments.request`, `commentary.assessments.execute`, `commentary.review_profiles.read`, `commentary.review_profiles.write`, `commentary.changes.read`, `commentary.changes.write`, `commentary.projects.read`, `commentary.projects.write`, `commentary.trackers.read`, `commentary.trackers.write`, `commentary.trackers.writeback`, `commentary.review_packages.read`, `commentary.review_packages.write`, `commentary.project_reviews.read`, `commentary.project_reviews.write`, `commentary.reviews.read`, `commentary.reviews.write`, `commentary.source_snapshots.read`, `commentary.source_snapshots.write`, `commentary.evidence.read`, `commentary.evidence.write`, `commentary.evidence.verify`, `commentary.decisions.read`, `commentary.decisions.write`, `commentary.agents.presence`, `commentary.knowledge.read`, `commentary.knowledge.write`, `commentary.knowledge.approve`
 

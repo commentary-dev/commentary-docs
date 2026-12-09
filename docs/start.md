@@ -5,8 +5,8 @@ slug: start
 section: start
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 1
 ---
 
@@ -32,7 +32,7 @@ Commentary turns a document, change, or running preview into a place where a tea
 
 Public GitHub pull requests support read-only viewing without an account. Private repositories and Azure DevOps require an authorized provider connection. Writing comments, replies, review submissions, and workspace creation also require sign-in.
 
-![Commentary review URL intake](assets/homepage-intake.png)
+![The Commentary home page intake field and Open review button](assets/homepage-intake.jpg)
 
 ## What to expect in a review
 
@@ -44,7 +44,7 @@ Threads are anchored to semantic document blocks or selected text. On pull reque
 
 OAuth is the normal sign-in path: GitHub App for GitHub access and Microsoft Entra for Azure DevOps. A personal access token is available as an advanced recovery path for restricted environments. See [choose a sign-in method](start/account-and-access.md).
 
-After signing in, **Workspace** opens Reviews. **Inbox** is a separate account-level destination for requests across workspaces. Projects and Trackers live under Coordinate; Research studies, Forms, and Knowledge live under Research & knowledge.
+After signing in, open **Workspace** to resume work or find Reviews. **Inbox** holds requests across workspaces. **Work** contains Projects, [Decisions](use/decisions.md), and Trackers. Open [Knowledge](use/knowledge.md) to explore connected guidance, or **Research & Forms** for studies and Forms.
 
 ## Explore safely
 

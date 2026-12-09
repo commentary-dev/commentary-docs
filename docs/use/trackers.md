@@ -5,13 +5,13 @@ slug: use/trackers
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 12
 ---
 
 
-A Tracker stores typed records that can be viewed in multiple layouts without copying data. Create one under **Coordinate → Trackers**, name it, define a schema, and add a record or import a portable bundle. Field IDs are stable identities; labels can change without changing a field's identity. A schema preview shows affected records and saved-view mappings before applying a change.
+A Tracker stores typed records that can be viewed in multiple layouts without copying data. Create one under **Work → Trackers**, name it, define a schema, and add a record or import a portable bundle. Field IDs are stable identities; labels can change without changing a field's identity. A schema preview shows affected records and saved-view mappings before applying a change.
 
 Supported contract v1 field types include text and Markdown, finite numbers, booleans, choices/status/priority, dates and instants, actor/record/Resource/artifact references, and bounded metadata. A reference is resolved against current authorization; its identifier does not grant access. Defaults apply only when a new record omits a field; schema changes do not retroactively populate old records.
 

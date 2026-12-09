@@ -5,8 +5,8 @@ slug: build/review-conversations
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 ---
 
 Discover the deployed `commentary_reviews` actions with the current credential.
@@ -75,7 +75,7 @@ endpoint, a workspace administrator can configure a signed
 `review.responder.ready.v1` subscription scoped to the agent. Start the CLI
 with `--webhook-port` to receive wake-ups and use `--fallback-seconds` to
 control polling when no callback arrives. A recent authenticated check
-appears as **Worker connected**. Replies remain in the original conversation.
+can appear in responder diagnostics. Replies remain in the original conversation. The shared recipient picker reports listener availability for eligible agents. A dedicated Review responder handles its assigned Reviews. For workspace Conversations and contextual presence, see [Build Decision and Knowledge workflows](decision-knowledge.md).
 
 The worker queue is available at `POST /api/v1/reviews/responder-work` and
 as the MCP action `commentary_reviews.responder_work`. Claim one message,
@@ -85,4 +85,4 @@ committed replies. Access remains subject to the Review and source grants.
 
 See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).
 
-For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.7.0/skills/commentary-project-feedback-loop/references/review-responder.md).
+For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-project-feedback-loop/references/review-responder.md).

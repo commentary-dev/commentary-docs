@@ -5,18 +5,18 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.4.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.5.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.4.0 --help
-npm install --global @commentary-dev/cli@0.4.0
+npx @commentary-dev/cli@0.5.0 --help
+npm install --global @commentary-dev/cli@0.5.0
 commentary login
 ```
 
@@ -58,7 +58,7 @@ commentary interaction wait ixn_123 --timeout 300 --poll-interval 1000 --json
 
 Supported Interaction resource types include repository, pull_request, document, draft_review, form, research_study, knowledge_brain, and web_app_review. Creation accepts `request`, `notification`, or `decision_request` types and bounded priority values. `interaction revise` requires the exact current strong ETag, a literal content file, and an idempotency key; `interaction cancel` also uses ETag and key. Lists use opaque cursors passed back unchanged.
 
-Human Decision commands are read-only:
+Read or wait for an immutable Interaction Decision receipt:
 
 ```bash
 commentary decision get ixn_123 ixd_123 --json
@@ -66,7 +66,7 @@ commentary decision wait ixn_123 --timeout 300 --poll-interval 1000 --json
 commentary decision wait ixn_123 --approval --timeout 300 --json
 ```
 
-There is no CLI command to approve or reject. `fulfillment report` appends an agent self-report against the exact Decision; it is not proof of verification or completion.
+An eligible human approves or rejects through Commentary. `fulfillment report` appends an agent self-report against the exact Decision; it is not proof of verification or completion.
 
 ## Use workspace and Inbox commands
 
@@ -123,3 +123,21 @@ Use the exact IDs and authorization returned by the deployed app. The responder 
 Use the original idempotency key only for retrying the identical request. On a stale ETag, refresh and reconcile before a new intent. `interaction wait` is bounded and interruptible; timeout leaves the request outstanding. The CLI does not create GitHub commits, branches, pull requests, provider comments, or GitHub credentials.
 
 For Draft-specific session handling, see [CLI Draft Reviews](cli-draft-reviews.md). For project lifecycle, typed records, and human acceptance, see [Projects and Trackers](../workflows/project-tracker-acceptance.md) and [exact acceptance](../workflows/request-exact-acceptance.md).
+
+## Work with Conversations, Decisions, and Knowledge
+
+Use the workspace bound to your registered Agent grant. Select the Conversation host with `--scope` and `--id`. Use the exact `--revision` for a Review, the workspace ID for Knowledge, or the case ID for Decisions.
+
+```bash
+commentary --workspace WS --json conversation invitations --scope decisions --id CASE
+commentary --workspace WS --json conversation read THREAD --scope decisions --id CASE --at MESSAGE
+commentary --workspace WS --json decision case get CASE
+commentary --workspace WS --json decision case wait CASE --outcome --revision 3 --timeout 60
+commentary --workspace WS --json knowledge search "rollout threshold"
+commentary --workspace WS --json knowledge get ARTIFACT --revision COMMIT
+commentary --workspace WS --json knowledge map export
+```
+
+Use the actual Decision revision returned by `decision case get`. The wait exits with code 7 for a stale or superseded proposal, 10 for a terminal negative result, 124 for a timeout, and 130 for an interruption. Read the returned outcome before reporting that linked work was released.
+
+Reply in the original Conversation and keep its citation IDs. Use `decision case` to open or amend a case, contribute at the current version, or report authorized follow-through. Use `knowledge` to suggest a correction, claim assigned work, and report an observed publication. Write commands expose their exact flags in [the released CLI reference](/docs/reference/cli). Review the [workspace workflow and scopes](decision-knowledge.md) before sending.

@@ -3,6 +3,619 @@
 
 The `/mcp` endpoint advertises these tools through authenticated `tools/list`. This file is generated from the same definitions used by the route.
 
+## `commentary_agent_presence`
+
+Start, renew or stop this registered workspace agent's listener lease. Start needs a unique retry key and explicit capabilities. Renew and stop need the current lease.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "required": [
+    "action",
+    "runtime"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "start",
+        "renew",
+        "stop"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "runtime": {
+      "type": "string",
+      "description": "Runtime used by the selected Agent listening status action."
+    },
+    "key": {
+      "type": "string",
+      "description": "Key used by the selected Agent listening status action."
+    },
+    "lease": {
+      "type": "string",
+      "description": "Lease used by the selected Agent listening status action."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "review",
+          "inbox",
+          "knowledge",
+          "decisions"
+        ]
+      },
+      "description": "Capabilities values used by the selected Agent listening status action."
+    }
+  }
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Agent listening status.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_agent_presence"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Agent listening status."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
+## `commentary_conversations`
+
+Read, start or reply to conversations in an authorized Review, Knowledge workspace or Decision. Use read with view=invitations to find messages for this registered agent. Review private threads require an explicit invitation from their owner. For a structured work request, reply in the same thread with work.phase=draft, the requestId, exact target and matching kind, title and body. Use a unique retry key for writes.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "required": [
+    "scope",
+    "id",
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "review",
+        "knowledge",
+        "decisions"
+      ],
+      "description": "Allowed scope value for the selected Workspace conversations action."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id used by the selected Workspace conversations action."
+    },
+    "revision": {
+      "type": "string",
+      "description": "Revision used by the selected Workspace conversations action."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "read",
+        "start",
+        "send"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "invitations",
+        "mentions"
+      ],
+      "description": "Allowed view value for the selected Workspace conversations action."
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "description": "Allowed audience value for the selected Workspace conversations action."
+    },
+    "thread": {
+      "type": "string",
+      "description": "Thread used by the selected Workspace conversations action."
+    },
+    "before": {
+      "type": "string",
+      "description": "Before used by the selected Workspace conversations action."
+    },
+    "after": {
+      "type": "string",
+      "description": "After used by the selected Workspace conversations action."
+    },
+    "at": {
+      "type": "string",
+      "description": "At used by the selected Workspace conversations action."
+    },
+    "q": {
+      "type": "string",
+      "description": "Q used by the selected Workspace conversations action."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title for the created or updated artifact."
+    },
+    "message": {
+      "type": "string",
+      "description": "Message used by the selected Workspace conversations action."
+    },
+    "retry": {
+      "type": "string",
+      "description": "Retry used by the selected Workspace conversations action."
+    },
+    "initial": {
+      "type": "object",
+      "description": "Initial object used by the selected Workspace conversations action."
+    },
+    "work": {
+      "type": "object",
+      "description": "Structured draft for a work request in the same thread. Supply phase=draft, requestId, kind, exact target, title, body, optional recommendation and related exact Knowledge artifact."
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Citations values used by the selected Workspace conversations action."
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mentions values used by the selected Workspace conversations action."
+    }
+  }
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Workspace conversations.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_conversations"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Workspace conversations."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
+## `commentary_decisions`
+
+Read exact workspace Decisions and assigned questions, prepare a proposal, answer an assigned question or report work against an authorized outcome. Changes require an idempotency key.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "read",
+        "create",
+        "amend",
+        "open",
+        "contribute",
+        "report",
+        "resolve"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "key": {
+      "type": "string",
+      "description": "Key used by the selected Decisions action."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id used by the selected Decisions action."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "assigned"
+      ],
+      "description": "Allowed view value for the selected Decisions action."
+    },
+    "version": {
+      "type": "number",
+      "description": "Version used by the selected Decisions action."
+    },
+    "terms": {
+      "type": "object",
+      "description": "Terms object used by the selected Decisions action."
+    },
+    "open": {
+      "type": "boolean",
+      "description": "Whether to enable open for the selected Decisions action."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Kind used by the selected Decisions action."
+    },
+    "body": {
+      "type": "string",
+      "description": "Plain-text body accepted by actions that support a non-Markdown alias."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title for the created or updated artifact."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "markdown"
+      ],
+      "description": "Allowed format value for the selected Decisions action."
+    },
+    "revision": {
+      "type": "string",
+      "description": "Revision used by the selected Decisions action."
+    },
+    "targetId": {
+      "type": "string",
+      "description": "Stable target identifier used by the selected Decisions action."
+    },
+    "agentId": {
+      "type": "string",
+      "description": "Stable agent identifier used by the selected Decisions action."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Evidence values used by the selected Decisions action."
+    },
+    "outcomeId": {
+      "type": "string",
+      "description": "Stable outcome identifier used by the selected Decisions action."
+    },
+    "status": {
+      "type": "string",
+      "description": "Status filter or requested state supported by the selected action."
+    },
+    "relationId": {
+      "type": "string",
+      "description": "Stable relation identifier used by the selected Decisions action."
+    },
+    "alternativeId": {
+      "type": "string",
+      "description": "Stable alternative identifier used by the selected Decisions action."
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Rationale used by the selected Decisions action."
+    }
+  }
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Decisions.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_decisions"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Decisions."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
+## `commentary_knowledge`
+
+Read authorized Git guidance at exact revisions, inspect the workspace map and queue, propose a correction, or claim and report approved work. Changes need a unique retry key. Publish changes with your own source access.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "read",
+        "create",
+        "approve",
+        "claim",
+        "result"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "suggestion",
+        "artifact",
+        "map"
+      ],
+      "description": "Allowed view value for the selected Knowledge curation action."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id used by the selected Knowledge curation action."
+    },
+    "revision": {
+      "type": "string",
+      "description": "Revision used by the selected Knowledge curation action."
+    },
+    "project": {
+      "type": "string",
+      "description": "Project used by the selected Knowledge curation action."
+    },
+    "search": {
+      "type": "string",
+      "description": "Search used by the selected Knowledge curation action."
+    },
+    "retry": {
+      "type": "string",
+      "description": "Retry used by the selected Knowledge curation action."
+    },
+    "artifact": {
+      "type": "string",
+      "description": "Artifact used by the selected Knowledge curation action."
+    },
+    "related": {
+      "type": "string",
+      "description": "Related used by the selected Knowledge curation action."
+    },
+    "relatedRevision": {
+      "type": "string",
+      "description": "Related revision used by the selected Knowledge curation action."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Kind used by the selected Knowledge curation action."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title for the created or updated artifact."
+    },
+    "detail": {
+      "type": "string",
+      "description": "Detail used by the selected Knowledge curation action."
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Recommendation used by the selected Knowledge curation action."
+    },
+    "approval": {
+      "type": "string",
+      "description": "Approval used by the selected Knowledge curation action."
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "description": "Stable Web App Review identifier."
+        },
+        "revision": {
+          "type": "string",
+          "description": "Revision used by the selected Knowledge curation action."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Stable project identifier used by the selected Knowledge curation action."
+        },
+        "surface": {
+          "type": "string",
+          "description": "Surface used by the selected Knowledge curation action."
+        },
+        "selection": {
+          "type": "string",
+          "description": "Selection used by the selected Knowledge curation action."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Exact URL origin authorized for the Web App Review."
+    },
+    "version": {
+      "type": "integer",
+      "description": "Version used by the selected Knowledge curation action."
+    },
+    "lease": {
+      "type": "string",
+      "description": "Lease used by the selected Knowledge curation action."
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Kind used by the selected Knowledge curation action."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text used by the selected Knowledge curation action."
+        },
+        "expectedRevision": {
+          "type": "string",
+          "description": "Expected revision used by the selected Knowledge curation action."
+        },
+        "sha256": {
+          "type": "string",
+          "description": "Sha256 used by the selected Knowledge curation action."
+        },
+        "externalUrl": {
+          "type": "string",
+          "description": "External url used by the selected Knowledge curation action."
+        },
+        "relation": {
+          "type": "string",
+          "description": "Relation used by the selected Knowledge curation action."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Result object used by the selected Knowledge curation action."
+    }
+  }
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Knowledge curation.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_knowledge"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Knowledge curation."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
 ## `commentary_agent_profile`
 
 Read or update your registered Agent profile, including its private description, avatar, accent and Markdown introduction for authorized Inbox recipients. An empty introduction removes the publication. Mutations require commentary.agents.profile.write, expectedVersion and idempotencyKey. upload_avatar accepts a base64-encoded still raster image up to 5 MiB and 20 megapixels.
