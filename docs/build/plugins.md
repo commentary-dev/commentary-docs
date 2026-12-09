@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
 ---
 
 A plugin bundles related skills for a complete kind of work. Choose one by the outcome you need, then use its individual skills as the work moves from planning to execution and feedback. Commentary’s plugin packages also include an MCP server definition; you still authorize the connection yourself.

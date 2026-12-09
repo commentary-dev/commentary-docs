@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "c54f852298d28800e551a1ad9d2d39d8f86320b8",
-  "appImageDigest": "sha256:b7cfe2b35ac38482aa95b1a58928d6293927b9867380f6c7cb866f5ff6f23b2e",
-  "verifiedAt": "2026-12-09T08:48:17Z",
-  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48251621622 succeeded. Production and staging health returned the exact merge commit. Production release logs identify the immutable image. The live OpenAPI contract was compared with the released source. The CLI tarball SHA-256 and the published SDK versions and skills tag were verified independently. CLI 0.5.0 publication and production tests: https://github.com/commentary-dev/commentary-cli/actions/runs/48262837437. The downloaded tarball matches registry SHA-512 integrity and the reference was regenerated from its executable. Skills v0.8.0 publishes six Cowork bundles.",
+  "appBaselineSha": "6e870a06c292ada31b91f6d81d43197d702a4942",
+  "appImageDigest": "sha256:160400b666ba7ebdd74d95d1ea7875b6eff8c38b8c0d57138cbc277d6280e965",
+  "verifiedAt": "2026-12-09T12:50:14.897Z",
+  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48296022810 succeeded. Production health returned the exact merge commit, and Azure reported the same immutable image for the web and worker apps. The live OpenAPI contract matched the released source. The pinned CLI, Review SDK, Forms SDK, and skills tag were checked against their published releases.",
   "packages": {
     "@commentary-dev/cli": "0.5.0",
     "@commentary-dev/review-sdk": "0.3.4",
@@ -15,8 +15,8 @@
     "@commentary-dev/tracker-sdk"
   ],
   "contracts": {
-    "docs/api/openapi.json": "76adf18cd022e1bfd5607e9c01d5abbae487635b78760634a449b61a41a2fb5c",
-    "docs/api/mcp-tools.md": "ce81d87ddd4a49b223c3eda6f085f7a9351a381d7cafdf4d0a6d0d13e67073fd"
+    "docs/api/openapi.json": "719ab02cc105c94892da69f9650358aeff1fa92bfb0d0110526f3008a0ba864f",
+    "docs/api/mcp-tools.md": "9c09ff56ceffed74cb579a5b3cff05185d150c9a268b0401e8a4c54ae65e96e6"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
