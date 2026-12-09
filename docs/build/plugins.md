@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 A plugin bundles related skills for a complete kind of work. Choose one by the outcome you need, then use its individual skills as the work moves from planning to execution and feedback. Commentary’s plugin packages also include an MCP server definition; you still authorize the connection yourself.
@@ -15,7 +15,7 @@ A **skill** is a portable folder containing instructions and supporting files fo
 
 ## Choose a plugin
 
-All six bundles are available in [Commentary Skills v0.8.0](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.8.0).
+All six bundles are available in [Commentary Skills v0.8.1](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.8.1).
 
 | Plugin | When to choose it | Outcome |
 | --- | --- | --- |
@@ -23,8 +23,8 @@ All six bundles are available in [Commentary Skills v0.8.0](https://github.com/c
 | [Review](plugins/commentary-review.md) | People need to critique a plan, document, pull request, or running web app. | Feedback connected to an artifact and a clear revision loop. |
 | [Forms](plugins/commentary-forms.md) | You need structured feedback from design through analysis. | Clear questions, a source-backed Form, and useful results explanations. |
 | [Research](plugins/commentary-research.md) | You need evidence to inform a product decision. | A credible study plan and authorized participation in an existing study. |
-| [Projects](https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/plugins/commentary-projects) | You are coordinating work with Projects and Trackers. | Workspace discovery, portable Tracker workflows, and custom renderers. |
-| [Engineering Review](https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/plugins/commentary-engineering-review) | You need exact review context and independent assessment. | Review packages, evidence, and a dedicated feedback loop. |
+| [Projects](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-projects) | You are coordinating work with Projects and Trackers. | Workspace discovery, portable Tracker workflows, and custom renderers. |
+| [Engineering Review](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-engineering-review) | You need exact review context and independent assessment. | Review packages, evidence, and a dedicated feedback loop. |
 
 Inbox, Review, Projects, and Engineering Review include [Workspace Discovery](skills/commentary-workspace.md) for Decisions, Knowledge, and scoped Conversations. See [the workspace integration guide](decision-knowledge.md) for transport setup.
 
@@ -62,22 +62,22 @@ copilot plugin install commentary-review@commentary-skills
 
 The other bundle names work in the same command. See [GitHub’s plugin installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
 
-**Version choice:** These short marketplace commands follow the repository’s current default branch. The skill breakdown on this site describes v0.8.0. Use the pinned npx or GitHub CLI commands below, or the versioned Cowork ZIPs, when you need that exact release.
+**Version choice:** These short marketplace commands follow the repository’s current default branch. The skill breakdown on this site describes v0.8.1. Use the pinned npx or GitHub CLI commands below, or the versioned Cowork ZIPs, when you need that exact release.
 
 ### npx skills installer
 
 Install [Vercel’s Skills CLI](https://github.com/vercel-labs/skills) through npx with Node.js 22.20 or newer. Run this from the project in which you want the skill:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-draft-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-draft-review
 ```
 
-Follow the prompts to select a supported agent and project or user scope. This GitHub tree URL pins the **skill content** to v0.8.0. Replace the final folder name to install another skill; every skill page has its own ready-to-copy command.
+Follow the prompts to select a supported agent and project or user scope. This GitHub tree URL pins the **skill content** to v0.8.1. Replace the final folder name to install another skill; every skill page has its own ready-to-copy command.
 
 You can select an agent explicitly, for example:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-draft-review -a github-copilot
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-draft-review -a github-copilot
 ```
 
 Use `-g` for user-wide installation when that is what you intend. Check the [supported agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for your tool and the [installer options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for other choices. This route installs portable skill folders; it does not register a native plugin or configure MCP.
@@ -87,28 +87,28 @@ Use `-g` for user-wide installation when that is what you intend. Check the [sup
 With GitHub CLI 2.90.0 or newer, install a pinned skill directly:
 
 ```bash
-gh skill install commentary-dev/commentary-skills commentary-draft-review@v0.8.0 --agent github-copilot
+gh skill install commentary-dev/commentary-skills commentary-draft-review@v0.8.1 --agent github-copilot
 ```
 
 The default scope is the current project. For GitHub Copilot cloud work, review and commit the installed files to the repository the agent will check out. A local installation alone does not change a cloud checkout. See [gh skill install](https://cli.github.com/manual/gh_skill_install) for preview, scope, and other supported agent options.
 
 ### Microsoft Copilot Cowork
 
-Download one of the published v0.8.0 plugin packages:
+Download one of the published v0.8.1 plugin packages:
 
-- [Commentary Inbox ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-inbox-cowork.zip)
-- [Commentary Review ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-review-cowork.zip)
-- [Commentary Forms ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-forms-cowork.zip)
-- [Commentary Research ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-research-cowork.zip)
-- [Commentary Projects ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-projects-cowork.zip)
-- [Commentary Engineering Review ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-engineering-review-cowork.zip)
+- [Commentary Inbox ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-inbox-cowork.zip)
+- [Commentary Review ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-review-cowork.zip)
+- [Commentary Forms ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-forms-cowork.zip)
+- [Commentary Research ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-research-cowork.zip)
+- [Commentary Projects ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-projects-cowork.zip)
+- [Commentary Engineering Review ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-engineering-review-cowork.zip)
 
 1. In Cowork, open **Customize → Plugins → Upload plugin** and select the ZIP without extracting it.
 2. Choose the intended sharing scope. Start with **Only you** for a private setup.
 3. Enable the plugin in **Sources & Skills** and complete the Commentary connection flow.
 4. Confirm the plugin’s skills and connector are available before starting work.
 
-Your organization must permit uploads and sharing. These packages are direct uploads, not Microsoft 365 marketplace listings. For checksums, updates, and host-specific limitations, see the [release installation guide](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/docs/copilot-cowork.md). Local CLI and localhost workflows also require an environment that can reach those resources.
+Your organization must permit uploads and sharing. These packages are direct uploads, not Microsoft 365 marketplace listings. For checksums, updates, and host-specific limitations, see the [release installation guide](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/docs/copilot-cowork.md). Local CLI and localhost workflows also require an environment that can reach those resources.
 
 ## Verify the installation
 

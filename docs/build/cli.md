@@ -6,17 +6,17 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.5.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.5.1** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.5.0 --help
-npm install --global @commentary-dev/cli@0.5.0
+npx @commentary-dev/cli@0.5.1 --help
+npm install --global @commentary-dev/cli@0.5.1
 commentary login
 ```
 
@@ -132,12 +132,16 @@ Use the workspace bound to your registered Agent grant. Select the Conversation 
 commentary --workspace WS --json conversation invitations --scope decisions --id CASE
 commentary --workspace WS --json conversation read THREAD --scope decisions --id CASE --at MESSAGE
 commentary --workspace WS --json decision case get CASE
+commentary --workspace WS --json decision case import --file rollout-register.json --idempotency-key rollout-register-1
 commentary --workspace WS --json decision case wait CASE --outcome --revision 3 --timeout 60
+commentary --workspace WS --json decision case report-effect CASE --expected-version 5 --file source-revision.json --idempotency-key rollout-effect-1
 commentary --workspace WS --json knowledge search "rollout threshold"
 commentary --workspace WS --json knowledge get ARTIFACT --revision COMMIT
 commentary --workspace WS --json knowledge map export
 ```
 
 Use the actual Decision revision returned by `decision case get`. The wait exits with code 7 for a stale or superseded proposal, 10 for a terminal negative result, 124 for a timeout, and 130 for an interruption. Read the returned outcome before reporting that linked work was released.
+
+The register file contains `register`, optional `project`, and `items` with stable keys and exact Decision terms. The effect file contains `outcomeId`, `effectId`, and `sourceRevision`. Use the case `version` for `--expected-version`. See [the planning walkthrough](../use/planning-with-decisions.md) for the human approval and verification steps.
 
 Reply in the original Conversation and keep its citation IDs. Use `decision case` to open or amend a case, contribute at the current version, or report authorized follow-through. Use `knowledge` to suggest a correction, claim assigned work, and report an observed publication. Write commands expose their exact flags in [the released CLI reference](/docs/reference/cli). Review the [workspace workflow and scopes](decision-knowledge.md) before sending.

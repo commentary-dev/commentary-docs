@@ -7,7 +7,7 @@ section: reference
 contentType: reference
 published: true
 updated: 2026-12-07
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Open **Expectations & evidence** in the Review. It keeps the expected outcome, actor claims, evidence and any independent observation next to the exact Review version. Use the response record to confirm the human Decision for that material.

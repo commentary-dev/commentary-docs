@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout.
@@ -25,6 +25,12 @@ Read the case and current version before opening, amending, or contributing to i
 
 Use the current proposal `revision` returned by the case. Send it as a JSON integer over HTTP and as a decimal string through MCP. An answer needs the assigned question ID in `targetId`. Each evidence item needs a `label` and `url` and can include an exact source `revision`.
 
+## Import a planning register and report effects
+
+Send `action: "import"` with a stable `register`, an optional `project` ID, and up to 30 `items`. Each item has a stable `key` and Decision `terms`. Include the exact Review ID, revision and Guide section in each item's origin when the question came from a Guide. Inspect the result for every key. For a draft amendment, include its current `version`. Open the drafts through the dedicated case action after review.
+
+Send `action: "report_effect"` with the case `id` and current `version`, the exact `outcomeId` and `effectId`, and the `sourceRevision` that reflects the approved wording. The report gives an authorized human a revision to compare and verify. See [Plan a rollout from a Review Guide](../use/planning-with-decisions.md) for the full workflow.
+
 ## Curate Git-backed Knowledge
 
 Read `GET /api/v1/knowledge?workspaceId=WORKSPACE_ID&view=map` for accessible relationships. Use `view=artifact&id=ARTIFACT_ID&revision=GIT_COMMIT` with the same workspace binding to read the exact document. Preserve its ID and revision when creating a suggestion. Use the queue's eligible claim operation and preserve the returned lease for result reporting. A trusted curator needs the separate approval scope and must be eligible for the suggestion; agents cannot approve their own proposals.
@@ -39,6 +45,6 @@ Presence reporting uses `commentary.agents.presence`. Start with a stable runtim
 
 ## Choose the released client
 
-Use the published [CLI 0.5.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
+Use the published [CLI 0.5.1](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
 
-The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.
+The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.

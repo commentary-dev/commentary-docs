@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "6e870a06c292ada31b91f6d81d43197d702a4942",
-  "appImageDigest": "sha256:160400b666ba7ebdd74d95d1ea7875b6eff8c38b8c0d57138cbc277d6280e965",
-  "verifiedAt": "2026-12-09T12:50:14.897Z",
-  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48296022810 succeeded. Production health returned the exact merge commit, and Azure reported the same immutable image for the web and worker apps. The live OpenAPI contract matched the released source. The pinned CLI, Review SDK, Forms SDK, and skills tag were checked against their published releases.",
+  "appBaselineSha": "bd5718513199d65f273a651ef302d2dda30ab897",
+  "appImageDigest": "sha256:b23a3a89d1ab3772e615f43092e906d620446f436960b1c4251dc9e5f941a092",
+  "verifiedAt": "2026-12-09T15:37:36.8781963Z",
+  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48321613466 succeeded. The production health response matched its commit, the production job used the exact image digest, and the live OpenAPI matched the released source. The CLI tarball and skills tag were checked against their published releases.",
   "packages": {
-    "@commentary-dev/cli": "0.5.0",
+    "@commentary-dev/cli": "0.5.1",
     "@commentary-dev/review-sdk": "0.3.4",
     "@commentary-dev/forms-sdk": "0.1.0",
-    "commentary-skills": "0.8.0"
+    "commentary-skills": "0.8.1"
   },
   "unpublishedPackages": [
     "@commentary-dev/agent-sdk",
     "@commentary-dev/tracker-sdk"
   ],
   "contracts": {
-    "docs/api/openapi.json": "719ab02cc105c94892da69f9650358aeff1fa92bfb0d0110526f3008a0ba864f",
-    "docs/api/mcp-tools.md": "9c09ff56ceffed74cb579a5b3cff05185d150c9a268b0401e8a4c54ae65e96e6"
+    "docs/api/openapi.json": "9f90bb9842012560675dd215a38d439909574ac47f3788cd6ca0c6d8c0dbfbb6",
+    "docs/api/mcp-tools.md": "721d7b8588de03535524ff17207b4f86510a4259720e85f8592e3f1fab7eecf9"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
-    "ref": "v0.8.0",
-    "sourceSha": "91b4eb7c807373fb392faa10457bf5206e5b1036",
-    "publishedAt": "2026-12-09T08:43:57Z"
+    "ref": "v0.8.1",
+    "sourceSha": "9b9a17fbd817de8f8943e77c5f69cf20f7b6d7b9",
+    "publishedAt": "2026-12-09T15:40:02Z"
   }
 }

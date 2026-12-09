@@ -7,7 +7,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-07
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Select the explicitly granted workspace. Discover available operations through

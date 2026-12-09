@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.5.0 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.5.1 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 updated: 2026-12-09
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.5.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.5.1` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `01e1a4b63336cbfbfa50fd88a7cd7555105e27e507d993d2b29adc83c3b133fa`; the packaged executable SHA-256 is `314c3aba76154afd174cab21c3af76f5aebdb7e1f507fba339283363e87b92ce`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `23445d77f1d50fa6d07bc85e2b4ecfb5e1e87a96e9d230adc06c481c4ce08ff1`; the packaged executable SHA-256 is `baa8f2691f7905a3ace4ee2710f5a67c43e9cc2837eb9f1620e56ecd8fd3474d`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 

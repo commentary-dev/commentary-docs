@@ -11,10 +11,10 @@ package identity and executable hash.
 
 The checked-in snapshot is pinned to:
 
-- Package: `@commentary-dev/cli@0.5.0`
-- App baseline: `c54f852298d28800e551a1ad9d2d39d8f86320b8`
-- npm tarball SHA-256: `01e1a4b63336cbfbfa50fd88a7cd7555105e27e507d993d2b29adc83c3b133fa`
-- Packaged `dist/index.js` SHA-256: `314c3aba76154afd174cab21c3af76f5aebdb7e1f507fba339283363e87b92ce`
+- Package: `@commentary-dev/cli@0.5.1`
+- App baseline: `bd5718513199d65f273a651ef302d2dda30ab897`
+- npm tarball SHA-256: `23445d77f1d50fa6d07bc85e2b4ecfb5e1e87a96e9d230adc06c481c4ce08ff1`
+- Packaged `dist/index.js` SHA-256: `baa8f2691f7905a3ace4ee2710f5a67c43e9cc2837eb9f1620e56ecd8fd3474d`
 - Capture date: `2026-12-09`
 
 The published package covers guided Reviews, Expectations & evidence, the dedicated Review responder, scoped Conversations, Decision cases, and Knowledge. Its executable and recursive help are captured from the exact registry tarball.
@@ -23,8 +23,8 @@ From the commentary repository root, retrieve and unpack the exact package:
 
 ```powershell
 New-Item -ItemType Directory -Force .data\cli-release-audit | Out-Null
-npm pack @commentary-dev/cli@0.5.0 --pack-destination .data\cli-release-audit
-tar -xzf .data\cli-release-audit\commentary-dev-cli-0.5.0.tgz -C .data\cli-release-audit
+npm pack @commentary-dev/cli@0.5.1 --pack-destination .data\cli-release-audit
+tar -xzf .data\cli-release-audit\commentary-dev-cli-0.5.1.tgz -C .data\cli-release-audit
 npm install --prefix .data\cli-release-audit\package --omit=dev --ignore-scripts --no-audit --no-fund
 ```
 
@@ -35,7 +35,7 @@ root that contains `release-content.json` and `migration-ledger.csv`:
 Push-Location C:\code\commentary-docs
 node docs\scripts\capture-cli-help.mjs `
   --package-dir C:\code\commentary\.data\cli-release-audit\package `
-  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.5.0.tgz
+  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.5.1.tgz
 Pop-Location
 ```
 

@@ -6,7 +6,7 @@ section: workflows
 contentType: workflow
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 order: 4
 ---
 
@@ -31,14 +31,14 @@ Use a Draft Review when the content is local, generated, or not ready for a repo
 5. Re-read the current revision. Earlier revisions remain available but cannot receive new comments.
 
 ```bash
-npx @commentary-dev/cli@0.5.0 review ./docs/spec.md --title "Product spec"
-npx @commentary-dev/cli@0.5.0 sync --message "Address review comments"
-npx @commentary-dev/cli@0.5.0 comments --format markdown --open
+npx @commentary-dev/cli@0.5.1 review ./docs/spec.md --title "Product spec"
+npx @commentary-dev/cli@0.5.1 sync --message "Address review comments"
+npx @commentary-dev/cli@0.5.1 comments --format markdown --open
 ```
 
 Example artifact: `docs/spec.md` has a “Data retention” section and a reviewer asks for the deletion window and affected stores. After editing locally and syncing, the review shows the new current revision while the previous revision stays readable. The original thread remains available at its semantic anchor for follow-up.
 
-The CLI requires Node.js 22 or newer. These commands use the published `@commentary-dev/cli@0.5.0`. See [CLI setup](../build/cli-draft-reviews.md).
+The CLI requires Node.js 22 or newer. These commands use the published `@commentary-dev/cli@0.5.1`. See [CLI setup](../build/cli-draft-reviews.md).
 
 ## Close the loop
 

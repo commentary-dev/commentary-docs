@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Discover the deployed `commentary_reviews` actions with the current credential.
@@ -85,4 +85,4 @@ committed replies. Access remains subject to the Review and source grants.
 
 See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).
 
-For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-project-feedback-loop/references/review-responder.md).
+For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-project-feedback-loop/references/review-responder.md).
