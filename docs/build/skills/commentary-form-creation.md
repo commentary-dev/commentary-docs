@@ -33,7 +33,7 @@ Define a stable form id, typed fields, required values, user-facing labels, safe
 
 ## Environment and limits
 
-Read the published v0.8.0 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-form-creation/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. Forms are source-authored; standalone API create/update is not the authoring route. Server validation is authoritative.
+Read the published v0.8.1 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-form-creation/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. Forms are source-authored; standalone API create/update is not the authoring route. Server validation is authoritative.
 
 ## Installation options
 
@@ -42,7 +42,7 @@ Read the published v0.8.0 [SKILL.md](https://github.com/commentary-dev/commentar
 With Node.js 22.20 or newer, run the release-pinned command and choose your supported agent and installation scope:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-form-creation
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-form-creation
 ```
 
 The installer keeps the complete skill folder, including supporting references. It does not install the plugin’s MCP configuration. For agent selection and setup, see [the installer guide](../plugins.md#npx-skills-installer).
@@ -52,7 +52,7 @@ The installer keeps the complete skill folder, including supporting references. 
 Use GitHub CLI 2.90.0 or newer to install the released skill for GitHub Copilot:
 
 ```bash
-gh skill install commentary-dev/commentary-skills commentary-form-creation@v0.8.0 --agent github-copilot
+gh skill install commentary-dev/commentary-skills commentary-form-creation@v0.8.1 --agent github-copilot
 ```
 
 This is a project-local installation. For a cloud agent, review and commit the installed skill files to the target repository so its checkout includes them.
@@ -73,10 +73,10 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-forms@commentary-skills
 ```
 
-Marketplace installs follow the current repository branch. The [plugin guide](../plugins/commentary-forms.md#install-this-plugin) explains the included skills and the pinned v0.8.0 alternative. Microsoft Copilot Cowork supports the [released plugin ZIP](../plugins.md#microsoft-copilot-cowork).
+Marketplace installs follow the current repository branch. The [plugin guide](../plugins/commentary-forms.md#install-this-plugin) explains the included skills and the pinned v0.8.1 alternative. Microsoft Copilot Cowork supports the [released plugin ZIP](../plugins.md#microsoft-copilot-cowork).
 
 ### Manual installation and verification
 
-For manual setup, download the [v0.8.0 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.0) and copy the complete `skills/commentary-form-creation/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
+For manual setup, download the [v0.8.1 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1) and copy the complete `skills/commentary-form-creation/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
 
 Refresh the agent’s skill list or restart its session, confirm `commentary-form-creation` is available, and try the [invocation above](#invoke). Complete the required [CLI](../cli.md), [MCP](../mcp.md), or [Developer access](../developer-access.md) setup separately. If the skill does not appear, check the selected agent and project/user scope; avoid installing a duplicate standalone copy when the plugin already provides it.

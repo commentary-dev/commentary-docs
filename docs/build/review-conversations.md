@@ -85,4 +85,4 @@ committed replies. Access remains subject to the Review and source grants.
 
 See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).
 
-For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-project-feedback-loop/references/review-responder.md).
+For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-project-feedback-loop/references/review-responder.md).

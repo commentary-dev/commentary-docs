@@ -33,7 +33,7 @@ Create the review from the exact proposal, ask focused questions, collect discus
 
 ## Environment and limits
 
-Read the published v0.8.0 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-brainstorm-review/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. Brainstorming is not an execution grant. Follow configured Polls/Consensus rules and preserve human authority.
+Read the published v0.8.1 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-brainstorm-review/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. Brainstorming is not an execution grant. Follow configured Polls/Consensus rules and preserve human authority.
 
 ## Installation options
 
@@ -42,7 +42,7 @@ Read the published v0.8.0 [SKILL.md](https://github.com/commentary-dev/commentar
 With Node.js 22.20 or newer, run the release-pinned command and choose your supported agent and installation scope:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-brainstorm-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-brainstorm-review
 ```
 
 The installer keeps the complete skill folder, including supporting references. It does not install the plugin’s MCP configuration. For agent selection and setup, see [the installer guide](../plugins.md#npx-skills-installer).
@@ -52,13 +52,13 @@ The installer keeps the complete skill folder, including supporting references. 
 Use GitHub CLI 2.90.0 or newer to install the released skill for GitHub Copilot:
 
 ```bash
-gh skill install commentary-dev/commentary-skills commentary-brainstorm-review@v0.8.0 --agent github-copilot
+gh skill install commentary-dev/commentary-skills commentary-brainstorm-review@v0.8.1 --agent github-copilot
 ```
 
 This is a project-local installation. For a cloud agent, review and commit the installed skill files to the target repository so its checkout includes them.
 
 ### Manual installation and verification
 
-For manual setup, download the [v0.8.0 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.0) and copy the complete `skills/commentary-brainstorm-review/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
+For manual setup, download the [v0.8.1 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1) and copy the complete `skills/commentary-brainstorm-review/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
 
 Refresh the agent’s skill list or restart its session, confirm `commentary-brainstorm-review` is available, and try the [invocation above](#invoke). Complete the required [CLI](../cli.md), [MCP](../mcp.md), or [Developer access](../developer-access.md) setup separately. If the skill does not appear, check the selected agent and project/user scope.
