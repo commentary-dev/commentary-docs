@@ -5,7 +5,7 @@ slug: reference/cli/interactions
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 updated: 2026-12-09
 ---
 
@@ -45,22 +45,27 @@ Usage: commentary decision case [options] [command]
 Read and contribute to workspace Decision cases.
 
 Options:
-  -h, --help                      display help for command
+  -h, --help                         display help for command
 
 Commands:
-  list [options]                  List authorized cases or assigned questions.
-  get [options] <case-id>         Read an authorized case and its current
-                                  proposal.
-  create [options]                Create a Decision draft from exact terms.
-  open [options] <case-id>        Open a draft and send its requests.
-  amend [options] <case-id>       Amend a proposal against its current case
-                                  version.
-  contribute [options] <case-id>  Give evidence, an answer or a recommendation
-                                  on the exact proposal.
-  report [options] <case-id>      Report work released by an exact outcome.
-  wait [options] <case-id>        Wait for the committed outcome on one exact
-                                  proposal revision.
-  help [command]                  display help for command
+  list [options]                     List authorized cases or assigned
+                                     questions.
+  get [options] <case-id>            Read an authorized case and its current
+                                     proposal.
+  create [options]                   Create a Decision draft from exact terms.
+  import [options]                   Import or update a register of Decision
+                                     drafts.
+  open [options] <case-id>           Open a draft and send its requests.
+  amend [options] <case-id>          Amend a proposal against its current case
+                                     version.
+  contribute [options] <case-id>     Give evidence, an answer or a
+                                     recommendation on the exact proposal.
+  report [options] <case-id>         Report work released by an exact outcome.
+  report-effect [options] <case-id>  Report the source revision that implements
+                                     an exact Decision effect.
+  wait [options] <case-id>           Wait for the committed outcome on one exact
+                                     proposal revision.
+  help [command]                     display help for command
 ```
 
 #### `commentary decision case amend --help`
@@ -123,6 +128,21 @@ Options:
   -h, --help             display help for command
 ```
 
+#### `commentary decision case import --help`
+
+```text
+Usage: commentary decision case import [options]
+
+Import or update a register of Decision drafts.
+
+Options:
+  --correlation-id <id>    Request correlation id.
+  --idempotency-key <key>  Reuse for an identical retry.
+  --file <path>            Read the JSON payload from a file.
+  --stdin                  Read the JSON payload from standard input.
+  -h, --help               display help for command
+```
+
 #### `commentary decision case list --help`
 
 ```text
@@ -159,6 +179,22 @@ Options:
 Usage: commentary decision case report [options] <case-id>
 
 Report work released by an exact outcome.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --file <path>                Read the JSON payload from a file.
+  --stdin                      Read the JSON payload from standard input.
+  --expected-version <number>  Current case version.
+  -h, --help                   display help for command
+```
+
+#### `commentary decision case report-effect --help`
+
+```text
+Usage: commentary decision case report-effect [options] <case-id>
+
+Report the source revision that implements an exact Decision effect.
 
 Options:
   --correlation-id <id>        Request correlation id.

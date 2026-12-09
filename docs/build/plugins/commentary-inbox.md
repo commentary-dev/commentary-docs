@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Use the Inbox plugin when an agent can do the work but needs a person to answer a question, choose an option, or approve a specific action. It keeps the request, response, and follow-up together so a decision does not disappear into a chat transcript.
@@ -37,7 +37,7 @@ Use the Inbox plugin to prepare a migration approval request. Explain the propos
 
 ## Included skills
 
-The [published v0.8.0 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/catalog/plugins.yaml) contains 8 skills in this bundle (plugin version 0.3.0). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
+The [published v0.8.1 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/catalog/plugins.yaml) contains 8 skills in this bundle (plugin version 0.3.1). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
 
 | Skill | What it contributes |
 | --- | --- |
@@ -76,21 +76,21 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-inbox@commentary-skills
 ```
 
-These marketplace commands use the repository's current default branch, which can be newer than the v0.8.0 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.8.0 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.0/commentary-inbox-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
+These marketplace commands use the repository's current default branch, which can be newer than the v0.8.1 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.8.1 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.1/commentary-inbox-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
 
 ### Other agents: install the skills with npx
 
-Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.8.0:
+Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.8.1:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-ask-human
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-request-approval
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-submit-revision
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-escalate-review
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-async-workflow
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-inbox-triage
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-workspace
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/design-effective-interactions
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-ask-human
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-request-approval
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-submit-revision
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-escalate-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-async-workflow
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-inbox-triage
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-workspace
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/design-effective-interactions
 ```
 
 This installs standalone skills, not the native plugin wrapper or MCP configuration. Connect [MCP](../mcp.md) or install and authenticate the [CLI](../cli.md) when the selected workflow requires it. See [all installation methods](../plugins.md#choose-an-installation-method), including GitHub CLI and Microsoft Copilot Cowork.

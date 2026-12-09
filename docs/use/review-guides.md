@@ -7,7 +7,7 @@ section: use
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Open a Review and choose **Prepare review** from **Review actions**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
@@ -25,6 +25,6 @@ Open **Conversations** to start or resume a shared thread. Use the context actio
 
 A conversation can propose an update to Expectations & evidence. An eligible editor checks and applies it from the thread. For an explicit decision or formal feedback, send a response request from the Review. The recipient can use the relevant reading path, inspect the material, and respond at the requested version.
 
-For a workspace case, select the relevant Guide section or source material and choose **Review actions → Draft a decision**. Review the suggested question and context, then save or open the case. **Cancel** returns to the same Review location without creating a case. See [Workspace Decisions](decisions.md).
+For a workspace case, select the relevant Guide section or source material and choose **Review actions → Draft a decision**. Review the suggested question and context, then save or open the case. **Cancel** returns to the same Review location without creating a case. To bring together multiple questions, recommendations, and linked outcomes, follow [Plan a rollout from a Review Guide](planning-with-decisions.md).
 
 For guide syntax, exact material links, and the responder, see [Build guided Reviews](/docs/build/guided-reviews) and [Review conversations](/docs/build/review-conversations).

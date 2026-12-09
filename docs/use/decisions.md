@@ -6,11 +6,13 @@ section: use
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 order: 13
 ---
 
 Open **Workspace → Work → Decisions** to find questions that need a recorded outcome. Use the queue to find cases that need your input or are blocking work. Open a case to see its current terms, prerequisites, participants, and related work. Check that you are in the intended workspace before opening a decision.
+
+Follow [Plan a rollout from a Review Guide](planning-with-decisions.md) to capture several linked Decisions, discuss them in the same conversation, and verify that the final plan reflects the approved wording.
 
 ## Draft and open a case
 

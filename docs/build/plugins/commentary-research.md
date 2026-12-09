@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 ---
 
 Use the Research plugin to connect a product question to a credible study plan and disciplined study participation. It pairs research-design practice with technical guidance for working inside an existing Commentary Research Study.

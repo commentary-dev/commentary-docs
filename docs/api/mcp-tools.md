@@ -276,6 +276,39 @@ Input schema:
       "if": {
         "properties": {
           "action": {
+            "const": "import"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "register",
+          "items"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "report_effect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "version",
+          "outcomeId",
+          "effectId",
+          "sourceRevision"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
             "const": "create"
           }
         }
@@ -420,7 +453,9 @@ Input schema:
               "open",
               "contribute",
               "report",
-              "resolve"
+              "resolve",
+              "import",
+              "report_effect"
             ]
           }
         }
@@ -442,9 +477,754 @@ Input schema:
         "open",
         "contribute",
         "report",
-        "resolve"
+        "resolve",
+        "import",
+        "report_effect"
       ],
       "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "register": {
+      "type": "string",
+      "description": "Register used by the selected Decisions action."
+    },
+    "project": {
+      "type": "string",
+      "description": "Project used by the selected Decisions action."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "terms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "Key used by the selected Decisions action."
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Version used by the selected Decisions action."
+          },
+          "terms": {
+            "type": "object",
+            "description": "Proposal terms for create or amend. Create needs a non-blank question. Amend preserves omitted terms where supported.",
+            "properties": {
+              "question": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 220,
+                "description": "Question used by the selected Decisions action."
+              },
+              "context": {
+                "type": "string",
+                "maxLength": 8000,
+                "description": "Context used by the selected Decisions action."
+              },
+              "consequence": {
+                "type": "string",
+                "maxLength": 3000,
+                "description": "Consequence used by the selected Decisions action."
+              },
+              "start": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "choose",
+                  "explore",
+                  "challenge"
+                ],
+                "description": "Allowed start value for the selected Decisions action."
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "scope",
+                  "ux",
+                  "architecture",
+                  "security",
+                  "delivery",
+                  "implementation",
+                  "knowledge"
+                ],
+                "description": "Allowed category value for the selected Decisions action."
+              },
+              "ownerId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "Stable owner identifier used by the selected Decisions action."
+              },
+              "participantIds": {
+                "type": "array",
+                "maxItems": 40,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "description": "Participant ids values used by the selected Decisions action."
+              },
+              "collaborators": {
+                "type": "array",
+                "maxItems": 40,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "description": "Collaborators values used by the selected Decisions action."
+              },
+              "proposalId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "ID of an alternative in this proposal, or null for no selected proposal."
+              },
+              "recommendation": {
+                "type": "object",
+                "required": [
+                  "alternativeId",
+                  "rationale"
+                ],
+                "properties": {
+                  "alternativeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable alternative identifier used by the selected Decisions action."
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "maxLength": 5000,
+                    "description": "Rationale used by the selected Decisions action."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Recommendation object used by the selected Decisions action."
+              },
+              "effects": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "expectation",
+                    "target"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Id used by the selected Decisions action."
+                    },
+                    "expectation": {
+                      "type": "string",
+                      "maxLength": 3000,
+                      "description": "Expectation used by the selected Decisions action."
+                    },
+                    "target": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "kind",
+                            "reviewId",
+                            "revision"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "review"
+                            },
+                            "reviewId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            },
+                            "revision": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            },
+                            "section": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            },
+                            "artifact": {
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "file": {
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "heading": {
+                              "type": "string",
+                              "maxLength": 200
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "kind",
+                            "artifactId",
+                            "revision"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "knowledge"
+                            },
+                            "artifactId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            },
+                            "revision": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{40}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "Explicit source or repository destination used by the selected action."
+                    },
+                    "wording": {
+                      "type": "string",
+                      "maxLength": 5000,
+                      "description": "Wording used by the selected Decisions action."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "description": "Effects values used by the selected Decisions action."
+              },
+              "alternatives": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "terms"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Omit for a new alternative. Retain the ID when amending an existing alternative."
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "minLength": 1,
+                      "description": "Human-readable title for the created or updated artifact."
+                    },
+                    "terms": {
+                      "type": "string",
+                      "maxLength": 8000,
+                      "minLength": 1,
+                      "description": "Terms used by the selected Decisions action."
+                    },
+                    "tradeoffs": {
+                      "type": "string",
+                      "maxLength": 1500,
+                      "description": "Tradeoffs used by the selected Decisions action."
+                    },
+                    "assumptions": {
+                      "type": "string",
+                      "maxLength": 1500,
+                      "description": "Assumptions used by the selected Decisions action."
+                    },
+                    "estimate": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "description": "Estimate used by the selected Decisions action."
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "maxItems": 12,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "label",
+                          "url"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "maxLength": 160,
+                            "minLength": 1,
+                            "description": "Label used by the selected Decisions action."
+                          },
+                          "url": {
+                            "type": "string",
+                            "maxLength": 1200,
+                            "minLength": 1,
+                            "description": "App-relative path or HTTPS URL without credentials."
+                          },
+                          "revision": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 180,
+                            "description": "Exact source revision when available."
+                          }
+                        }
+                      },
+                      "description": "Evidence references with a label, URL and optional exact source revision."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "markdown"
+                      ],
+                      "description": "Allowed format value for the selected Decisions action."
+                    },
+                    "visuals": {
+                      "type": "array",
+                      "maxItems": 4,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "caption"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 180,
+                            "description": "Id used by the selected Decisions action."
+                          },
+                          "caption": {
+                            "type": "string",
+                            "maxLength": 220,
+                            "minLength": 1,
+                            "description": "Caption used by the selected Decisions action."
+                          }
+                        }
+                      },
+                      "description": "Visuals values used by the selected Decisions action."
+                    }
+                  }
+                },
+                "description": "Alternatives values used by the selected Decisions action."
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "minLength": 1,
+                      "description": "Label used by the selected Decisions action."
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 1200,
+                      "minLength": 1,
+                      "description": "App-relative path or HTTPS URL without credentials."
+                    },
+                    "revision": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Exact source revision when available."
+                    }
+                  }
+                },
+                "description": "Evidence references with a label, URL and optional exact source revision."
+              },
+              "dueAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "ISO 8601 date and time with a timezone. Null or an empty string clears the deadline."
+              },
+              "policy": {
+                "type": "object",
+                "properties": {
+                  "approval": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "version",
+                          "type",
+                          "separationOfDuty"
+                        ],
+                        "description": "Provide eligibleActors or eligibleRoles. Quorum, order and requiredRoles are specific to their corresponding policy types.",
+                        "properties": {
+                          "version": {
+                            "const": 1
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "any_one",
+                              "all",
+                              "quorum",
+                              "ordered",
+                              "role_required"
+                            ]
+                          },
+                          "eligibleActors": {
+                            "type": "array",
+                            "maxItems": 100,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            }
+                          },
+                          "eligibleRoles": {
+                            "type": "array",
+                            "maxItems": 20,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            }
+                          },
+                          "quorum": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "order": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "actorId"
+                                  ],
+                                  "properties": {
+                                    "actorId": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 180
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "role"
+                                  ],
+                                  "properties": {
+                                    "role": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 180,
+                                      "description": "Eligible role identifier."
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "requiredRoles": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 20,
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "role",
+                                "count"
+                              ],
+                              "properties": {
+                                "role": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180,
+                                  "description": "Eligible role identifier."
+                                },
+                                "count": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              }
+                            }
+                          },
+                          "expiresAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "separationOfDuty": {
+                            "type": "object",
+                            "required": [
+                              "disallowCreator",
+                              "disallowRequester"
+                            ],
+                            "properties": {
+                              "disallowCreator": {
+                                "type": "boolean"
+                              },
+                              "disallowRequester": {
+                                "type": "boolean"
+                              },
+                              "independentRoles": {
+                                "type": "array",
+                                "maxItems": 20,
+                                "uniqueItems": true,
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "const": false
+                      }
+                    ],
+                    "description": "Omit for the default policy. False disables the approval step."
+                  },
+                  "consent": {
+                    "type": "array",
+                    "maxItems": 40,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
+                    "description": "Consent values used by the selected Decisions action."
+                  },
+                  "rationaleRequired": {
+                    "type": "boolean",
+                    "description": "Whether to enable rationale required for the selected Decisions action."
+                  },
+                  "evidenceRequired": {
+                    "type": "boolean",
+                    "description": "Whether to enable evidence required for the selected Decisions action."
+                  },
+                  "recommendation": {
+                    "type": "string",
+                    "enum": [
+                      "majority",
+                      "ranked"
+                    ],
+                    "description": "Allowed recommendation value for the selected Decisions action."
+                  }
+                },
+                "description": "Policy object used by the selected Decisions action."
+              },
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable project identifier used by the selected Decisions action."
+                  },
+                  "reviewId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable Web App Review identifier."
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Revision used by the selected Decisions action."
+                  },
+                  "suggestionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable suggestion identifier used by the selected Decisions action."
+                  },
+                  "predecessorId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable predecessor identifier used by the selected Decisions action."
+                  },
+                  "guidePath": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Guide path used by the selected Decisions action."
+                  },
+                  "guideSection": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Guide section used by the selected Decisions action."
+                  },
+                  "artifact": {
+                    "type": "string",
+                    "description": "Artifact used by the selected Decisions action."
+                  },
+                  "surface": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "description": "Surface used by the selected Decisions action."
+                  },
+                  "selection": {
+                    "type": "string",
+                    "maxLength": 400,
+                    "description": "Selection used by the selected Decisions action."
+                  },
+                  "threadId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Stable Commentary review-thread identifier."
+                  },
+                  "file": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "description": "File used by the selected Decisions action."
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Anchor used by the selected Decisions action."
+                  }
+                },
+                "description": "Exact URL origin authorized for the Web App Review."
+              },
+              "relations": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "id",
+                    "label"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "project",
+                        "tracker",
+                        "decision",
+                        "review",
+                        "investigation",
+                        "brainstorm"
+                      ],
+                      "description": "Allowed kind value for the selected Decisions action."
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Id used by the selected Decisions action."
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "minLength": 1,
+                      "description": "Label used by the selected Decisions action."
+                    },
+                    "revision": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Revision used by the selected Decisions action."
+                    },
+                    "alternativeId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180,
+                      "description": "Stable alternative identifier used by the selected Decisions action."
+                    },
+                    "blocking": {
+                      "type": "boolean",
+                      "description": "Whether to enable blocking for the selected Decisions action."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "prerequisite",
+                        "dependent"
+                      ],
+                      "description": "Allowed direction value for the selected Decisions action."
+                    }
+                  }
+                },
+                "description": "Relations values used by the selected Decisions action."
+              },
+              "issue": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "url",
+                  "mode"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "description": "Canonical GitHub issue URL."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "reference",
+                      "read"
+                    ],
+                    "description": "Allowed mode value for the selected Decisions action."
+                  }
+                },
+                "description": "Issue used by the selected Decisions action."
+              }
+            }
+          }
+        }
+      },
+      "description": "Items values used by the selected Decisions action."
     },
     "key": {
       "type": "string",
@@ -545,6 +1325,129 @@ Input schema:
             "null"
           ],
           "description": "ID of an alternative in this proposal, or null for no selected proposal."
+        },
+        "recommendation": {
+          "type": "object",
+          "required": [
+            "alternativeId",
+            "rationale"
+          ],
+          "properties": {
+            "alternativeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "Stable alternative identifier used by the selected Decisions action."
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 5000,
+              "description": "Rationale used by the selected Decisions action."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Recommendation object used by the selected Decisions action."
+        },
+        "effects": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "expectation",
+              "target"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "Id used by the selected Decisions action."
+              },
+              "expectation": {
+                "type": "string",
+                "maxLength": 3000,
+                "description": "Expectation used by the selected Decisions action."
+              },
+              "target": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "reviewId",
+                      "revision"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "review"
+                      },
+                      "reviewId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "revision": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "section": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "artifact": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "file": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "heading": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "artifactId",
+                      "revision"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "knowledge"
+                      },
+                      "artifactId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "revision": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ],
+                "description": "Explicit source or repository destination used by the selected action."
+              },
+              "wording": {
+                "type": "string",
+                "maxLength": 5000,
+                "description": "Wording used by the selected Decisions action."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Effects values used by the selected Decisions action."
         },
         "alternatives": {
           "type": "array",
@@ -939,6 +1842,23 @@ Input schema:
               "type": "string",
               "maxLength": 400,
               "description": "Selection used by the selected Decisions action."
+            },
+            "threadId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "Stable Commentary review-thread identifier."
+            },
+            "file": {
+              "type": "string",
+              "maxLength": 1000,
+              "description": "File used by the selected Decisions action."
+            },
+            "anchor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "Anchor used by the selected Decisions action."
             }
           },
           "description": "Exact URL origin authorized for the Web App Review."
@@ -1130,6 +2050,14 @@ Input schema:
     "relationId": {
       "type": "string",
       "description": "Stable relation identifier used by the selected Decisions action."
+    },
+    "effectId": {
+      "type": "string",
+      "description": "Stable effect identifier used by the selected Decisions action."
+    },
+    "sourceRevision": {
+      "type": "string",
+      "description": "Source revision used by the selected Decisions action."
     },
     "alternativeId": {
       "type": "string",

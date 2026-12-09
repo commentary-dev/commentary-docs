@@ -5,7 +5,7 @@ slug: reference/cli/workspace-inbox
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
+appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
 updated: 2026-12-09
 ---
 
