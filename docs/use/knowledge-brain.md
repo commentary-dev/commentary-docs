@@ -6,7 +6,7 @@ section: use
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
 ---
 
 Knowledge Brain review adds brain-aware navigation to the ordinary document review shell. Use it for source notes, generated wiki pages, research claims, project memory, or an Open Knowledge Format bundle that should be reviewed together. To search guidance across connected sources and manage corrections, open [workspace Knowledge](knowledge.md).

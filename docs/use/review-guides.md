@@ -7,7 +7,7 @@ section: use
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
 ---
 
 Open a Review and choose **Prepare review** from **Review actions**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.

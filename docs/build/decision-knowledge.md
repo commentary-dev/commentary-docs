@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-09
-appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
 ---
 
 Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout.
@@ -23,7 +23,7 @@ Use a registered Agent connection in the workspace that owns the case or referen
 
 Read the case and current version before opening, amending, or contributing to it. Check linked Review prerequisites, alternative IDs, and source revisions from the returned record. An agent can propose a case, contribute to an assigned question, and report fulfillment against an exact outcome. Eligible humans use the workspace and Inbox to record approval, vote, or exercise a veto. A reply in a Conversation records discussion and stays on that thread.
 
-When you contribute over HTTP, send the proposal `revision` as a JSON number. The released OpenAPI schema labels that field as a string. MCP accepts the string representation and converts it before writing the contribution.
+Use the current proposal `revision` returned by the case. Send it as a JSON integer over HTTP and as a decimal string through MCP. An answer needs the assigned question ID in `targetId`. Each evidence item needs a `label` and `url` and can include an exact source `revision`.
 
 ## Curate Git-backed Knowledge
 

@@ -11805,7 +11805,105 @@
               "type": "boolean"
             },
             "poll": {
-              "type": "object"
+              "type": "object",
+              "description": "New poll. Options need at least two non-blank labels.",
+              "required": [
+                "question",
+                "selectionMode",
+                "options"
+              ],
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 8000
+                },
+                "selectionMode": {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "multi"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 500,
+                        "description": "Displayed option label."
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 2000
+                      },
+                      "consensusMeaning": {
+                        "enum": [
+                          "none",
+                          "approval",
+                          "rejection",
+                          "needs_discussion",
+                          "out_of_scope",
+                          null
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 2
+                },
+                "consensus": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "standard",
+                        "decision",
+                        "informational",
+                        "approval",
+                        "choice",
+                        "multi_select_action",
+                        "blocker"
+                      ],
+                      "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                    },
+                    "threshold": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Fraction of eligible votes required for the outcome."
+                    },
+                    "minVotes": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Minimum number of eligible votes."
+                    },
+                    "requireClosed": {
+                      "type": "boolean",
+                      "description": "Wait for the poll to close before using its outcome."
+                    }
+                  }
+                }
+              }
             }
           },
           "required": [
@@ -13517,7 +13615,105 @@
               "type": "boolean"
             },
             "poll": {
-              "type": "object"
+              "type": "object",
+              "description": "New poll. Options need at least two non-blank labels.",
+              "required": [
+                "question",
+                "selectionMode",
+                "options"
+              ],
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 8000
+                },
+                "selectionMode": {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "multi"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 500,
+                        "description": "Displayed option label."
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 2000
+                      },
+                      "consensusMeaning": {
+                        "enum": [
+                          "none",
+                          "approval",
+                          "rejection",
+                          "needs_discussion",
+                          "out_of_scope",
+                          null
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 2
+                },
+                "consensus": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "standard",
+                        "decision",
+                        "informational",
+                        "approval",
+                        "choice",
+                        "multi_select_action",
+                        "blocker"
+                      ],
+                      "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                    },
+                    "threshold": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Fraction of eligible votes required for the outcome."
+                    },
+                    "minVotes": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Minimum number of eligible votes."
+                    },
+                    "requireClosed": {
+                      "type": "boolean",
+                      "description": "Wait for the poll to close before using its outcome."
+                    }
+                  }
+                }
+              }
             }
           },
           "required": [
@@ -15644,7 +15840,105 @@
               "type": "boolean"
             },
             "poll": {
-              "type": "object"
+              "type": "object",
+              "description": "New poll. Options need at least two non-blank labels.",
+              "required": [
+                "question",
+                "selectionMode",
+                "options"
+              ],
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 8000
+                },
+                "selectionMode": {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "multi"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 500,
+                        "description": "Displayed option label."
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 2000
+                      },
+                      "consensusMeaning": {
+                        "enum": [
+                          "none",
+                          "approval",
+                          "rejection",
+                          "needs_discussion",
+                          "out_of_scope",
+                          null
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 2
+                },
+                "consensus": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "standard",
+                        "decision",
+                        "informational",
+                        "approval",
+                        "choice",
+                        "multi_select_action",
+                        "blocker"
+                      ],
+                      "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                    },
+                    "threshold": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Fraction of eligible votes required for the outcome."
+                    },
+                    "minVotes": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Minimum number of eligible votes."
+                    },
+                    "requireClosed": {
+                      "type": "boolean",
+                      "description": "Wait for the poll to close before using its outcome."
+                    }
+                  }
+                }
+              }
             }
           },
           "required": [
@@ -36907,7 +37201,7 @@
       "rendererSdk": "commentary-tracker-v1 host broker only; no API credentials, Decision or direct Git write",
       "events": "ordered durable outbox; authorized opaque cursor pages, 10-second waits and bounded SSE batches; additive signed webhook wakeups"
     },
-    "digest": "caec8dc084b2329ffae802de54ca5f860e4d2ed2926ee84c12de779c521143fe"
+    "digest": "6732bbd9ed5d629b58483b98e192f8482e2b58fe91c589ef333580e1ad718ec7"
   },
   "servers": [
     {
@@ -52901,7 +53195,7 @@
         "tags": [
           "Draft reviews"
         ],
-        "summary": "Reply to a draft review comment.",
+        "summary": "Reply to a draft review comment with text or a poll.",
         "security": [
           {
             "bearerAuth": [
@@ -52952,7 +53246,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ThreadReplyRequest"
+                "$ref": "#/components/schemas/DraftThreadReplyRequest"
               }
             }
           }
@@ -60710,7 +61004,105 @@
                     "type": "boolean"
                   },
                   "poll": {
-                    "type": "object"
+                    "type": "object",
+                    "description": "New poll. Options need at least two non-blank labels.",
+                    "required": [
+                      "question",
+                      "selectionMode",
+                      "options"
+                    ],
+                    "properties": {
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 8000
+                      },
+                      "selectionMode": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "multi"
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "label"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string",
+                              "maxLength": 500,
+                              "description": "Displayed option label."
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 2000
+                            },
+                            "consensusMeaning": {
+                              "enum": [
+                                "none",
+                                "approval",
+                                "rejection",
+                                "needs_discussion",
+                                "out_of_scope",
+                                null
+                              ]
+                            }
+                          }
+                        },
+                        "minItems": 2
+                      },
+                      "consensus": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "standard",
+                              "decision",
+                              "informational",
+                              "approval",
+                              "choice",
+                              "multi_select_action",
+                              "blocker"
+                            ],
+                            "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Fraction of eligible votes required for the outcome."
+                          },
+                          "minVotes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Minimum number of eligible votes."
+                          },
+                          "requireClosed": {
+                            "type": "boolean",
+                            "description": "Wait for the poll to close before using its outcome."
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 "required": [
@@ -88663,7 +89055,105 @@
                     "type": "boolean"
                   },
                   "poll": {
-                    "type": "object"
+                    "type": "object",
+                    "description": "New poll. Options need at least two non-blank labels.",
+                    "required": [
+                      "question",
+                      "selectionMode",
+                      "options"
+                    ],
+                    "properties": {
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 8000
+                      },
+                      "selectionMode": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "multi"
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "label"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string",
+                              "maxLength": 500,
+                              "description": "Displayed option label."
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 2000
+                            },
+                            "consensusMeaning": {
+                              "enum": [
+                                "none",
+                                "approval",
+                                "rejection",
+                                "needs_discussion",
+                                "out_of_scope",
+                                null
+                              ]
+                            }
+                          }
+                        },
+                        "minItems": 2
+                      },
+                      "consensus": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "standard",
+                              "decision",
+                              "informational",
+                              "approval",
+                              "choice",
+                              "multi_select_action",
+                              "blocker"
+                            ],
+                            "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Fraction of eligible votes required for the outcome."
+                          },
+                          "minVotes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Minimum number of eligible votes."
+                          },
+                          "requireClosed": {
+                            "type": "boolean",
+                            "description": "Wait for the poll to close before using its outcome."
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 "required": [
@@ -93945,7 +94435,105 @@
                     "type": "boolean"
                   },
                   "poll": {
-                    "type": "object"
+                    "type": "object",
+                    "description": "New poll. Options need at least two non-blank labels.",
+                    "required": [
+                      "question",
+                      "selectionMode",
+                      "options"
+                    ],
+                    "properties": {
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 8000
+                      },
+                      "selectionMode": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "multi"
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "label"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string",
+                              "maxLength": 500,
+                              "description": "Displayed option label."
+                            },
+                            "description": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 2000
+                            },
+                            "consensusMeaning": {
+                              "enum": [
+                                "none",
+                                "approval",
+                                "rejection",
+                                "needs_discussion",
+                                "out_of_scope",
+                                null
+                              ]
+                            }
+                          }
+                        },
+                        "minItems": 2
+                      },
+                      "consensus": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "standard",
+                              "decision",
+                              "informational",
+                              "approval",
+                              "choice",
+                              "multi_select_action",
+                              "blocker"
+                            ],
+                            "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Fraction of eligible votes required for the outcome."
+                          },
+                          "minVotes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Minimum number of eligible votes."
+                          },
+                          "requireClosed": {
+                            "type": "boolean",
+                            "description": "Wait for the poll to close before using its outcome."
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 "required": [
@@ -130641,8 +131229,10 @@
                 "required": [
                   "action"
                 ],
+                "additionalProperties": false,
                 "properties": {
                   "action": {
+                    "type": "string",
                     "enum": [
                       "create",
                       "edit",
@@ -130832,7 +131422,15 @@
                     "type": "string"
                   },
                   "poll": {
-                    "type": "object"
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/ReviewPollCreate"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ReviewPollEdit"
+                      }
+                    ],
+                    "description": "Supply the new poll for create or a partial update for edit."
                   },
                   "selectedOptionIds": {
                     "type": "array",
@@ -130845,7 +131443,83 @@
                     "type": "string"
                   }
                 },
-                "additionalProperties": false
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "create"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "threadId",
+                        "commentId",
+                        "poll"
+                      ],
+                      "properties": {
+                        "poll": {
+                          "$ref": "#/components/schemas/ReviewPollCreate"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "edit"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "pollId",
+                        "poll"
+                      ],
+                      "properties": {
+                        "poll": {
+                          "$ref": "#/components/schemas/ReviewPollEdit"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "vote"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "pollId",
+                        "selectedOptionIds"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "clear_vote",
+                            "close",
+                            "reopen",
+                            "archive"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "pollId"
+                      ]
+                    }
+                  }
+                ]
               }
             }
           }
@@ -131825,11 +132499,16 @@
                   "artifact": {
                     "type": "string"
                   },
+                  "revision": {
+                    "type": "string",
+                    "description": "Exact Git commit of the artifact when creating a suggestion."
+                  },
                   "related": {
                     "type": "string"
                   },
                   "relatedRevision": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Exact Git commit of the related artifact, when supplied."
                   },
                   "kind": {
                     "type": "string",
@@ -131904,7 +132583,7 @@
           "Agents"
         ],
         "summary": "Report the authenticated Agent's listener state",
-        "description": "Start with a runtime and start key. Renew or stop with the returned lease. A lease expires in 60 seconds and grants no access.",
+        "description": "Start a 60-second listener lease for a registered Agent runtime. Renew it at the interval in renewAfterMs and stop it with the current lease. Each advertised capability also requires its workflow scopes.",
         "security": [
           {
             "bearerAuth": [
@@ -131942,13 +132621,16 @@
                     ]
                   },
                   "runtime": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Stable identifier for the listening runtime."
                   },
                   "key": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Required for start. Reuse only for a retry of the same start attempt."
                   },
                   "lease": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Required for renew and stop. Use the lease returned by start."
                   },
                   "capabilities": {
                     "type": "array",
@@ -131970,7 +132652,7 @@
         },
         "responses": {
           "200": {
-            "description": "Current projection or operation receipt.",
+            "description": "Current listener lease. Stopping sets expiresAt to the stop time.",
             "content": {
               "application/json": {
                 "schema": {
@@ -131979,7 +132661,27 @@
                     "data"
                   ],
                   "properties": {
-                    "data": {}
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "lease",
+                        "expiresAt",
+                        "renewAfterMs"
+                      ],
+                      "properties": {
+                        "lease": {
+                          "type": "string"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "renewAfterMs": {
+                          "type": "integer",
+                          "description": "Recommended interval before renewal in milliseconds."
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -132160,13 +132862,35 @@
                     "type": "string"
                   },
                   "version": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 1
                   },
                   "terms": {
-                    "type": "object"
+                    "$ref": "#/components/schemas/DecisionTermsInput"
+                  },
+                  "open": {
+                    "type": "boolean",
+                    "description": "Open a newly created proposal when current authority permits it."
+                  },
+                  "profileId": {
+                    "type": "string",
+                    "description": "Optional workspace Decision Profile for create."
                   },
                   "kind": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "question",
+                      "answer",
+                      "recommendation",
+                      "evidence",
+                      "objection",
+                      "support",
+                      "acknowledgement",
+                      "requested_activity",
+                      "requested_evidence",
+                      "alternative"
+                    ],
+                    "description": "Contribution type. Use answer with targetId for a question assigned to the connected agent."
                   },
                   "body": {
                     "type": "string"
@@ -132181,16 +132905,27 @@
                     ]
                   },
                   "revision": {
-                    "type": "string"
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Current Decision proposal revision for contribute. Send the revision from the case as a JSON number."
                   },
                   "targetId": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Contribution to reference, such as the assigned question when submitting an answer."
+                  },
+                  "alternativeId": {
+                    "type": "string",
+                    "description": "Current alternative to associate with a contribution, when applicable."
                   },
                   "outcomeId": {
                     "type": "string"
                   },
                   "relationId": {
                     "type": "string"
+                  },
+                  "agentId": {
+                    "type": "string",
+                    "description": "Eligible registered Agent to assign a contribution of kind question."
                   },
                   "status": {
                     "type": "string",
@@ -132202,11 +132937,176 @@
                   },
                   "evidence": {
                     "type": "array",
+                    "maxItems": 12,
                     "items": {
-                      "type": "object"
+                      "$ref": "#/components/schemas/DecisionEvidenceInput"
+                    },
+                    "description": "Evidence references with a label, URL and optional exact source revision."
+                  },
+                  "visuals": {
+                    "type": "array",
+                    "maxItems": 4,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "caption"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        },
+                        "caption": {
+                          "type": "string",
+                          "maxLength": 220,
+                          "minLength": 1
+                        }
+                      }
                     }
                   }
-                }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "create"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "terms"
+                      ],
+                      "properties": {
+                        "terms": {
+                          "required": [
+                            "question"
+                          ],
+                          "properties": {
+                            "question": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "amend",
+                            "open",
+                            "contribute",
+                            "report",
+                            "resolve"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "id",
+                        "version"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "amend"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "terms"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "contribute"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "kind",
+                        "body"
+                      ],
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "kind": {
+                                "const": "answer"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "targetId"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "kind": {
+                                "const": "question"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "agentId"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "kind": {
+                                "const": "alternative"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "title"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "report"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "outcomeId",
+                        "relationId",
+                        "status",
+                        "body"
+                      ]
+                    }
+                  }
+                ]
               }
             }
           }
@@ -132278,7 +133178,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Workspace bound to the account credential."
+            "description": "Workspace bound to the account credential. Required when scope is knowledge or decisions."
           },
           {
             "name": "scope",
@@ -132408,7 +133308,7 @@
           "Conversations"
         ],
         "summary": "Start a public thread or send an authorized reply",
-        "description": "Agents can post in their authorized scope. A human starts private threads in the browser. Conversation messages cannot record approvals or votes.",
+        "description": "Agents can post in their authorized scope. For start, provide title. For send, provide thread, message, citations, and mentions. Send empty arrays when there are no citations or mentions. A human starts private threads in the browser. Conversation messages cannot record approvals or votes.",
         "security": [
           {
             "bearerAuth": [
@@ -132436,7 +133336,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Workspace bound to the account credential."
+            "description": "Workspace bound to the account credential. Required when scope is knowledge or decisions."
           },
           {
             "name": "scope",
@@ -134586,15 +135486,31 @@
           "blockId",
           "nodeType",
           "sourceLineStart",
-          "sourceLineEnd",
-          "bodyMarkdown"
+          "sourceLineEnd"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "bodyMarkdown"
+            ],
+            "properties": {
+              "bodyMarkdown": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          {
+            "required": [
+              "poll"
+            ]
+          }
         ],
         "properties": {
           "requestDecision": {
             "type": "boolean"
           },
           "poll": {
-            "type": "object"
+            "$ref": "#/components/schemas/ReviewPollCreate"
           },
           "provider": {
             "type": "string",
@@ -134700,6 +135616,41 @@
               "string",
               "null"
             ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "DraftThreadReplyRequest": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "bodyMarkdown"
+            ],
+            "properties": {
+              "bodyMarkdown": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          {
+            "required": [
+              "poll"
+            ]
+          }
+        ],
+        "properties": {
+          "bodyMarkdown": {
+            "type": "string"
+          },
+          "agentAlias": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "poll": {
+            "$ref": "#/components/schemas/ReviewPollCreate"
           }
         },
         "additionalProperties": false
@@ -135221,15 +136172,31 @@
           "blockId",
           "nodeType",
           "sourceLineStart",
-          "sourceLineEnd",
-          "bodyMarkdown"
+          "sourceLineEnd"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "bodyMarkdown"
+            ],
+            "properties": {
+              "bodyMarkdown": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          {
+            "required": [
+              "poll"
+            ]
+          }
         ],
         "properties": {
           "requestDecision": {
             "type": "boolean"
           },
           "poll": {
-            "type": "object"
+            "$ref": "#/components/schemas/ReviewPollCreate"
           },
           "fileId": {
             "type": [
@@ -135601,8 +136568,7 @@
               "null"
             ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "WebAppScreenshotContextInput": {
         "type": "object",
@@ -135684,8 +136650,7 @@
               "null"
             ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "CreateWebAppReviewCommentRequest": {
         "oneOf": [
@@ -135701,6 +136666,12 @@
               },
               "bodyMarkdown": {
                 "type": "string"
+              },
+              "poll": {
+                "$ref": "#/components/schemas/ReviewPollCreate"
+              },
+              "requestDecision": {
+                "type": "boolean"
               },
               "reviewSessionId": {
                 "type": [
@@ -135738,16 +136709,22 @@
                   "bodyMarkdown": {
                     "type": "string"
                   },
+                  "poll": {
+                    "$ref": "#/components/schemas/ReviewPollCreate"
+                  },
+                  "requestDecision": {
+                    "type": "boolean"
+                  },
                   "reviewSessionId": {
                     "type": [
                       "string",
                       "null"
                     ]
                   }
-                },
-                "additionalProperties": false
+                }
               }
-            ]
+            ],
+            "unevaluatedProperties": false
           },
           {
             "allOf": [
@@ -135763,16 +136740,22 @@
                   "bodyMarkdown": {
                     "type": "string"
                   },
+                  "poll": {
+                    "$ref": "#/components/schemas/ReviewPollCreate"
+                  },
+                  "requestDecision": {
+                    "type": "boolean"
+                  },
                   "reviewSessionId": {
                     "type": [
                       "string",
                       "null"
                     ]
                   }
-                },
-                "additionalProperties": false
+                }
               }
-            ]
+            ],
+            "unevaluatedProperties": false
           }
         ]
       },
@@ -136150,6 +137133,201 @@
                   },
                   "additionalProperties": false
                 }
+              }
+            }
+          }
+        }
+      },
+      "ReviewPollCreate": {
+        "type": "object",
+        "description": "New poll. Options need at least two non-blank labels.",
+        "required": [
+          "question",
+          "selectionMode",
+          "options"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 8000
+          },
+          "selectionMode": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multi"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "Displayed option label."
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 2000
+                },
+                "consensusMeaning": {
+                  "enum": [
+                    "none",
+                    "approval",
+                    "rejection",
+                    "needs_discussion",
+                    "out_of_scope",
+                    null
+                  ]
+                }
+              }
+            },
+            "minItems": 2
+          },
+          "consensus": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "decision",
+                  "informational",
+                  "approval",
+                  "choice",
+                  "multi_select_action",
+                  "blocker"
+                ],
+                "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Fraction of eligible votes required for the outcome."
+              },
+              "minVotes": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Minimum number of eligible votes."
+              },
+              "requireClosed": {
+                "type": "boolean",
+                "description": "Wait for the poll to close before using its outcome."
+              }
+            }
+          }
+        }
+      },
+      "ReviewPollEdit": {
+        "type": "object",
+        "description": "Partial update. Options append to the current options, with at most 20 total. Selection mode is set at creation.",
+        "properties": {
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 8000
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "Displayed option label."
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 2000
+                },
+                "consensusMeaning": {
+                  "enum": [
+                    "none",
+                    "approval",
+                    "rejection",
+                    "needs_discussion",
+                    "out_of_scope",
+                    null
+                  ]
+                }
+              }
+            }
+          },
+          "consensus": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "decision",
+                  "informational",
+                  "approval",
+                  "choice",
+                  "multi_select_action",
+                  "blocker"
+                ],
+                "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Fraction of eligible votes required for the outcome."
+              },
+              "minVotes": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Minimum number of eligible votes."
+              },
+              "requireClosed": {
+                "type": "boolean",
+                "description": "Wait for the poll to close before using its outcome."
               }
             }
           }
@@ -137504,6 +138682,554 @@
             "type": "string",
             "maxLength": 6000,
             "description": "Markdown introduction published to authorized Inbox recipients. Send an empty string to remove it."
+          }
+        }
+      },
+      "DecisionTermsInput": {
+        "type": "object",
+        "description": "Proposal terms for create or amend. Create needs a non-blank question. Amend preserves omitted terms where supported.",
+        "properties": {
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 220
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "consequence": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "start": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "choose",
+              "explore",
+              "challenge"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "scope",
+              "ux",
+              "architecture",
+              "security",
+              "delivery",
+              "implementation",
+              "knowledge"
+            ]
+          },
+          "ownerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "participantIds": {
+            "type": "array",
+            "maxItems": 40,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "collaborators": {
+            "type": "array",
+            "maxItems": 40,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "proposalId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID of an alternative in this proposal, or null for no selected proposal."
+          },
+          "alternatives": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "terms"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180,
+                  "description": "Omit for a new alternative. Retain the ID when amending an existing alternative."
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1
+                },
+                "terms": {
+                  "type": "string",
+                  "maxLength": 8000,
+                  "minLength": 1
+                },
+                "tradeoffs": {
+                  "type": "string",
+                  "maxLength": 1500
+                },
+                "assumptions": {
+                  "type": "string",
+                  "maxLength": 1500
+                },
+                "estimate": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "evidence": {
+                  "type": "array",
+                  "maxItems": 12,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "url"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "minLength": 1
+                      },
+                      "url": {
+                        "type": "string",
+                        "maxLength": 1200,
+                        "minLength": 1,
+                        "description": "App-relative path or HTTPS URL without credentials."
+                      },
+                      "revision": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180,
+                        "description": "Exact source revision when available."
+                      }
+                    }
+                  },
+                  "description": "Evidence references with a label, URL and optional exact source revision."
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "markdown"
+                  ]
+                },
+                "visuals": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "caption"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "caption": {
+                        "type": "string",
+                        "maxLength": 220,
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 1200,
+                  "minLength": 1,
+                  "description": "App-relative path or HTTPS URL without credentials."
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180,
+                  "description": "Exact source revision when available."
+                }
+              }
+            },
+            "description": "Evidence references with a label, URL and optional exact source revision."
+          },
+          "dueAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 8601 date and time with a timezone. Null or an empty string clears the deadline."
+          },
+          "policy": {
+            "type": "object",
+            "properties": {
+              "approval": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "version",
+                      "type",
+                      "separationOfDuty"
+                    ],
+                    "description": "Provide eligibleActors or eligibleRoles. Quorum, order and requiredRoles are specific to their corresponding policy types.",
+                    "properties": {
+                      "version": {
+                        "const": 1
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "any_one",
+                          "all",
+                          "quorum",
+                          "ordered",
+                          "role_required"
+                        ]
+                      },
+                      "eligibleActors": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        }
+                      },
+                      "eligibleRoles": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        }
+                      },
+                      "quorum": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "order": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "actorId"
+                              ],
+                              "properties": {
+                                "actorId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "role"
+                              ],
+                              "properties": {
+                                "role": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180,
+                                  "description": "Eligible role identifier."
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "requiredRoles": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "role",
+                            "count"
+                          ],
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180,
+                              "description": "Eligible role identifier."
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            }
+                          }
+                        }
+                      },
+                      "expiresAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      },
+                      "separationOfDuty": {
+                        "type": "object",
+                        "required": [
+                          "disallowCreator",
+                          "disallowRequester"
+                        ],
+                        "properties": {
+                          "disallowCreator": {
+                            "type": "boolean"
+                          },
+                          "disallowRequester": {
+                            "type": "boolean"
+                          },
+                          "independentRoles": {
+                            "type": "array",
+                            "maxItems": 20,
+                            "uniqueItems": true,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 180
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "const": false
+                  }
+                ],
+                "description": "Omit for the default policy. False disables the approval step."
+              },
+              "consent": {
+                "type": "array",
+                "maxItems": 40,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "rationaleRequired": {
+                "type": "boolean"
+              },
+              "evidenceRequired": {
+                "type": "boolean"
+              },
+              "recommendation": {
+                "type": "string",
+                "enum": [
+                  "majority",
+                  "ranked"
+                ]
+              }
+            }
+          },
+          "origin": {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "reviewId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "suggestionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "predecessorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "guidePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "guideSection": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "artifact": {
+                "type": "string"
+              },
+              "surface": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "selection": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          },
+          "relations": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "id",
+                "label"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "project",
+                    "tracker",
+                    "decision",
+                    "review",
+                    "investigation",
+                    "brainstorm"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "alternativeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "blocking": {
+                  "type": "boolean"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "prerequisite",
+                    "dependent"
+                  ]
+                }
+              }
+            }
+          },
+          "issue": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "url",
+              "mode"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "Canonical GitHub issue URL."
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "reference",
+                  "read"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "DecisionEvidenceInput": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "description": "App-relative path or HTTPS URL without credentials."
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "Exact source revision when available."
           }
         }
       },
@@ -139904,7 +141630,105 @@
             "type": "boolean"
           },
           "poll": {
-            "type": "object"
+            "type": "object",
+            "description": "New poll. Options need at least two non-blank labels.",
+            "required": [
+              "question",
+              "selectionMode",
+              "options"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 8000
+              },
+              "selectionMode": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multi"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "description": "Displayed option label."
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 2000
+                    },
+                    "consensusMeaning": {
+                      "enum": [
+                        "none",
+                        "approval",
+                        "rejection",
+                        "needs_discussion",
+                        "out_of_scope",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "consensus": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "decision",
+                      "informational",
+                      "approval",
+                      "choice",
+                      "multi_select_action",
+                      "blocker"
+                    ],
+                    "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Fraction of eligible votes required for the outcome."
+                  },
+                  "minVotes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Minimum number of eligible votes."
+                  },
+                  "requireClosed": {
+                    "type": "boolean",
+                    "description": "Wait for the poll to close before using its outcome."
+                  }
+                }
+              }
+            }
           }
         },
         "required": [
@@ -151998,7 +153822,105 @@
             "type": "boolean"
           },
           "poll": {
-            "type": "object"
+            "type": "object",
+            "description": "New poll. Options need at least two non-blank labels.",
+            "required": [
+              "question",
+              "selectionMode",
+              "options"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 8000
+              },
+              "selectionMode": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multi"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "description": "Displayed option label."
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 2000
+                    },
+                    "consensusMeaning": {
+                      "enum": [
+                        "none",
+                        "approval",
+                        "rejection",
+                        "needs_discussion",
+                        "out_of_scope",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "consensus": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "decision",
+                      "informational",
+                      "approval",
+                      "choice",
+                      "multi_select_action",
+                      "blocker"
+                    ],
+                    "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Fraction of eligible votes required for the outcome."
+                  },
+                  "minVotes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Minimum number of eligible votes."
+                  },
+                  "requireClosed": {
+                    "type": "boolean",
+                    "description": "Wait for the poll to close before using its outcome."
+                  }
+                }
+              }
+            }
           }
         },
         "required": [
@@ -154125,7 +156047,105 @@
             "type": "boolean"
           },
           "poll": {
-            "type": "object"
+            "type": "object",
+            "description": "New poll. Options need at least two non-blank labels.",
+            "required": [
+              "question",
+              "selectionMode",
+              "options"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 8000
+              },
+              "selectionMode": {
+                "type": "string",
+                "enum": [
+                  "single",
+                  "multi"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "description": "Displayed option label."
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 2000
+                    },
+                    "consensusMeaning": {
+                      "enum": [
+                        "none",
+                        "approval",
+                        "rejection",
+                        "needs_discussion",
+                        "out_of_scope",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "consensus": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "decision",
+                      "informational",
+                      "approval",
+                      "choice",
+                      "multi_select_action",
+                      "blocker"
+                    ],
+                    "description": "Use standard for an advisory poll or decision for a Consensus poll. Informational is a legacy alias for standard. Approval, choice, multi_select_action and blocker are legacy aliases for decision."
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Fraction of eligible votes required for the outcome."
+                  },
+                  "minVotes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Minimum number of eligible votes."
+                  },
+                  "requireClosed": {
+                    "type": "boolean",
+                    "description": "Wait for the poll to close before using its outcome."
+                  }
+                }
+              }
+            }
           }
         },
         "required": [

@@ -56,7 +56,7 @@ OpenAPI version: `3.1.0`
 | `DELETE` | `/api/v1/draft-reviews/{sessionId}/access/{accessGrantId}` | Remove a draft review access grant. | commentary.draft_reviews.share |
 | `GET` | `/api/v1/draft-reviews/{sessionId}/comments` | List comments for a draft review. | commentary.comments.read |
 | `POST` | `/api/v1/draft-reviews/{sessionId}/comments` | Create a comment thread on a draft review. | commentary.comments.write |
-| `POST` | `/api/v1/draft-reviews/{sessionId}/comments/{threadId}/replies` | Reply to a draft review comment. | commentary.comments.write |
+| `POST` | `/api/v1/draft-reviews/{sessionId}/comments/{threadId}/replies` | Reply to a draft review comment with text or a poll. | commentary.comments.write |
 | `POST` | `/api/v1/draft-reviews/{sessionId}/comments/{threadId}/status` | Resolve or reopen a draft review comment. | commentary.comments.status |
 | `GET` | `/api/v1/draft-reviews/{sessionId}/events` | Stream draft review live events using Server-Sent Events. | commentary.comments.read |
 | `GET` | `/api/v1/draft-reviews/{sessionId}/files` | List draft review files. | commentary.review.read |

@@ -6,7 +6,7 @@ section: reference
 contentType: reference
 published: true
 updated: 2026-10-25
-appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+appBaselineSha: 6e870a06c292ada31b91f6d81d43197d702a4942
 ---
 
 Project-domain integrations expose authenticated HTTP operations and grouped MCP actions for Projects, Trackers, Review packages, Project Review Sessions, source snapshots, and evidence. Exact deployed operations and request shapes are in the generated [HTTP operation reference](https://commentary.dev/docs/reference/api-operations) and [MCP tool reference](https://commentary.dev/docs/reference/mcp-operations).
