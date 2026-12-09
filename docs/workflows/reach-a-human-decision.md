@@ -5,13 +5,13 @@ slug: workflows/reach-a-human-decision
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 7
 ---
 
 
-Use this workflow when a review needs an explicit decision on a proposal. A comment thread, poll outcome, accepted proposal, applied revision, resolved conversation, and human approval are separate facts. Record each at the point it becomes true.
+Use this workflow when a Review needs an explicit decision on a proposal through Consensus. To open a separately tracked case linked to an exact Review location or work item, follow [Workspace Decisions](../use/decisions.md). A comment thread, poll outcome, accepted proposal, applied revision, resolved conversation, and human approval are separate facts. Record each at the point it becomes true.
 
 ## Prepare the review
 

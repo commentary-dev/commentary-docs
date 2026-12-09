@@ -5,13 +5,13 @@ slug: use/review-collaboration
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 6
 ---
 
 
-Polls and Consensus are independently configured per review; both are off for new reviews. Open **Review settings** to enable the feature needed. Settings persist across files and revisions; packages and backing drafts share one canonical review, while Review guides keep independent discussions.
+Polls and Consensus are independently configured per review and start off for new reviews. For a separately tracked case with linked work and its own approval rules, use [Workspace Decisions](decisions.md). Open **Review settings** to enable the feature needed. Settings persist across files and revisions; packages and backing drafts share one canonical review, while Review guides keep independent discussions.
 
 Standard polls collect non-binding feedback. Decision polls require Polls and Consensus together, explicit outcomes, and the configured threshold. A poll does not clear a blocker.
 

@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "5e252e66b816d23b32c12550c434ca82c53ffbe6",
-  "appImageDigest": "sha256:8f37209112e614dd652cf65a0db81ce68f805bdf33d2b7323e92c82b6238944e",
-  "verifiedAt": "2026-12-07T06:24:48.1542333Z",
-  "evidence": "Successful production deployment and PostgreSQL migration: https://github.com/srulyt/commentary/actions/runs/47756628349. Health reported the exact release commit. Production web and worker images both resolved to the recorded immutable digest. The Review SDK and skills releases were independently verified. The CLI release ran the live production suite. Its published npm tarball was downloaded and verified against npm integrity.",
+  "appBaselineSha": "c54f852298d28800e551a1ad9d2d39d8f86320b8",
+  "appImageDigest": "sha256:b7cfe2b35ac38482aa95b1a58928d6293927b9867380f6c7cb866f5ff6f23b2e",
+  "verifiedAt": "2026-12-09T08:48:17Z",
+  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48251621622 succeeded. Production and staging health returned the exact merge commit. Production release logs identify the immutable image. The live OpenAPI contract was compared with the released source. The CLI tarball SHA-256 and the published SDK versions and skills tag were verified independently. CLI 0.5.0 publication and production tests: https://github.com/commentary-dev/commentary-cli/actions/runs/48262837437. The downloaded tarball matches registry SHA-512 integrity and the reference was regenerated from its executable. Skills v0.8.0 publishes six Cowork bundles.",
   "packages": {
-    "@commentary-dev/cli": "0.4.0",
+    "@commentary-dev/cli": "0.5.0",
     "@commentary-dev/review-sdk": "0.3.4",
     "@commentary-dev/forms-sdk": "0.1.0",
-    "commentary-skills": "0.7.0"
+    "commentary-skills": "0.8.0"
   },
   "unpublishedPackages": [
     "@commentary-dev/agent-sdk",
     "@commentary-dev/tracker-sdk"
   ],
   "contracts": {
-    "docs/api/openapi.json": "0bd124218c57102736508956d769f17416f1b5c4521a297d8fe657baf98fe0d0",
-    "docs/api/mcp-tools.md": "f603a71e9b2d4f70a8a80f4f835b828e04b38dac120ba21f8a10e99e10ed7762"
+    "docs/api/openapi.json": "76adf18cd022e1bfd5607e9c01d5abbae487635b78760634a449b61a41a2fb5c",
+    "docs/api/mcp-tools.md": "ce81d87ddd4a49b223c3eda6f085f7a9351a381d7cafdf4d0a6d0d13e67073fd"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
-    "ref": "v0.7.0",
-    "sourceSha": "e1292847f8d9f2c0f5d37f603117ad4f63ac7ec9",
-    "publishedAt": "2026-12-07T06:25:21Z"
+    "ref": "v0.8.0",
+    "sourceSha": "91b4eb7c807373fb392faa10457bf5206e5b1036",
+    "publishedAt": "2026-12-09T08:43:57Z"
   }
 }

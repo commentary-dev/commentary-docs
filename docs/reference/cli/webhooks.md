@@ -5,8 +5,8 @@ slug: reference/cli/webhooks
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
-updated: 2026-12-07
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+updated: 2026-12-09
 ---
 
 Released command help for scoped webhook subscriptions and delivery receipts.

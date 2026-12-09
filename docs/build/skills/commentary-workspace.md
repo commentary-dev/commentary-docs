@@ -1,21 +1,21 @@
 ---
 title: Workspace Discovery
-description: Discover granted workspace Resources and team queues; link and rename authorized reviews.
+description: Discover granted work and follow scoped Conversations, Decisions, and Knowledge curation.
 slug: build/skills/commentary-workspace
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 ---
 
-**Purpose:** Discover granted workspace Resources and team queues; link and rename authorized reviews.
+**Purpose:** Discover granted work and follow scoped Conversations, Decisions, and Knowledge curation.
 
 **Use it when:** Use when an agent needs to locate work in a granted workspace.
 
 ## Install
 
-This skill is included in the [Commentary Inbox plugin](../plugins/commentary-inbox.md). Install the bundle for its related workflows, or install this skill on its own. [Copy the installation commands](#installation-options) at the end of this page.
+The released Inbox, Review, Projects, and Engineering Review bundles include this skill. Install one from [Commentary plugins](../plugins.md) or install the standalone skill. [Copy the installation commands](#installation-options) at the end of this page.
 
 ## Invoke
 
@@ -29,11 +29,11 @@ Use `commentary-workspace` to find the release-readiness review in workspace `ws
 
 ## Workflow
 
-Read the workspace binding and allowed collections, filter for the named Resource, inspect its association, and perform only explicitly allowed linking or renaming actions.
+Read the workspace binding and allowed collections, filter for the named Resource, inspect its association, and perform only explicitly allowed linking or renaming actions. For a workspace Decision case, Git-backed Knowledge, or a scoped Conversation, follow the [released workspace workflow guide](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-workspace/references/workspace-conversations.md). Use the exact Review revision, Knowledge artifact commit, or Decision case version from the authorized host. An agent may contribute or draft a reply. The eligible human applies the draft and records any approval or ballot. See [the transport and API guide](../decision-knowledge.md).
 
 ## Environment and limits
 
-Read the published v0.7.0 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.7.0/skills/commentary-workspace/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. A workspace grant does not confer provider access, human governance, or permission to read inaccessible linked Resources.
+Read the published v0.8.0 [SKILL.md](https://github.com/commentary-dev/commentary-skills/blob/v0.8.0/skills/commentary-workspace/SKILL.md) and its referenced files for the exact transport, scopes, target, and environment settings; those instructions are authoritative for this skill. For transport setup, see [CLI](../cli.md), [MCP](../mcp.md), and [Developer access](../developer-access.md). Never store credentials in the skill folder or send them to a renderer. A workspace grant does not confer provider access, human governance, or permission to read inaccessible linked Resources.
 
 ## Installation options
 
@@ -42,7 +42,7 @@ Read the published v0.7.0 [SKILL.md](https://github.com/commentary-dev/commentar
 With Node.js 22.20 or newer, run the release-pinned command and choose your supported agent and installation scope:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.7.0/skills/commentary-workspace
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.0/skills/commentary-workspace
 ```
 
 The installer keeps the complete skill folder, including supporting references. It does not install the plugin’s MCP configuration. For agent selection and setup, see [the installer guide](../plugins.md#npx-skills-installer).
@@ -52,7 +52,7 @@ The installer keeps the complete skill folder, including supporting references. 
 Use GitHub CLI 2.90.0 or newer to install the released skill for GitHub Copilot:
 
 ```bash
-gh skill install commentary-dev/commentary-skills commentary-workspace@v0.7.0 --agent github-copilot
+gh skill install commentary-dev/commentary-skills commentary-workspace@v0.8.0 --agent github-copilot
 ```
 
 This is a project-local installation. For a cloud agent, review and commit the installed skill files to the target repository so its checkout includes them.
@@ -73,10 +73,10 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-inbox@commentary-skills
 ```
 
-Marketplace installs follow the current repository branch. The [plugin guide](../plugins/commentary-inbox.md#install-this-plugin) explains the included skills and the pinned v0.7.0 alternative. Microsoft Copilot Cowork supports the [released plugin ZIP](../plugins.md#microsoft-copilot-cowork).
+Marketplace installs follow the current repository branch. The [plugin guide](../plugins/commentary-inbox.md#install-this-plugin) explains the included skills and the pinned v0.8.0 alternative. Microsoft Copilot Cowork supports the [released plugin ZIP](../plugins.md#microsoft-copilot-cowork).
 
 ### Manual installation and verification
 
-For manual setup, download the [v0.7.0 source](https://github.com/commentary-dev/commentary-skills/tree/v0.7.0) and copy the complete `skills/commentary-workspace/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
+For manual setup, download the [v0.8.0 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.0) and copy the complete `skills/commentary-workspace/` folder into your agent’s documented skills directory. Preserve references and metadata rather than copying only `SKILL.md`.
 
 Refresh the agent’s skill list or restart its session, confirm `commentary-workspace` is available, and try the [invocation above](#invoke). Complete the required [CLI](../cli.md), [MCP](../mcp.md), or [Developer access](../developer-access.md) setup separately. If the skill does not appear, check the selected agent and project/user scope; avoid installing a duplicate standalone copy when the plugin already provides it.

@@ -5,13 +5,13 @@ slug: use/research-studies
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 13
 ---
 
 
-Research Studies combine documents, interactive activities, and structured Forms into one participant workflow. In the selected workspace, open **Research & knowledge → Research studies**, then choose **New research study**.
+Research Studies combine documents, interactive activities, and structured Forms into one participant workflow. In the selected workspace, open **Research & Forms → Research studies**, then choose **New research study**.
 
 ## Build a linear workflow
 

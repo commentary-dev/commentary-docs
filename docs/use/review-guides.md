@@ -6,8 +6,8 @@ slug: use/review-guides
 section: use
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 ---
 
 Open a Review and choose **Prepare review** from **Review actions**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
@@ -24,5 +24,7 @@ Open a Review and choose **Prepare review** from **Review actions**. A prepared 
 Open **Conversations** to start or resume a shared thread. Use the context action on a section, selected text, record entry, or source range to attach an exact citation. Keep comments anchored in Source review when the feedback belongs on the source itself.
 
 A conversation can propose an update to Expectations & evidence. An eligible editor checks and applies it from the thread. For an explicit decision or formal feedback, send a response request from the Review. The recipient can use the relevant reading path, inspect the material, and respond at the requested version.
+
+For a workspace case, select the relevant Guide section or source material and choose **Review actions → Draft a decision**. Review the suggested question and context, then save or open the case. **Cancel** returns to the same Review location without creating a case. See [Workspace Decisions](decisions.md).
 
 For guide syntax, exact material links, and the responder, see [Build guided Reviews](/docs/build/guided-reviews) and [Review conversations](/docs/build/review-conversations).

@@ -1,17 +1,17 @@
 ---
 title: Forms and Knowledge
-description: Find source-backed Forms and Knowledge Brain reviews in the Research and knowledge workspace area.
+description: Find source-backed Forms, workspace Knowledge, and Knowledge Brain reviews.
 slug: use/forms-and-knowledge
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 14
 ---
 
 
-**Research & knowledge** groups source-backed Forms, Research Studies, and Knowledge. These objects have different jobs: Forms collect validated structured answers; Research Studies sequence participant work; Knowledge Brain helps reviewers inspect linked source and generated knowledge.
+Open **Research & Forms** in the workspace for source-backed Forms and Research Studies. Forms collect validated structured answers, and studies sequence participant work. Open [Knowledge](knowledge.md) to explore and curate Git-backed guidance. Knowledge Brain brings source and generated material together inside a repository Review.
 
 ## Forms
 
@@ -21,6 +21,6 @@ Review mode can inspect required questions without filling them. Final submissio
 
 ## Knowledge Brain
 
-Open a Brain-aware repository review to navigate sources, wiki pages, outputs, and control files together. Follow provenance, backlinks, and findings, but treat automated health analysis as an aid rather than proof. Public readers are read-only and do not show private comments.
+Open a Brain-aware repository review to navigate sources, wiki pages, outputs, and control files together. Use provenance, backlinks, and findings to guide inspection, then check the original source for claims that matter. Public readers are read-only and do not show private comments.
 
 See [review a knowledge-base update](../workflows/review-a-knowledge-update.md) and [rendered content](rendered-content.md).

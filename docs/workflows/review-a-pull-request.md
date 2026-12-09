@@ -5,8 +5,8 @@ slug: workflows/review-a-pull-request
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 2
 ---
 
@@ -34,7 +34,7 @@ For example, a PR that changes `docs/release-checklist.md` should open with the 
 5. Use **Changes** only to answer a concrete change question. Choose all PR changes, a recorded update, a commit, or a custom range. Commentary preserves the selected endpoints and does not silently widen an unavailable comparison.
 6. Track reviewed files or sections with the progress control when you need to resume later.
 
-![GitHub pull request in the document review workspace](../assets/github-pr-review-workspace.png)
+![An anonymous public GitHub pull request review in rendered Document view with the Threads panel open](../assets/github-pr-review-workspace.jpg)
 
 ## Start a focused conversation
 

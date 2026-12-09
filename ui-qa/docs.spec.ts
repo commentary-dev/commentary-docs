@@ -12,6 +12,9 @@ const routes = [
   { path: '/docs/reference/cli', name: 'cli-reference' },
   { path: '/docs/workflows/review-a-local-draft', name: 'local-draft' },
   { path: '/docs/reference/api/add-review-participant', name: 'api-operation' },
+  { path: '/docs/use/decisions', name: 'decisions' },
+  { path: '/docs/use/knowledge', name: 'knowledge' },
+  { path: '/docs/build/decision-knowledge', name: 'workspace-automation' },
 ];
 
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];

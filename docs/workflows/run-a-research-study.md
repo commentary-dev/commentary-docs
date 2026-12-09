@@ -5,8 +5,8 @@ slug: workflows/run-a-research-study
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 9
 ---
 
@@ -15,7 +15,7 @@ Use a Research Study when participants should follow a planned sequence and the 
 
 ## Design the participant flow
 
-1. Open **Research & knowledge → Research studies**, then choose **New research study**.
+1. Open **Research & Forms → Research studies**, then choose **New research study**.
 2. Write a research goal, audience, and participant-facing consent copy. Keep researcher hypotheses separate from neutral participant instructions.
 3. Add an ordered mix of Content, Activity, and Form steps. For example: consent → concept deck → navigation activity → feedback Form → complete.
 4. Select authorized source artifacts. A Content step pins a Draft, PR, or branch review file; a Form step pins a source-backed Form Contract; an Activity step names the preview URL and delivery/evidence modes.

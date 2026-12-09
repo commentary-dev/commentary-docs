@@ -5,15 +5,15 @@ slug: reference/mcp
 section: reference
 contentType: reference
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 3
 ---
 
 
 Commentary's MCP endpoint is `/mcp`. All tool listing and calls require bearer authentication, including discovery. Current deployments support MCP `2026-07-28`; retained clients can use JSON-RPC initialization where supported. Follow the server's negotiated protocol and required headers.
 
-Tool discovery on your deployment is authoritative. Current tool families cover profile and Inbox tasks, Interactions, Forms, Research, provider access, Draft Reviews, comments and review documents, Live Preview Reviews, collaboration settings/polls/gates, Knowledge Brain, Projects, Trackers, Review packages, exact Reviews with guides and conversations, and authorized source and evidence reads. Older one-off draft/comment tools have been consolidated.
+Tool discovery on your deployment is authoritative. Current tool families cover profile and Inbox tasks, Interactions, Forms, Research, provider access, Draft Reviews, comments and review documents, Live Preview Reviews, collaboration settings/polls/gates, Knowledge Brain, workspace Knowledge, Decisions, scoped Conversations, agent presence, Projects, Trackers, Review packages, exact Reviews with guides and conversations, and authorized source and evidence reads. Older one-off draft/comment tools have been consolidated.
 
 For exact inputs and outputs, use the [generated tool reference](https://commentary.dev/docs/reference/mcp-operations), not an example copied from a different deployment. The [MCP setup guide](../build/mcp.md) explains authorization. The [HTTP API reference](https://commentary.dev/docs/reference/api-operations) describes corresponding endpoints where available.
 

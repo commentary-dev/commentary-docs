@@ -1,15 +1,15 @@
 ---
 title: "CLI: Interactions and Decisions"
-description: "Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment."
+description: "Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment."
 slug: reference/cli/interactions
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
-updated: 2026-12-07
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+updated: 2026-12-09
 ---
 
-Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment.
+Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.
 
 Every block is the exact output of the released `commentary <command> --help` invocation. Use these snapshots to confirm command paths and accepted flags; use the [task-oriented CLI guide](/docs/build/cli) for workflows and request semantics.
 
@@ -18,22 +18,171 @@ Every block is the exact output of the released `commentary <command> --help` in
 ```text
 Usage: commentary decision [options] [command]
 
-Read or wait for immutable human Decision receipts.
+Read Interaction receipts and work with workspace Decision cases.
 
 Options:
   -h, --help                                    display help for command
 
 Commands:
+  case                                          Read and contribute to workspace Decision cases.
   get [options] <interaction-id> <decision-id>  Get one privacy-safe immutable Decision receipt.
   wait [options] <interaction-id>               Poll until a Decision receipt is available or the timeout expires.
   help [command]                                display help for command
 
-HTTP v1 read-only: agents cannot approve, reject, choose, answer, or otherwise write Decisions.
+HTTP v1 Interaction receipts are read-only: agents cannot approve, reject, choose, answer, or otherwise write receipts. Use decision case for workspace proposals and contributions.
 
 Examples:
   commentary decision get ixn_123 ixd_123 --json
   commentary decision wait ixn_123 --timeout 300 --json
   commentary decision wait ixn_123 --after ixd_previous --timeout 300 --json
+```
+
+### `commentary decision case --help`
+
+```text
+Usage: commentary decision case [options] [command]
+
+Read and contribute to workspace Decision cases.
+
+Options:
+  -h, --help                      display help for command
+
+Commands:
+  list [options]                  List authorized cases or assigned questions.
+  get [options] <case-id>         Read an authorized case and its current
+                                  proposal.
+  create [options]                Create a Decision draft from exact terms.
+  open [options] <case-id>        Open a draft and send its requests.
+  amend [options] <case-id>       Amend a proposal against its current case
+                                  version.
+  contribute [options] <case-id>  Give evidence, an answer or a recommendation
+                                  on the exact proposal.
+  report [options] <case-id>      Report work released by an exact outcome.
+  wait [options] <case-id>        Wait for the committed outcome on one exact
+                                  proposal revision.
+  help [command]                  display help for command
+```
+
+#### `commentary decision case amend --help`
+
+```text
+Usage: commentary decision case amend [options] <case-id>
+
+Amend a proposal against its current case version.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --file <path>                Read the JSON payload from a file.
+  --stdin                      Read the JSON payload from standard input.
+  --expected-version <number>  Current case version.
+  -h, --help                   display help for command
+```
+
+#### `commentary decision case contribute --help`
+
+```text
+Usage: commentary decision case contribute [options] <case-id>
+
+Give evidence, an answer or a recommendation on the exact proposal.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --file <path>                Read the JSON payload from a file.
+  --stdin                      Read the JSON payload from standard input.
+  --expected-version <number>  Current case version.
+  --revision <number>          Exact proposal revision.
+  -h, --help                   display help for command
+```
+
+#### `commentary decision case create --help`
+
+```text
+Usage: commentary decision case create [options]
+
+Create a Decision draft from exact terms.
+
+Options:
+  --correlation-id <id>    Request correlation id.
+  --idempotency-key <key>  Reuse for an identical retry.
+  --file <path>            Read the JSON payload from a file.
+  --stdin                  Read the JSON payload from standard input.
+  -h, --help               display help for command
+```
+
+#### `commentary decision case get --help`
+
+```text
+Usage: commentary decision case get [options] <case-id>
+
+Read an authorized case and its current proposal.
+
+Options:
+  --correlation-id <id>  Request correlation id.
+  -h, --help             display help for command
+```
+
+#### `commentary decision case list --help`
+
+```text
+Usage: commentary decision case list [options]
+
+List authorized cases or assigned questions.
+
+Options:
+  --correlation-id <id>  Request correlation id.
+  --assigned             Return unanswered questions for this agent.
+  --project <id>         Filter by Project.
+  --search <query>       Search case titles.
+  --cursor <cursor>      Continue from the previous page.
+  -h, --help             display help for command
+```
+
+#### `commentary decision case open --help`
+
+```text
+Usage: commentary decision case open [options] <case-id>
+
+Open a draft and send its requests.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --expected-version <number>  Current case version.
+  -h, --help                   display help for command
+```
+
+#### `commentary decision case report --help`
+
+```text
+Usage: commentary decision case report [options] <case-id>
+
+Report work released by an exact outcome.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --file <path>                Read the JSON payload from a file.
+  --stdin                      Read the JSON payload from standard input.
+  --expected-version <number>  Current case version.
+  -h, --help                   display help for command
+```
+
+#### `commentary decision case wait --help`
+
+```text
+Usage: commentary decision case wait [options] <case-id>
+
+Wait for the committed outcome on one exact proposal revision.
+
+Options:
+  --correlation-id <id>  Request correlation id.
+  --outcome              Wait for an authoritative outcome.
+  --revision <number>    Exact proposal revision.
+  --timeout <seconds>    Total deadline, 1–3600 seconds. (default: "60")
+  --poll-interval <ms>   Time between reads, 250–60000 ms. (default: "2000")
+  -h, --help             display help for command
 ```
 
 ### `commentary decision get --help`

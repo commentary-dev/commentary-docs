@@ -5,8 +5,8 @@ slug: workflows/review-a-live-preview
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 5
 ---
 
@@ -57,6 +57,7 @@ For example, a reviewer selects the “Save changes” button on a checkout prev
 
 ## Recover connection problems
 
+- **Shared review is unavailable:** ask the review owner to check that the original preview is still accessible under its workspace and source policy and that the share link is current.
 - **SDK is disconnected:** reload the preview with the SDK enabled; try the offered new-tab or screenshot option.
 - **Iframe is blank or blocked:** check the preview's `frame-ancestors` response policy. A timeout alone does not prove framing was blocked.
 - **New tab is disconnected:** reopen from the original review. Launch handles expire after five minutes; a connected session is limited to two hours.

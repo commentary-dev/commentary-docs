@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.4.0 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.5.0 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
-updated: 2026-12-07
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
+updated: 2026-12-09
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.4.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.5.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `8c548c3c1b5fbdbc2727f6e5345933c7b610c2614bdaad8225c97f5b404c94fa`; the packaged executable SHA-256 is `dd79650935f9a91eb8978a8929c894c54d829c82c112895bea5108d6b4446737`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `01e1a4b63336cbfbfa50fd88a7cd7555105e27e507d993d2b29adc83c3b133fa`; the packaged executable SHA-256 is `314c3aba76154afd174cab21c3af76f5aebdb7e1f507fba339283363e87b92ce`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 
@@ -19,9 +19,11 @@ Family pages preserve the recursive help snapshots for every command family and 
 
 - [Draft Reviews](/docs/reference/cli/draft-reviews) — Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.
 
-- [Interactions and Decisions](/docs/reference/cli/interactions) — Released command help for durable Interactions, immutable Decisions, and agent-reported Fulfillment.
+- [Interactions and Decisions](/docs/reference/cli/interactions) — Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.
 
 - [Workspace and Inbox](/docs/reference/cli/workspace-inbox) — Released command help for delegated workspace resources, queues, and Inbox operations.
+
+- [Conversations and Knowledge](/docs/reference/cli/conversations-knowledge) — Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.
 
 - [Webhooks](/docs/reference/cli/webhooks) — Released command help for scoped webhook subscriptions and delivery receipts.
 
@@ -66,8 +68,8 @@ Commands:
                                   source.
   interaction                     Create, inspect, revise, cancel, and wait for
                                   durable Interactions.
-  decision                        Read or wait for immutable human Decision
-                                  receipts.
+  decision                        Read Interaction receipts and work with
+                                  workspace Decision cases.
   fulfillment                     Report append-only, self-reported Fulfillment
                                   for an approved proposal.
   workspace                       Discover and update work within delegated
@@ -76,6 +78,10 @@ Commands:
                                   proposals.
   webhook                         Manage scoped outbound subscriptions and
                                   delivery receipts.
+  conversation                    Read and write scoped Review, Knowledge and
+                                  Decision conversations.
+  knowledge                       Read cited guidance and handle Knowledge
+                                  curation work.
   assessments                     Exact human requests, finite agent assessments
                                   and native finding responses.
   project                         Optional Projects and independently authorized

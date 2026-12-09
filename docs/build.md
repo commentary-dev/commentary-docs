@@ -5,8 +5,8 @@ slug: build
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 5e252e66b816d23b32c12550c434ca82c53ffbe6
+updated: 2026-12-09
+appBaselineSha: c54f852298d28800e551a1ad9d2d39d8f86320b8
 order: 1
 ---
 
@@ -18,6 +18,7 @@ Use the transport that matches your environment. The CLI sends local file conten
 - [Developer access and API tokens](build/developer-access.md)
 - [HTTP API overview](reference/api.md)
 - [MCP clients](build/mcp.md)
+- [Decision, Knowledge, and Conversations integration](build/decision-knowledge.md)
 - [Author guided Reviews](build/guided-reviews.md)
 - [Run Review conversations and a dedicated responder](build/review-conversations.md)
 - [Automate exact Review workflows](build/review-api-workflows.md)
