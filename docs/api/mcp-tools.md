@@ -3,6 +3,98 @@
 
 The `/mcp` endpoint advertises these tools through authenticated `tools/list`. This file is generated from the same definitions used by the route.
 
+## `commentary_agents`
+
+On a shared connection, list permitted agents or create a specialist under an explicitly authorized agent.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "list",
+        "create"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the specialist."
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Purpose of the specialist."
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Work permissions to delegate within the parent’s access."
+    },
+    "retry": {
+      "type": "string",
+      "description": "Stable retry key for creation."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    }
+  }
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Shared connection agents.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_agents"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Shared connection agents."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
 ## `commentary_agent_presence`
 
 Start, renew or stop this registered workspace agent's listener lease. Start needs a unique retry key and explicit capabilities. Renew and stop need the current lease.
@@ -51,6 +143,10 @@ Input schema:
         ]
       },
       "description": "Capabilities values used by the selected Agent listening status action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   }
 }
@@ -210,6 +306,10 @@ Input schema:
         "type": "string"
       },
       "description": "Mentions values used by the selected Workspace conversations action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   }
 }
@@ -260,7 +360,7 @@ Successful structured output schema:
 
 ## `commentary_decisions`
 
-Read exact workspace Decisions and assigned questions, prepare a proposal, answer an assigned question or report work against an authorized outcome. Changes require an idempotency key.
+Read exact workspace Decisions or preview a GitHub Issue, prepare or revise a proposal, and request or track publication of an authorized outcome. A human administrator approves the exact GitHub comment in the browser. Changes require an idempotency key.
 
 Input schema:
 
@@ -272,6 +372,22 @@ Input schema:
   ],
   "additionalProperties": false,
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "request_issue_publication"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "outcomeId",
+          "fingerprint"
+        ]
+      }
+    },
     {
       "if": {
         "properties": {
@@ -455,7 +571,8 @@ Input schema:
               "report",
               "resolve",
               "import",
-              "report_effect"
+              "report_effect",
+              "request_issue_publication"
             ]
           }
         }
@@ -465,6 +582,35 @@ Input schema:
           "key"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "preview_issue"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "issue"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "get_issue_publication"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "outcomeId"
+        ]
+      }
     }
   ],
   "properties": {
@@ -472,6 +618,8 @@ Input schema:
       "type": "string",
       "enum": [
         "read",
+        "preview_issue",
+        "get_issue_publication",
         "create",
         "amend",
         "open",
@@ -479,9 +627,25 @@ Input schema:
         "report",
         "resolve",
         "import",
-        "report_effect"
+        "report_effect",
+        "request_issue_publication"
       ],
       "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "issue": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Canonical GitHub Issue URL to preview."
+    },
+    "issueRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Exact material revision returned by the Issue preview."
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Exact authorized outcome fingerprint."
     },
     "register": {
       "type": "string",
@@ -2066,6 +2230,10 @@ Input schema:
     "rationale": {
       "type": "string",
       "description": "Rationale used by the selected Decisions action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   }
 }
@@ -2265,6 +2433,10 @@ Input schema:
       },
       "additionalProperties": false,
       "description": "Result object used by the selected Knowledge curation action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   }
 }
@@ -2392,6 +2564,10 @@ Input schema:
       "type": "string",
       "maxLength": 6990508,
       "description": "Image base64 used by the selected Agent profile action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -2471,6 +2647,10 @@ Input schema:
       "type": "object",
       "maxProperties": 3,
       "description": "Definition object used by the selected Propose Inbox saved view action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -2882,6 +3062,10 @@ Input schema:
         "project_review_session"
       ],
       "description": "Allowed resource type value for the selected Commentary Interaction action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -2941,7 +3125,7 @@ Use action=list, list_result_collections, list_fillout_links, create_fillout_lin
 Standalone form create/update is not advertised; create or update draft review files through the draft_review tool, or author Git-backed form definitions in the reviewed source.
 Review-scoped tokens may read and submit embedded forms only when sourceContext identifies the covered review. Raw submission values require commentary.forms.read and result-view permission; submitters can read their own submission detail.
 Adaptive transition actions require account-scoped tokens and the forms.adaptive_agent license feature; agents list pending transitions, claim one, then complete with action show_section, complete, or fallback. writeback_status, git_result_sync_status, and list_git_results are read-only. preview_result_writeback, writeback_form, writeback_submission, and import_git_results require commentary.forms.writeback, the forms.github_writeback license feature, and an explicit repository target. writeback_form and writeback_submission require the signed-in session to have write permission to the resolved GitHub repository. writeback_submission accepts submissionId or submissionIds, writes one canonical JSON result file per submission in one commit, can explicitly create target branches with target.createBranch and target.baseBranch, and can optionally open a pull request.
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -3292,11 +3476,15 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
     },
     "clientName": {
       "type": "string",
       "description": "Optional calling-client label for diagnostics. It does not attribute agent-authored activity; use agentAlias for that."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -3660,6 +3848,10 @@ Input schema:
     "clientName": {
       "type": "string",
       "description": "Optional calling-client label for diagnostics. It does not attribute agent-authored activity; use agentAlias for that."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -3747,6 +3939,10 @@ Input schema:
     "redirectTo": {
       "type": "string",
       "description": "Safe Commentary-relative destination to return to after GitHub App setup."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -3808,7 +4004,7 @@ Create a form draft: {"action":"create","title":"Intake form","files":[{"path":"
 Create empty draft: {"action":"create","title":"Spec"}
 For an explicitly designated personal Draft question, get returns inboxQuestions on the Draft. Pass inboxQuestions.next as cursor to continue.
 Upload one changed file and omit unchanged files: {"action":"upload_revision","sessionId":"dr_123","files":[{"fileId":"file_1","content":"# Spec\nUpdated.\n"}]}
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -4200,7 +4396,7 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
     },
     "cursor": {
       "type": "string",
@@ -4229,6 +4425,10 @@ Input schema:
     "accessGrantId": {
       "type": "string",
       "description": "Stable access grant identifier used by the selected Draft Review action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -4288,7 +4488,7 @@ For exact source comments, use nodeType=code_line and codeRange with the exact f
 Create comment with agentAlias: {"action":"create","sessionId":"dr_123","fileId":"file_1","blockId":"paragraph-2","nodeType":"paragraph","sourceLineStart":3,"sourceLineEnd":3,"bodyMarkdown":"Please revise this.","agentAlias":"local-agent"}
 Reply with agentAlias: {"action":"reply","sessionId":"dr_123","threadId":"thread_1","bodyMarkdown":"Fixed in the latest revision.","agentAlias":"local-agent"}
 Resolve with a closing aliased reply: {"action":"resolve","sessionId":"dr_123","threadId":"thread_1","bodyMarkdown":"Verified.","agentAlias":"local-agent"}
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -5018,7 +5218,7 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
     },
     "clientName": {
       "type": "string",
@@ -5051,6 +5251,10 @@ Input schema:
     "active": {
       "type": "boolean",
       "description": "Whether to enable active for the selected Review Comments action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -5109,7 +5313,7 @@ Web App Review tools require account-scoped tokens and the web_app_reviews.agent
 Create comment with selected element context: {"action":"create_comment","reviewId":"rev_123","bodyMarkdown":"Make this CTA clearer.","route":"/settings","url":"http://localhost:5173/settings","origin":"http://localhost:5173","selector":"[data-commentary-id='save']","fallbackSelector":"main button:nth-of-type(1)","tagName":"button","viewport":{"width":1440,"height":900},"boundingRect":{"x":812,"y":644,"width":132,"height":40}}
 Create unanchored feedback with targetKind=general plus optional route and URL. General feedback remains scoped to the review's exact preview origin.
 Create screenshot comment with targetKind=screenshot and screenshot metadata. Use includeImages=true with list_comments or get_agent_context only when the client wants LLM-ready data URLs/base64 image payloads.
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -5588,7 +5792,7 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
     },
     "targetKind": {
       "type": "string",
@@ -5654,6 +5858,10 @@ Input schema:
     "commitSha": {
       "type": "string",
       "description": "Commit sha used by the selected Web App Review action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -5711,7 +5919,7 @@ List review participants, add taggable users, add an agent alias for the current
 Use action=list, add_user, add_agent, list_notifications, or mark_notification_read.
 Pass provider/owner/repo with prNumber or branchRef, sessionId for Draft Reviews, or webAppReviewId for Web App Reviews.
 Provider-backed add_user is taggable metadata only. Draft Review and deployed Web App Review add_user create a user share link as well.
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -5775,7 +5983,7 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
     },
     "displayName": {
       "type": "string",
@@ -5796,6 +6004,10 @@ Input schema:
     "notificationId": {
       "type": "string",
       "description": "Stable notification identifier used by the selected Review Participants action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -6301,6 +6513,10 @@ Input schema:
     "requestDecision": {
       "type": "boolean",
       "description": "Whether to enable request decision for the selected Review Settings action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -6794,6 +7010,10 @@ Input schema:
         "stale"
       ],
       "description": "Allowed outcome value for the selected Review Polls action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "allOf": [
@@ -7291,6 +7511,10 @@ Input schema:
     "revisionKey": {
       "type": "string",
       "description": "Exact immutable revision key, such as the current commit SHA or Draft revision, whose approval state is required."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -7400,6 +7624,10 @@ Input schema:
     "sessionId": {
       "type": "string",
       "description": "Stable Draft, or Research session identifier, as applicable to the selected tool."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -7454,7 +7682,7 @@ Successful structured output schema:
 ## `brain_review`
 
 Run Knowledge Brain agent review actions: list_reviews, list_comments, list_health_findings, list_changed_files, list_requested_revisions, or mark_fix_ready.
-When an agent performs a state-changing action, always pass a stable agentAlias for that agent. agentAlias, not clientName, distinguishes agent-authored activity from direct human activity; Commentary keeps the connected human identity visible. The field remains optional for backward compatibility and is persisted only when the action creates or updates an authored record.
+Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:
 
@@ -7519,7 +7747,11 @@ Input schema:
     },
     "agentAlias": {
       "type": "string",
-      "description": "Stable agent identifier for agent-authored activity. Agents should always provide this on state-changing calls; clientName is not a substitute."
+      "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -7640,6 +7872,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -9687,6 +9923,26 @@ Input schema:
         "completionCheckEnabled": {
           "const": true
         },
+        "githubGuide": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "commit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "path",
+            "commit"
+          ]
+        },
         "needsYourResponse": {
           "type": "boolean"
         },
@@ -10569,6 +10825,9 @@ Input schema:
         "completionCheckEnabled": {
           "type": "boolean"
         },
+        "useGitHubGuide": {
+          "type": "boolean"
+        },
         "expectations": {
           "$ref": "#/$defs/ReviewExpectationDraft"
         },
@@ -11004,6 +11263,9 @@ Input schema:
           "minItems": 1
         },
         "completionCheckEnabled": {
+          "type": "boolean"
+        },
+        "useGitHubGuide": {
           "type": "boolean"
         },
         "expectations": {
@@ -18540,6 +18802,26 @@ Successful structured output schema:
         "completionCheckEnabled": {
           "const": true
         },
+        "githubGuide": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "commit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "path",
+            "commit"
+          ]
+        },
         "needsYourResponse": {
           "type": "boolean"
         },
@@ -19422,6 +19704,9 @@ Successful structured output schema:
         "completionCheckEnabled": {
           "type": "boolean"
         },
+        "useGitHubGuide": {
+          "type": "boolean"
+        },
         "expectations": {
           "$ref": "#/$defs/ReviewExpectationDraft"
         },
@@ -19857,6 +20142,9 @@ Successful structured output schema:
           "minItems": 1
         },
         "completionCheckEnabled": {
+          "type": "boolean"
+        },
+        "useGitHubGuide": {
           "type": "boolean"
         },
         "expectations": {
@@ -24858,6 +25146,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -30829,6 +31121,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -36006,6 +36302,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -43460,6 +43760,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -62185,6 +62489,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -70524,6 +70832,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -77269,6 +77581,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [
@@ -81695,6 +82011,10 @@ Input schema:
       "type": "string",
       "maxLength": 200,
       "description": "Reuse only for the identical operation intent."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
   },
   "required": [

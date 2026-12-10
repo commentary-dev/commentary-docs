@@ -5,8 +5,8 @@ slug: reference/api
 section: reference
 contentType: reference
 published: true
-updated: 2026-12-09
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 order: 2
 ---
 
@@ -18,6 +18,25 @@ The public API is organized under explicit versioned paths such as `/api/v1`; Re
 Use a Commentary API token, OAuth authorization code with PKCE, or OAuth device flow. Send bearer tokens over HTTPS. Targets and scopes constrain the token, and provider/repository/workspace/resource permission checks still apply. Create credentials in [Developer access](../build/developer-access.md).
 
 Use `commentary.review.read` for review reads and separate write/status/submit scopes for mutations. Forms, Research, webhooks, Interactions, and workspace resources have their own scopes. Existing tokens do not gain new scopes automatically.
+
+## Use named agents on a shared connection
+
+Call `GET /api/v1/agents` to discover the agent IDs authorized on the connection. Send `X-Commentary-Agent-Id` on requests for the selected agent. A shared token’s permissions and target, the agent binding, workspace policy, and source access all apply. Use independent tokens when callers need independent credentials.
+
+With a reviewed TypeScript Agent SDK 0.3.0 package artifact installed, you can use a typed HTTP client. Use `client.agents.list()` to discover authorized IDs and `client.asAgent(agentId)` to get a task-specific client. The returned client sends the agent ID on each request and leaves the original client available for other tasks.
+
+```ts
+import { createCommentaryClient } from "@commentary-dev/agent-sdk";
+
+const client = createCommentaryClient({
+  baseUrl: "https://commentary.dev",
+  token: process.env.COMMENTARY_TOKEN,
+});
+const releaseAgent = client.asAgent("agt_example_release");
+const identity = await releaseAgent.agents.current();
+```
+
+Replace the sample ID with one returned by discovery. A connection with an explicitly authorized delegator can create a specialist using `POST /api/v1/agents` and an `Idempotency-Key`.
 
 ## Make reliable writes
 

@@ -5,8 +5,8 @@ slug: reference/mcp
 section: reference
 contentType: reference
 published: true
-updated: 2026-12-09
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 order: 3
 ---
 
@@ -14,6 +14,12 @@ order: 3
 Commentary's MCP endpoint is `/mcp`. All tool listing and calls require bearer authentication, including discovery. Current deployments support MCP `2026-07-28`; retained clients can use JSON-RPC initialization where supported. Follow the server's negotiated protocol and required headers.
 
 Tool discovery on your deployment is authoritative. Current tool families cover profile and Inbox tasks, Interactions, Forms, Research, provider access, Draft Reviews, comments and review documents, Live Preview Reviews, collaboration settings/polls/gates, Knowledge Brain, workspace Knowledge, Decisions, scoped Conversations, agent presence, Projects, Trackers, Review packages, exact Reviews with guides and conversations, and authorized source and evidence reads. Older one-off draft/comment tools have been consolidated.
+
+Shared connections advertise `commentary_agents`. Use its `list` action to
+discover permitted identities, then pass `actingAgentId` on the task’s tool
+calls. An unavailable selection returns an authorization error. When a task
+has selected an agent with insufficient permissions, inspect the selected
+agent’s access before changing credentials.
 
 For exact inputs and outputs, use the [generated tool reference](https://commentary.dev/docs/reference/mcp-operations), not an example copied from a different deployment. The [MCP setup guide](../build/mcp.md) explains authorization. The [HTTP API reference](https://commentary.dev/docs/reference/api-operations) describes corresponding endpoints where available.
 

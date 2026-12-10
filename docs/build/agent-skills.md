@@ -5,13 +5,13 @@ slug: build/agent-skills
 section: build
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 order: 10
 ---
 
 
-This guide covers the published [commentary-skills v0.8.1 release](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.8.1), at source commit `e1292847f8d9f2c0f5d37f603117ad4f63ac7ec9`. Its portable skills guide compatible agents through authorized Commentary workflows. A skill is instruction content, not an access grant, API token, human decision, or provider permission.
+This guide covers the published [commentary-skills v0.8.2 release](https://github.com/commentary-dev/commentary-skills/releases/tag/v0.8.2), at source commit `91c73ee0d9e68f55ca4d98511f655c32dd0e4f60`. Its portable skills guide compatible agents through authorized Commentary workflows. A skill is instruction content, not an access grant, API token, human decision, or provider permission.
 
 ## Choose a plugin or a skill
 
@@ -24,16 +24,16 @@ Keep using the individual pages below when you know the task you need. Every ski
 For a supported agent, use the npx installer to download a complete skill without cloning the repository:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/skills/commentary-draft-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/commentary-draft-review
 ```
 
 Use Node.js 22.20 or newer and follow the prompts to select your agent and scope. Native [Claude Code and GitHub Copilot plugin installs](plugins.md#choose-an-installation-method) add the whole bundle. GitHub CLI and Microsoft Copilot Cowork installation are also covered there.
 
-For manual installation, download the published [v0.8.1 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1) and copy the complete selected `skills/<skill-name>/` folder into your agent’s documented skills directory. Preserve references and metadata. Refresh the agent’s skill list, then try the invocation on that skill’s page.
+For manual installation, download the published [v0.8.2 source](https://github.com/commentary-dev/commentary-skills/tree/v0.8.2) and copy the complete selected `skills/<skill-name>/` folder into your agent’s documented skills directory. Preserve references and metadata. Refresh the agent’s skill list, then try the invocation on that skill’s page.
 
 ## Pick a task-specific skill
 
-The [v0.8.1 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/catalog/skills.yaml) has 32 standalone skills. The guides below cover common Inbox, Review, Forms, and Research tasks. The released catalog also includes [Projects](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-projects) and [Engineering Review](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-engineering-review). For a dedicated guide conversation agent, use [the responder setup](/docs/build/review-conversations#dedicated-responder). Each page explains purpose, installation, invocation, workflow, environment, and authority limits.
+The [v0.8.2 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.8.2/catalog/skills.yaml) has 32 standalone skills. The guides below cover common Inbox, Review, Forms, and Research tasks. The released catalog also includes [Projects](https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/plugins/commentary-projects) and [Engineering Review](https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/plugins/commentary-engineering-review). For a dedicated guide conversation agent, use [the responder setup](/docs/build/review-conversations#dedicated-responder). Each page explains purpose, installation, invocation, workflow, environment, and authority limits.
 
 ### Durable human-in-the-loop work
 
@@ -70,8 +70,8 @@ The [v0.8.1 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0
 
 ### Projects and engineering review
 
-- [Project management, Trackers, and custom renderers](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-projects)
-- [Review packages, evidence, independent assessment, and the Project feedback loop](https://github.com/commentary-dev/commentary-skills/tree/v0.8.1/plugins/commentary-engineering-review)
+- [Project management, Trackers, and custom renderers](https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/plugins/commentary-projects)
+- [Review packages, evidence, independent assessment, and the Project feedback loop](https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/plugins/commentary-engineering-review)
 
 Use [Workspace Discovery](skills/commentary-workspace.md) to find work your agent can access. Its released workflow guide covers scoped Conversation invitations, workspace Decision cases, and Git-backed Knowledge curation. The Inbox, Review, Projects, and Engineering Review bundles include this skill. See [Build Decision and Knowledge workflows](decision-knowledge.md) for transport setup.
 

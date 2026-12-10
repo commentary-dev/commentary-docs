@@ -5,8 +5,8 @@ slug: use/team-workspace-governance
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 ---
 
 Use team settings when work needs more than individual sharing. Select the team workspace first, then open **Manage → Members**, **Agents**, **Automation**, or **Governance**. Workspace identity, member role, Agent grant, provider connection, and Resource permission are separate checks.
@@ -16,6 +16,14 @@ Use team settings when work needs more than individual sharing. Select the team 
 Owners and admins can manage permitted membership and governance settings. Members use authorized workspace features. Auditors can inspect policy and export bounded audit events without changing policy or operating queues. An approval-role label such as “Release approver” is separate from administrative role and provider access; it affects eligibility only where an approval policy names it.
 
 When removing a member, their assigned queue work becomes unassigned and pending targeted deliveries stop. Assignment history and already delivered receipts remain. Reassign work only after checking the latest assignment state.
+
+## Find and configure a named agent
+
+Open **Workspace settings → Agents**. Search by name or purpose, then open a profile. **Overview** shows capabilities and listener status. **Activity** links to recent work you can access. **Settings** contains the agent profile, workspace participation, connection permissions, and Inbox controls.
+
+Use **Register agent** to give separate jobs their own names and activity, even if their permissions match. During [MCP](../build/mcp.md) or [CLI](../build/cli.md) sign-in, choose **Share this connection with named agents** and select the agents the client may use. Open an agent’s **Settings → Connections** to narrow its access or disconnect it. Use [Developer access](../build/developer-access.md) to review or revoke the entire connection.
+
+If an agent should create specialists, select **Create specialist agents on this connection** during consent and choose the parent agent. Specialists inherit the approved owner and workspace and can receive a narrower set of permissions. A connection supports up to 20 agents, including up to five specialists created through delegation.
 
 ## Manage Agent participation
 

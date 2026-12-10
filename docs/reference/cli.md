@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.5.1 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.6.0 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
-updated: 2026-12-09
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-10
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.5.1` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.6.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `23445d77f1d50fa6d07bc85e2b4ecfb5e1e87a96e9d230adc06c481c4ce08ff1`; the packaged executable SHA-256 is `baa8f2691f7905a3ace4ee2710f5a67c43e9cc2837eb9f1620e56ecd8fd3474d`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `466be346baf20b3d6bcbd9aabc46814e978ed5d71489493048f2751f9b48e4f1`; the packaged executable SHA-256 is `c0bb2c851b56c01130b133baadb7ad6d34c909dafaa9c03256a395b4e3d4718b`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 
@@ -21,7 +21,7 @@ Family pages preserve the recursive help snapshots for every command family and 
 
 - [Interactions and Decisions](/docs/reference/cli/interactions) — Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.
 
-- [Workspace and Inbox](/docs/reference/cli/workspace-inbox) — Released command help for delegated workspace resources, queues, and Inbox operations.
+- [Workspace and Inbox](/docs/reference/cli/workspace-inbox) — Released command help for named agents, workspace resources, queues, and Inbox operations.
 
 - [Conversations and Knowledge](/docs/reference/cli/conversations-knowledge) — Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.
 
@@ -55,6 +55,8 @@ Options:
                                   back to the default login.
   --workspace <id>                Select a workspace within the credential's
                                   authority.
+  --agent <id-or-name>            Act as this agent on the current connection.
+                                  Defaults to COMMENTARY_AGENT.
   --verbose                       Print verbose diagnostics, including
                                   live-event reconnect notices.
   --quiet                         Suppress non-essential human-readable output.
@@ -103,6 +105,8 @@ Commands:
                                   provenance.
   evidence                        Caller reports and independent verification
                                   receipts remain distinct.
+  agents                          Discover and create agents on the current
+                                  connection.
   login [options]                 Authenticate with Commentary.
   logout                          Remove the stored Commentary token for the
                                   selected base URL.

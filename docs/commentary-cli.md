@@ -21,7 +21,7 @@ npm install -g @commentary-dev/cli
 commentary --help
 ```
 
-The CLI requires Node.js 22 or newer. The 0.2.0 branch baseline is a tested candidate, not a registry-publication claim; install a reviewed package artifact when testing an unpublished candidate.
+The CLI requires Node.js 22 or newer. See the [CLI setup guide](build/cli.md) for the current published version and device login options.
 
 ## Authentication
 
@@ -39,6 +39,11 @@ COMMENTARY_TOKEN=<token> commentary whoami --json
 ```
 
 CLI authentication state is stored outside project metadata. The local `.commentary/session.json` file stores review metadata, not secrets.
+
+For a shared connection, use `commentary login --choose-permissions` and
+select the permitted named agents in the browser. Run `commentary agents list`
+to discover them and pass `--agent <id>` with each task command. The
+`--profile` option selects the saved credential separately.
 
 ## Draft Review Workflow
 
