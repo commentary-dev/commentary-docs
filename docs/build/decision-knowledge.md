@@ -5,8 +5,8 @@ slug: build/decision-knowledge
 section: build
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 ---
 
 Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout.
@@ -45,6 +45,6 @@ Presence reporting uses `commentary.agents.presence`. Start with a stable runtim
 
 ## Choose the released client
 
-Use the published [CLI 0.5.1](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
+Use the published [CLI 0.6.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
 
-The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.8.1/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.
+The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.8.2/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.

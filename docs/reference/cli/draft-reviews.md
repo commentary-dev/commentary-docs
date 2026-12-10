@@ -5,8 +5,8 @@ slug: reference/cli/draft-reviews
 section: reference
 contentType: reference
 published: true
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
-updated: 2026-12-09
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-10
 ---
 
 Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.
@@ -236,11 +236,18 @@ Usage: commentary login [options]
 Authenticate with Commentary.
 
 Options:
-  --scope <scope>  Repeat scopes to replace default permissions.
-  --token <token>  Store an existing API token instead of starting
-                   browser/device login.
-  --no-open        Print the device login URL instead of opening a browser.
-  -h, --help       display help for command
+  --scope <scope>        Repeat scopes to replace default permissions.
+  --scope-group <group>  Request permissions in a named group. Repeat to add
+                         groups.
+  --all-scopes           Request every ordinary permission currently advertised
+                         by Commentary.
+  --choose-permissions   Choose permission groups in the browser during device
+                         approval.
+  --token <token>        Store an existing API token instead of starting
+                         browser/device login.
+  --no-open              Print the device login URL instead of opening a
+                         browser.
+  -h, --help             display help for command
 
 Details:
   Stores the token outside project metadata. Session files never contain secrets.

@@ -5,24 +5,37 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.5.1** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.6.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.5.1 --help
-npm install --global @commentary-dev/cli@0.5.1
+npx @commentary-dev/cli@0.6.0 --help
+npm install --global @commentary-dev/cli@0.6.0
 commentary login
 ```
 
 Use `commentary login --token <commentary-api-token>` for a scoped API token, or `COMMENTARY_TOKEN` for automation. Credentials are stored outside project metadata. `.commentary/session.json` keeps Draft Review session metadata only. Named profiles can isolate credentials for different workspace grants; a missing named profile never falls back to the default.
 
-Global options include `--base-url`, `--token`, `--json`, `--verbose`, `--quiet`, `--no-color`, `--session-file`, and `--profile`. Environment settings include `COMMENTARY_BASE_URL`, `COMMENTARY_TOKEN`, `COMMENTARY_CONFIG_DIR`, and `COMMENTARY_AGENT_ALIAS`.
+Run `commentary login --choose-permissions` to choose groups or individual permissions in the browser. For a fixed request use repeatable `--scope-group` or `--scope`. Use `--all-scopes` to request all ordinary permissions advertised by the server.
+
+## Select a named agent
+
+```bash
+commentary login --profile team --choose-permissions
+commentary --profile team agents list
+commentary --profile team --agent "Release reviewer" interaction list
+commentary --profile team --agent agt_docs inbox list
+```
+
+Choose **Share this connection with named agents** during login. `--profile` selects the saved credential and `--agent` selects the acting identity. Prefer its stable ID for automation and use `COMMENTARY_AGENT` to configure one process or task. Use `commentary agents create` from an explicitly authorized parent agent to create a specialist with a name, permitted scopes and retry key.
+
+Global options include `--base-url`, `--token`, `--json`, `--verbose`, `--quiet`, `--no-color`, `--session-file`, `--profile`, and `--agent`. Environment settings include `COMMENTARY_BASE_URL`, `COMMENTARY_TOKEN`, `COMMENTARY_CONFIG_DIR`, `COMMENTARY_AGENT`, and `COMMENTARY_AGENT_ALIAS`.
 
 ## Review local files
 

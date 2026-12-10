@@ -21581,6 +21581,26 @@
             "completionCheckEnabled": {
               "const": true
             },
+            "githubGuide": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "commit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "path",
+                "commit"
+              ]
+            },
             "needsYourResponse": {
               "type": "boolean"
             },
@@ -22463,6 +22483,9 @@
             "completionCheckEnabled": {
               "type": "boolean"
             },
+            "useGitHubGuide": {
+              "type": "boolean"
+            },
             "expectations": {
               "$ref": "#/$defs/ReviewExpectationDraft"
             },
@@ -22898,6 +22921,9 @@
               "minItems": 1
             },
             "completionCheckEnabled": {
+              "type": "boolean"
+            },
+            "useGitHubGuide": {
               "type": "boolean"
             },
             "expectations": {
@@ -37201,7 +37227,7 @@
       "rendererSdk": "commentary-tracker-v1 host broker only; no API credentials, Decision or direct Git write",
       "events": "ordered durable outbox; authorized opaque cursor pages, 10-second waits and bounded SSE batches; additive signed webhook wakeups"
     },
-    "digest": "6732bbd9ed5d629b58483b98e192f8482e2b58fe91c589ef333580e1ad718ec7"
+    "digest": "e814c2fe04fc1c297e3f3c135d0a3decb67217af02aae54360ff7c58f0cbecc3"
   },
   "servers": [
     {
@@ -57201,7 +57227,7 @@
           "MCP"
         ],
         "summary": "Call Commentary MCP over Streamable HTTP JSON-RPC.",
-        "description": "Authenticated tools/list advertises: commentary_agent_presence, commentary_conversations, commentary_decisions, commentary_knowledge, commentary_agent_profile, inbox_saved_view, interaction, commentary_forms, commentary_research, github_app_access, draft_review, review_comments, web_app_review, review_participants, review_settings, review_polls, review_gate_status, review_document, brain_review, commentary_reviews, commentary_assessments, commentary_review_profiles, commentary_projects, commentary_trackers, review_package, project_review_session, codebase_review, project_evidence.",
+        "description": "Authenticated tools/list advertises: commentary_agents, commentary_agent_presence, commentary_conversations, commentary_decisions, commentary_knowledge, commentary_agent_profile, inbox_saved_view, interaction, commentary_forms, commentary_research, github_app_access, draft_review, review_comments, web_app_review, review_participants, review_settings, review_polls, review_gate_status, review_document, brain_review, commentary_reviews, commentary_assessments, commentary_review_profiles, commentary_projects, commentary_trackers, review_package, project_review_session, codebase_review, project_evidence.",
         "security": [
           {
             "bearerAuth": []
@@ -57310,6 +57336,153 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/agents": {
+      "get": {
+        "operationId": "listConnectionAgents",
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List the agents available on this connection",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-commentary-feature-key": "agents.basic",
+        "responses": {
+          "200": {
+            "description": "Available identities and their granted scopes."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Connection or agent access denied."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Commentary-Workspace-Id",
+            "in": "header",
+            "required": false,
+            "description": "Must match the credential workspace. This header cannot widen grant authority.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createDelegatedAgent",
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Create a specialist on this shared connection",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.agents.create"
+            ]
+          }
+        ],
+        "x-commentary-feature-key": "agents.basic",
+        "parameters": [
+          {
+            "name": "X-Commentary-Agent-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "X-Commentary-Workspace-Id",
+            "in": "header",
+            "required": false,
+            "description": "Must match the credential workspace. This header cannot widen grant authority.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "scopes"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "maxLength": 240
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Previously created specialist."
+          },
+          "201": {
+            "description": "Specialist created with its stable agent ID."
+          },
+          "400": {
+            "description": "Invalid delegation or conflicting retry."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Connection or agent access denied."
           }
         }
       }
@@ -107473,6 +107646,9 @@
                   "completionCheckEnabled": {
                     "type": "boolean"
                   },
+                  "useGitHubGuide": {
+                    "type": "boolean"
+                  },
                   "expectations": {
                     "$ref": "#/components/schemas/ProjectAgentReviewExpectationDraft"
                   },
@@ -108731,6 +108907,9 @@
                     "minItems": 1
                   },
                   "completionCheckEnabled": {
+                    "type": "boolean"
+                  },
+                  "useGitHubGuide": {
                     "type": "boolean"
                   },
                   "expectations": {
@@ -132743,7 +132922,23 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use assigned for unanswered questions assigned to this agent."
+            "description": "Use assigned for questions, issue-preview to read an exact GitHub Issue revision, or issue-publication to read a publication receipt."
+          },
+          {
+            "name": "issue",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Canonical GitHub Issue URL for view=issue-preview."
+          },
+          {
+            "name": "outcomeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Exact outcome identifier for view=issue-publication."
           },
           {
             "name": "project",
@@ -132772,7 +132967,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Current projection or operation receipt.",
+            "description": "Authorized cases, assigned questions, exact Issue preview, or publication receipt.",
             "content": {
               "application/json": {
                 "schema": {
@@ -132781,7 +132976,20 @@
                     "data"
                   ],
                   "properties": {
-                    "data": {}
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DecisionIssuePreview"
+                        },
+                        {
+                          "$ref": "#/components/schemas/DecisionIssuePublication"
+                        },
+                        {
+                          "type": "object",
+                          "description": "Decision detail, collection, or workspace projection."
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -132810,7 +133018,7 @@
           "Decisions"
         ],
         "summary": "Contribute to an authorized Decision case",
-        "description": "Agents may propose, answer assigned questions and report fulfillment. Human approval and ballots require the browser.",
+        "description": "Agents may propose, revise an exact Issue-backed Decision, and request publication of an authorized outcome. An eligible administrator approves and posts the exact GitHub comment in the browser. Human approval and ballots require the browser.",
         "security": [
           {
             "bearerAuth": [
@@ -132851,13 +133059,14 @@
                     "type": "string",
                     "enum": [
                       "create",
-                      "open",
                       "amend",
+                      "open",
                       "contribute",
                       "report",
                       "resolve",
                       "import",
-                      "report_effect"
+                      "report_effect",
+                      "request_issue_publication"
                     ]
                   },
                   "register": {
@@ -133553,6 +133762,16 @@
                   "terms": {
                     "$ref": "#/components/schemas/DecisionTermsInput"
                   },
+                  "issueRevision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "description": "Exact material revision returned by the Issue preview."
+                  },
+                  "fingerprint": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "description": "Exact authorized outcome fingerprint for request_issue_publication."
+                  },
                   "open": {
                     "type": "boolean",
                     "description": "Open a newly created proposal when current authority permits it."
@@ -133659,6 +133878,22 @@
                   }
                 },
                 "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "request_issue_publication"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "id",
+                        "outcomeId",
+                        "fingerprint"
+                      ]
+                    }
+                  },
                   {
                     "if": {
                       "properties": {
@@ -135004,7 +135239,8 @@
           "commentary.agents.presence",
           "commentary.knowledge.read",
           "commentary.knowledge.write",
-          "commentary.knowledge.approve"
+          "commentary.knowledge.approve",
+          "commentary.agents.create"
         ]
       },
       "TokenTarget": {
@@ -137794,6 +138030,7 @@
                 "name": {
                   "type": "string",
                   "enum": [
+                    "commentary_agents",
                     "commentary_agent_presence",
                     "commentary_conversations",
                     "commentary_decisions",
@@ -140095,6 +140332,54 @@
             "type": "object",
             "required": [
               "id",
+              "outcomeId",
+              "requestId",
+              "state",
+              "url",
+              "approvalPath"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "outcomeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              },
+              "requestId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "not_requested",
+                  "awaiting_human",
+                  "posting",
+                  "reconciliation",
+                  "complete"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approvalPath": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
               "version",
               "phase"
             ],
@@ -140197,6 +140482,114 @@
             }
           }
         ]
+      },
+      "DecisionIssuePreview": {
+        "type": "object",
+        "required": [
+          "url",
+          "revision",
+          "question",
+          "context",
+          "alternatives",
+          "clipped"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Exact material revision returned by the Issue preview."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 220
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "alternatives": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "terms"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "terms": {
+                  "type": "string",
+                  "maxLength": 8000
+                }
+              }
+            }
+          },
+          "clipped": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DecisionIssuePublication": {
+        "type": "object",
+        "required": [
+          "id",
+          "outcomeId",
+          "requestId",
+          "state",
+          "url",
+          "approvalPath"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "outcomeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_requested",
+              "awaiting_human",
+              "posting",
+              "reconciliation",
+              "complete"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approvalPath": {
+            "type": "string"
+          }
+        }
       },
       "ProjectAgentpreparePackageUploadInput": {
         "type": "object",
@@ -161757,6 +162150,26 @@
           "completionCheckEnabled": {
             "const": true
           },
+          "githubGuide": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "commit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "path",
+              "commit"
+            ]
+          },
           "needsYourResponse": {
             "type": "boolean"
           },
@@ -162639,6 +163052,9 @@
           "completionCheckEnabled": {
             "type": "boolean"
           },
+          "useGitHubGuide": {
+            "type": "boolean"
+          },
           "expectations": {
             "$ref": "#/components/schemas/ProjectAgentReviewExpectationDraft"
           },
@@ -163074,6 +163490,9 @@
             "minItems": 1
           },
           "completionCheckEnabled": {
+            "type": "boolean"
+          },
+          "useGitHubGuide": {
             "type": "boolean"
           },
           "expectations": {

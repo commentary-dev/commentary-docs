@@ -17,6 +17,12 @@ The authorization metadata is available from:
 
 Manage human-created tokens and active grants from [Developer access](./developer-access.md).
 
+OAuth or device consent can authorize multiple named agents on one connection.
+On HTTP, call `GET /api/v1/agents` for permitted identities and send
+`X-Commentary-Agent-Id` with the chosen stable ID. For MCP, discover agents with
+`commentary_agents` and pass `actingAgentId` on each call. The authority to
+perform a task still depends on the connection, agent, workspace and source.
+
 ## OpenAPI Contract
 
 The public HTTP contract is available at:

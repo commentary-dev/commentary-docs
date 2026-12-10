@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "bd5718513199d65f273a651ef302d2dda30ab897",
-  "appImageDigest": "sha256:b23a3a89d1ab3772e615f43092e906d620446f436960b1c4251dc9e5f941a092",
-  "verifiedAt": "2026-12-09T15:37:36.8781963Z",
-  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48321613466 succeeded. The production health response matched its commit, the production job used the exact image digest, and the live OpenAPI matched the released source. The CLI tarball and skills tag were checked against their published releases.",
+  "appBaselineSha": "f731ef4ae0e4fb5cdf3b622869879640d4b1c773",
+  "appImageDigest": "sha256:61292103146df15b7b0b2ade6d47f2d022e0c1de8aadae7d76ffedb3c9b24d70",
+  "verifiedAt": "2026-12-10T05:30:12Z",
+  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48471682646 succeeded. The production health response matched its commit, the production job used the exact image digest, and the live OpenAPI matched the released source. The CLI tarball and skills tag were checked against their published releases.",
   "packages": {
-    "@commentary-dev/cli": "0.5.1",
+    "@commentary-dev/cli": "0.6.0",
     "@commentary-dev/review-sdk": "0.3.4",
     "@commentary-dev/forms-sdk": "0.1.0",
-    "commentary-skills": "0.8.1"
+    "commentary-skills": "0.8.2"
   },
   "unpublishedPackages": [
     "@commentary-dev/agent-sdk",
     "@commentary-dev/tracker-sdk"
   ],
   "contracts": {
-    "docs/api/openapi.json": "9f90bb9842012560675dd215a38d439909574ac47f3788cd6ca0c6d8c0dbfbb6",
-    "docs/api/mcp-tools.md": "721d7b8588de03535524ff17207b4f86510a4259720e85f8592e3f1fab7eecf9"
+    "docs/api/openapi.json": "1cee76bf5d680170304de9e1baad93c392aa120156e358636d2c02ba422530cc",
+    "docs/api/mcp-tools.md": "cf5c7c017b15e207bb998ea5d0d0b5a05daf03752956570864f093055a56d334"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
-    "ref": "v0.8.1",
-    "sourceSha": "9b9a17fbd817de8f8943e77c5f69cf20f7b6d7b9",
-    "publishedAt": "2026-12-09T15:40:02Z"
+    "ref": "v0.8.2",
+    "sourceSha": "91c73ee0d9e68f55ca4d98511f655c32dd0e4f60",
+    "publishedAt": "2026-12-10T05:21:24Z"
   }
 }

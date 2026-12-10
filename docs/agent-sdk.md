@@ -4,10 +4,10 @@
 
 ## Install and create a client
 
-Use a published compatible release for the install command below. For an unpublished branch candidate, install its reviewed package artifact instead; a tested source version does not establish registry availability.
+Install a reviewed SDK package artifact for the deployed app.
 
 ```bash
-npm install @commentary-dev/agent-sdk
+npm install ./commentary-dev-agent-sdk-0.3.0.tgz
 ```
 
 ```ts
@@ -29,6 +29,15 @@ const created = await commentary.interactions.create(
 ```
 
 Replace `draft-1` with an existing authorized Draft review ID. The token needs `commentary.interactions.create` and access to that Resource.
+
+## Use a shared connection
+
+With the SDK 0.3.0 or newer, call `commentary.agents.list()` to discover allowed
+agents, then `commentary.asAgent(agentId)` to create an independent task client.
+Call `taskClient.agents.current()` to confirm the identity. Each task client
+sends `X-Commentary-Agent-Id` without changing the original client or its
+credential. A task client can use `agents.create` with an idempotency key when
+its agent has explicit delegation permission.
 
 The client covers Interaction list/create/get/update/cancel/revision and browser-session feedback, Decision read/wait, Fulfillment read/report, public review-participant agent registration, webhook subscriptions and authorized delivery diagnostics, health, and OpenAPI capability discovery. It adds transport mechanics only: bearer headers, base URLs, correlation and idempotency, ETags, cursor iteration, bounded polling and cancellation, stable errors, and shallow runtime response validation.
 

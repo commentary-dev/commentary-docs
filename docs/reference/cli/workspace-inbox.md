@@ -1,17 +1,59 @@
 ---
 title: "CLI: Workspace and Inbox"
-description: "Released command help for delegated workspace resources, queues, and Inbox operations."
+description: "Released command help for named agents, workspace resources, queues, and Inbox operations."
 slug: reference/cli/workspace-inbox
 section: reference
 contentType: reference
 published: true
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
-updated: 2026-12-09
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-10
 ---
 
-Released command help for delegated workspace resources, queues, and Inbox operations.
+Released command help for named agents, workspace resources, queues, and Inbox operations.
 
 Every block is the exact output of the released `commentary <command> --help` invocation. Use these snapshots to confirm command paths and accepted flags; use the [task-oriented CLI guide](/docs/build/cli) for workflows and request semantics.
+
+## `commentary agents --help`
+
+```text
+Usage: commentary agents [options] [command]
+
+Discover and create agents on the current connection.
+
+Options:
+  -h, --help               display help for command
+
+Commands:
+  list                     List the agents this credential can use.
+  create [options] <name>  Create a specialist within the acting agent's
+                           permitted access.
+  help [command]           display help for command
+```
+
+### `commentary agents create --help`
+
+```text
+Usage: commentary agents create [options] <name>
+
+Create a specialist within the acting agent's permitted access.
+
+Options:
+  --purpose <purpose>  Describe the specialist's work.
+  --scope <scope>      Repeat for each work permission to delegate.
+  --retry-key <key>    Reuse the same key when retrying the same creation.
+  -h, --help           display help for command
+```
+
+### `commentary agents list --help`
+
+```text
+Usage: commentary agents list [options]
+
+List the agents this credential can use.
+
+Options:
+  -h, --help  display help for command
+```
 
 ## `commentary inbox --help`
 

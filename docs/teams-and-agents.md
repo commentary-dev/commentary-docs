@@ -10,9 +10,13 @@ Invitations and membership do not confer repository or Resource access. Removing
 
 ## Agent Inventory And Credentials
 
-**Manage → Agents** gives owners/admins a paginated inventory of registrations participating in the workspace, including those owned by other members. It shows activity and permitted controls without exposing another owner's token hints or secrets.
+**Settings → Agents** shows registered agents, listener status, visible work, and Review responder assignments. Open a profile to inspect **Overview**, **Activity**, or **Settings**. Activity links back to the authorized request or conversation. Owners can give agents separate names and purposes, even when they need identical permissions.
 
-Credential owners manage the underlying tokens in [Developer access](developer-access.md). Workspace administrators can control permitted participation without changing another person's credential scopes. Re-enabling participation rechecks owner membership and effective governance.
+Register agents before connecting your CLI or MCP client. During browser authorization choose **Share this connection with named agents** and select the workspace agents the client may use. Use **Settings → Connections** on each agent to narrow its permissions or disconnect that agent. You can copy existing shared access when registering an agent.
+
+Use [Developer access](developer-access.md) to inspect credentials and see which agents are affected before revoking a shared connection. Workspace administrators can control participation. Credential owners control their own grants. Re-enabling participation rechecks current membership and governance.
+
+If a parent agent needs to create specialists, explicitly grant **Create specialist agents** during consent and select the parent. The specialist belongs to the same human owner and inherits only the work permissions authorized for it.
 
 **Mute** keeps subsequent requests as drafts, outside the human-attention feed; it does not delete history. Unmute affects later requests. Disabling workspace participation is a separate access control. Neither action authorizes an agent to make human Decisions.
 

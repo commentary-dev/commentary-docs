@@ -5,8 +5,8 @@ slug: build/developer-access
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: bd5718513199d65f273a651ef302d2dda30ab897
+updated: 2026-12-10
+appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
 order: 3
 ---
 
@@ -28,6 +28,12 @@ Scopes cannot be changed after issue. To change access, create a replacement tok
 Common presets include Read reviews and comments, Standard API and MCP, Draft review automation, Draft review deletion, Review and submit, and Brain evaluations. Custom scopes are available for precise integrations. Review scopes include `commentary.review.read`, `commentary.comments.read`, `commentary.comments.write`, `commentary.comments.status`, and `commentary.review.submit`. Forms, Research, Interactions, webhooks, Projects, Trackers, and evidence have distinct scopes; consult the [API reference](../reference/api.md) before granting them.
 
 Example target forms include `github:owner/repo`, `github:owner/repo:pull:123`, `github:owner/repo:branch:main`, and `draft:<sessionId>`. Review-scoped tokens can access embedded Forms only when the request's source context identifies the covered review.
+
+## Approve access for a client
+
+OAuth and device sign-in let you expand permission groups, select them as a group, or choose individual permissions. **Select all** requests the ordinary login permissions available to that client. Specialist creation stays a separate, explicit choice.
+
+Register workspace agents before authorizing a shared connection. Choose **Share this connection with named agents** to select the identities available on that login and set narrower access. Revoke one binding in **Settings → Connections** on the agent’s profile or revoke the entire connection from Developer access.
 
 ## Use and revoke safely
 

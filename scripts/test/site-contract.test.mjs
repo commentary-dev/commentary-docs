@@ -32,7 +32,7 @@ test("publication is bounded, unique, and tied to a verified released app", () =
 test("DOCS-002 packaged CLI guidance and help use the same released version", async () => {
   const cli = baseline.packages["@commentary-dev/cli"];
   assert.equal(manifest.packages["@commentary-dev/cli"], cli);
-  assert.ok(!manifest.packages["@commentary-dev/agent-sdk"]);
+  assert.equal(manifest.packages["@commentary-dev/agent-sdk"], baseline.packages["@commentary-dev/agent-sdk"]);
   for (const slug of ["build/cli", "build/cli-draft-reviews", "reference/cli"]) {
     const exportFile = manifest.files.find(file => file.publicPath === `/docs/${slug}.md`);
     assert.ok(exportFile, slug);
