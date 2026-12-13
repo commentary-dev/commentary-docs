@@ -5,14 +5,14 @@ slug: use/decisions
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 13
 ---
 
 Open **Workspace → Work → Decisions** to find questions that need a recorded outcome. Use the queue to find cases that need your input or are blocking work. Open a case to see its current terms, prerequisites, participants, and related work. Check that you are in the intended workspace before opening a decision.
 
-Follow [Plan a rollout from a Review Guide](planning-with-decisions.md) to capture several linked Decisions, discuss them in the same conversation, and verify that the final plan reflects the approved wording.
+Start with [Make a workspace Decision](../workflows/make-a-workspace-decision.md) for a single decision from draft to outcome. Follow [Plan a rollout from a Review Guide](planning-with-decisions.md) to capture several linked Decisions, discuss them in the same conversation, and verify that the final plan reflects the approved wording.
 
 ## Draft and open a case
 
@@ -20,6 +20,12 @@ Follow [Plan a rollout from a Review Guide](planning-with-decisions.md) to captu
 2. In a Review or Guide, use **Review actions → Draft a decision** to start with an editable question and context from the material you are reading. Opening the form creates nothing. **Cancel** returns you to that exact Review version and location. A Project or Knowledge suggestion can also supply context.
 3. Describe the question and consequences. Add Markdown, screenshots and captions, and link the specific evidence people need. Link Projects, Trackers, or Reviews as related work. Mark work as dependent only when the case must govern whether it can proceed.
 4. Choose **Save draft** to keep editing, or **Open decision** when the terms and response rules are ready. Only eligible participants can act. Opening the case makes it available for input according to its rules.
+
+## Use a GitHub Issue as context
+
+In the Decision composer, open **GitHub Issue source**. Use **Link only** when participants should open the original in GitHub with their own access. To use Issue text in the Decision, choose **Track Issue revisions** and **Preview GitHub Issue**. Check the imported terms and the Issue revision before saving. If the Issue changes, review the updated terms before asking for a new response.
+
+When write-back is enabled, an eligible person can confirm publication of the authorized outcome as a comment on the linked Issue. The separate GitHub write installation needs access to that repository. Confirm the destination and what will be posted.
 
 ## Compare and respond
 

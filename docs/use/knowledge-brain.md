@@ -5,8 +5,8 @@ slug: use/knowledge-brain
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 ---
 
 Knowledge Brain review adds brain-aware navigation to the ordinary document review shell. Use it for source notes, generated wiki pages, research claims, project memory, or an Open Knowledge Format bundle that should be reviewed together. To search guidance across connected sources and manage corrections, open [workspace Knowledge](knowledge.md).
@@ -19,7 +19,7 @@ Knowledge Brain review adds brain-aware navigation to the ordinary document revi
 4. Review health findings such as broken links, missing citations, duplicate entities, schema issues, risky content, and OKF conformance.
 5. Check knowledge diffs, graph context, and evaluation ledgers where the repository uses them. Treat automated findings as signals for review, not proof that a claim is true.
 
-![The public Open Knowledge Format review with grouped files, source controls, and the index document](../assets/knowledge-brain-review.jpg)
+![The public Open Knowledge Format review with grouped files and the support brain index](../assets/knowledge-brain-review.jpg)
 
 Comments remain attached to the relevant source or generated document block. A PR review can be submitted through the provider workflow; branch review comments stay in Commentary. Public Brain readers are read-only and do not expose private comments or review data. Private publishing requires sign-in.
 

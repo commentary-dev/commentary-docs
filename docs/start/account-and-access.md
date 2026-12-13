@@ -5,8 +5,8 @@ slug: start/account-and-access
 section: start
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 2
 ---
 
@@ -24,7 +24,7 @@ The provider connection determines which repositories or organizations Commentar
 
 For Azure setup and provider-specific recovery, see [connect Azure DevOps](azure-devops.md).
 
-![Provider sign-in choices](../assets/auth-provider-dialog.png)
+![The sign-in dialog offers GitHub, Azure DevOps, and an advanced personal access token option](../assets/auth-provider-dialog.png)
 
 ## Actions that need an account
 

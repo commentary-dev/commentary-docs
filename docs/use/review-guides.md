@@ -6,11 +6,13 @@ slug: use/review-guides
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 ---
 
-Open a Review and choose **Prepare review** from **Review actions**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
+Open a Review and choose **Prepare review** from **Review actions**. If the work is already prepared, choose **Open review guide**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
+
+A Guide tells reviewers what to look at and why. A [Review Profile](../workflows/set-up-a-review-profile.md) provides reusable expectations. You can bring both into the same Review. Follow [Build a Review Guide](../workflows/build-a-review-guide.md) for a complete example, or [walk through a Review](../workflows/review-and-decide.md) as a reviewer.
 
 ## Read the Guide and inspect the source
 

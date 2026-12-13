@@ -5,8 +5,8 @@ slug: workflows/review-a-local-draft
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-10
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 4
 ---
 
@@ -15,12 +15,10 @@ Use a Draft Review when the content is local, generated, or not ready for a repo
 
 ## Create the review
 
-1. Sign in and choose **New review → Document review** in the destination workspace.
+1. Sign in and choose **Open review → Draft review** in the destination workspace.
 2. Choose **Paste** for a short artifact or **Upload** for files. Supported text includes Markdown, MDX, HTML, and plain text; supported visual artifacts include images, SVG, and Mermaid source.
 3. Add a title, inspect the detected format, and choose **Create review**.
 4. Optionally attach a GitHub base when the draft relates to an existing file, branch, or commit. This records comparison context only; it does not create or write to a Git branch.
-
-![Create a draft review](../assets/draft-review-create.png)
 
 ## Review and revise
 
@@ -29,6 +27,8 @@ Use a Draft Review when the content is local, generated, or not ready for a repo
 3. Edit the local source using the review comments as guidance.
 4. Open the draft and choose **Upload new revision**, or use the CLI below. Upload only changed files if useful: omitted files carry forward into the new immutable revision.
 5. Re-read the current revision. Earlier revisions remain available but cannot receive new comments.
+
+![The fictional customer release memo in a public read-only Draft Review](../assets/draft-review-reader.jpg)
 
 ```bash
 npx @commentary-dev/cli@0.6.0 review ./docs/spec.md --title "Product spec"
@@ -48,3 +48,4 @@ Expected result: reviewers share a link to the same draft, comments remain in Co
 
 Next: [reach a human decision](reach-a-human-decision.md) or [share the draft](../use/draft-reviews.md).
 
+For an implementation plan that needs several reviewers, [build a Review Guide](build-a-review-guide.md) and [apply a Review Profile](set-up-a-review-profile.md).

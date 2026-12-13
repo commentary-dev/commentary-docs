@@ -5,15 +5,15 @@ slug: use/review-modes
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 4
 ---
 
 
 Commentary separates three choices: the content surface, clean document versus comparison, and the exact version or range.
 
-![Document and changes toolbar](../assets/review-mode-toolbar.png)
+![The reader toolbar shows Preview and Raw, Document and Changes, and a current view selector](../assets/review-mode-toolbar.png)
 
 | Control | Use it for |
 | --- | --- |

@@ -5,8 +5,8 @@ slug: build/guided-reviews
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 ---
 
 Put the story in one Review’s `purposeMarkdown` and pin the material by resource,
@@ -57,4 +57,4 @@ Review’s response request, optionally directing the recipient to a reading pat
 Keep the returned revision, source digest, and response scope. Reconcile missing
 or revoked sources with the author and preserve the original references.
 
-See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).
+For a complete authoring and reviewer walkthrough, see [Build a Review Guide](../workflows/build-a-review-guide.md). See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).

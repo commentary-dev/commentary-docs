@@ -5,15 +5,15 @@ slug: use/workspace
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 10
 ---
 
 
 Every authenticated Commentary user has one durable personal workspace and one account Inbox. A workspace can be personal or team-based; provider sessions and browser cookies do not create extra personal workspaces.
 
-Open **Workspace** in the application header. Use **Home** to resume work and **Reviews** to find or create reviews. **Work** contains [Projects](projects.md), [Decisions](decisions.md), and [Trackers](trackers.md). Open [Knowledge](knowledge.md) to explore Git-backed guidance, or **Research & Forms** to find studies and form collections. Open **Workspace settings** for members, agents, sources, and settings available to your role.
+Open **Workspace** in the application header. Use **Home** to resume work, **Reviews** to find or create reviews, and **Review Profiles** inside Reviews to [reuse review expectations](../workflows/set-up-a-review-profile.md). **Work** contains [Projects](projects.md), [Decisions](decisions.md), and [Trackers](trackers.md). Open [Knowledge](knowledge.md) to explore Git-backed guidance, or **Research & Forms** to find studies and form collections. Open **Workspace settings** for members, agents, sources, and settings available to your role.
 
 Inbox remains a global peer destination across authorized workspaces. Switching workspaces changes the selected workbench, not your account identity or provider connection. Check the displayed workspace name, kind, and your role before creating or sharing an object.
 

@@ -5,7 +5,7 @@ slug: reference/cli/review-sessions-evidence
 section: reference
 contentType: reference
 published: true
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 updated: 2026-12-10
 ---
 

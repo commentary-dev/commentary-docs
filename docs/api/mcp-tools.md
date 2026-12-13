@@ -7902,6 +7902,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -7927,6 +7931,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -7952,6 +7960,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -7978,6 +7990,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8003,6 +8019,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8028,6 +8048,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8054,6 +8078,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8079,6 +8107,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8106,6 +8138,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8133,6 +8169,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8158,6 +8198,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8183,6 +8227,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8210,6 +8258,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8237,6 +8289,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8264,6 +8320,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8291,6 +8351,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8316,6 +8380,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8341,6 +8409,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8368,6 +8440,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8393,6 +8469,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8418,6 +8498,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8443,6 +8527,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8468,6 +8556,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8495,6 +8587,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8520,6 +8616,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8545,6 +8645,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8572,6 +8676,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8599,6 +8707,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8624,6 +8736,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8649,6 +8765,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8674,6 +8794,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8699,6 +8823,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8724,6 +8852,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8749,6 +8881,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8774,6 +8910,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8799,6 +8939,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8824,6 +8968,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8849,6 +8997,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8874,6 +9026,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -8899,6 +9055,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25176,6 +25336,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25203,6 +25367,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25228,6 +25396,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25253,6 +25425,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25278,6 +25454,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25303,6 +25483,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25330,6 +25514,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25357,6 +25545,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25384,6 +25576,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25411,6 +25607,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25438,6 +25638,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25465,6 +25669,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25490,6 +25698,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25515,6 +25727,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25540,6 +25756,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25567,6 +25787,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25594,6 +25818,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -25621,6 +25849,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31151,6 +31383,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31177,6 +31413,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31202,6 +31442,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31227,6 +31471,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31252,6 +31500,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31277,6 +31529,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31304,6 +31560,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31331,6 +31591,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31356,6 +31620,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31381,6 +31649,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31408,6 +31680,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31435,6 +31711,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31460,6 +31740,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31485,6 +31769,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -31510,6 +31798,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36332,6 +36624,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36358,6 +36654,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36383,6 +36683,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36408,6 +36712,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36433,6 +36741,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36460,6 +36772,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36487,6 +36803,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36512,6 +36832,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36537,6 +36861,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36564,6 +36892,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36591,6 +36923,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36618,6 +36954,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36645,6 +36985,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36672,6 +37016,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36697,6 +37045,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36724,6 +37076,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36751,6 +37107,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36778,6 +37138,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36803,6 +37167,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36830,6 +37198,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36857,6 +37229,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36882,6 +37258,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36909,6 +37289,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36936,6 +37320,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36961,6 +37349,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -36988,6 +37380,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -37015,6 +37411,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -37040,6 +37440,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -37067,6 +37471,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -37092,6 +37500,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43790,6 +44202,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43815,6 +44231,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43842,6 +44262,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43867,6 +44291,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43894,6 +44322,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43921,6 +44353,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43948,6 +44384,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43973,6 +44413,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -43999,6 +44443,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44024,6 +44472,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44049,6 +44501,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44076,6 +44532,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44101,6 +44561,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44126,6 +44590,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44152,6 +44620,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44179,6 +44651,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44206,6 +44682,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44233,6 +44713,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44258,6 +44742,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44283,6 +44771,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44308,6 +44800,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44334,6 +44830,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44361,6 +44861,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44388,6 +44892,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44414,6 +44922,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44441,6 +44953,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44466,6 +44982,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44491,6 +45011,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44517,6 +45041,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44544,6 +45072,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44571,6 +45103,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44596,6 +45132,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44623,6 +45163,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44649,6 +45193,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44676,6 +45224,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44701,6 +45253,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44728,6 +45284,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44755,6 +45315,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44782,6 +45346,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44809,6 +45377,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44836,6 +45408,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44861,6 +45437,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44886,6 +45466,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44913,6 +45497,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44940,6 +45528,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44967,6 +45559,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -44994,6 +45590,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -45021,6 +45621,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -45048,6 +45652,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -45073,6 +45681,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -45098,6 +45710,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -45123,6 +45739,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62519,6 +63139,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62545,6 +63169,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62570,6 +63198,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62596,6 +63228,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62622,6 +63258,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62648,6 +63288,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62674,6 +63318,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62699,6 +63347,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62724,6 +63376,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62751,6 +63407,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62776,6 +63436,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62801,6 +63465,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62827,6 +63495,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62852,6 +63524,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62877,6 +63553,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62902,6 +63582,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62927,6 +63611,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62952,6 +63640,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -62977,6 +63669,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70862,6 +71558,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70888,6 +71588,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70913,6 +71617,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70938,6 +71646,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70963,6 +71675,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -70990,6 +71706,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71015,6 +71735,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71042,6 +71766,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71069,6 +71797,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71096,6 +71828,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71121,6 +71857,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71146,6 +71886,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71173,6 +71917,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71200,6 +71948,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71225,6 +71977,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71252,6 +72008,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71277,6 +72037,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71304,6 +72068,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71331,6 +72099,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71358,6 +72130,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71383,6 +72159,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71408,6 +72188,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -71433,6 +72217,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77611,6 +78399,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77637,6 +78429,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77662,6 +78458,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77687,6 +78487,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77712,6 +78516,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77737,6 +78545,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77764,6 +78576,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77791,6 +78607,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77818,6 +78638,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77843,6 +78667,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77868,6 +78696,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77893,6 +78725,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -77919,6 +78755,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82041,6 +82881,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82067,6 +82911,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82093,6 +82941,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82119,6 +82971,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82144,6 +83000,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82169,6 +83029,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82196,6 +83060,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82223,6 +83091,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82248,6 +83120,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82273,6 +83149,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82300,6 +83180,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82327,6 +83211,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82352,6 +83240,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82377,6 +83269,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82404,6 +83300,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82431,6 +83331,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82456,6 +83360,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82483,6 +83391,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82508,6 +83420,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82533,6 +83449,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82559,6 +83479,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82586,6 +83510,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82611,6 +83539,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82638,6 +83570,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [
@@ -82665,6 +83601,10 @@ Input schema:
           "type": "string",
           "maxLength": 200,
           "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
         }
       },
       "required": [

@@ -5,8 +5,8 @@ slug: use/rendered-content
 section: use
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 15
 ---
 
@@ -25,13 +25,11 @@ Document-mode rendered Markdown supports H2–H6 folding. H1 stays visible. **Co
 
 When Commentary recognizes a supported docs-site shape, **Docs preview** can show page navigation, breadcrumbs, related changed files, and a PR docs summary. Recognized conventions include Docusaurus/Nextra, MkDocs/Material syntax, VitePress/VuePress containers, DocFX/Microsoft Learn extensions, Hugo shortcodes, Jekyll Liquid includes/placeholders, and Astro Markdown/MDX. Detection provides context; it does not run the site's build pipeline.
 
-![Docs preview in the review workspace](../assets/docs-preview-workspace.png)
-
 ### Slides
 
 Recognizable Marp, Reveal.js, or Slidev Markdown decks can render as slide previews when syntax or a render profile identifies the format. Present hides normal review chrome, provides slide or heading navigation, preserves optional comment markers, and can show presenter notes for supported formats.
 
-![Present mode](../assets/presentation-mode.png)
+![The sample launch narrative in Present mode with the presentation toolbar](../assets/presentation-mode.png)
 
 Static `.html` and `.htm` documents use a sandboxed preview. Commentary sanitizes markup and blocks scripts, event handlers, dangerous URLs, and active embeds. A static HTML form can use supported sanitized field bindings; arbitrary page code does not run inside the review. Safe raw HTML inside Markdown is different from a standalone HTML file: Markdown remains in the document renderer while standalone HTML is isolated in its preview frame.
 

@@ -5,13 +5,23 @@ slug: workflows
 section: workflows
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 1
 ---
 
 
 These guides walk through complete outcomes, including what to prepare, what each person does, how to recover when something goes wrong, and where the work goes next.
+
+## Guided tours
+
+- [Walk through a Review](review-and-decide.md)
+- [Build a Review Guide](build-a-review-guide.md)
+- [Set up a Review Profile](set-up-a-review-profile.md)
+- [Make a workspace Decision](make-a-workspace-decision.md)
+- [Plan a rollout from a Review Guide](../use/planning-with-decisions.md)
+
+## Workflows by artifact and outcome
 
 1. [Review a pull request](review-a-pull-request.md)
 2. [Review a branch document before a PR](review-a-branch-document.md)
@@ -26,4 +36,3 @@ These guides walk through complete outcomes, including what to prepare, what eac
 11. [Request exact human acceptance](request-exact-acceptance.md)
 12. [Open and follow a workspace Decision](../use/decisions.md)
 13. [Trace and curate Git-backed guidance](../use/knowledge.md)
-
