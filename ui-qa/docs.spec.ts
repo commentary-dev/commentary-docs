@@ -144,25 +144,27 @@ test('mobile navigation opens, closes with Escape, and restores focus', async ({
   await expect(menuButton).toBeFocused();
 });
 
-test('system light and dark themes keep the docs pages accessible', async ({ page }) => {
-  for (const route of routes) {
+for (const route of routes) {
+  test(`${route.path} is accessible in light and dark themes`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     for (const colorScheme of ['light', 'dark'] as const) {
-      await page.setViewportSize({ width: 1280, height: 800 });
       await page.emulateMedia({ colorScheme });
       await page.goto(route.path, { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
       const accessibility = await new AxeBuilder({ page }).withTags(axeTags).analyze();
       expect(accessibility.violations, `${route.path} in ${colorScheme} mode`).toEqual([]);
     }
-  }
+  });
+}
 
+test('the open mobile menu is accessible', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/docs/workflows/review-a-local-draft');
   await page.getByRole('button', { name: 'Menu' }).click();
   const mobileAccessibility = await new AxeBuilder({ page }).withTags(axeTags).analyze();
   expect(mobileAccessibility.violations, 'mobile navigation open').toEqual([]);
-}, { timeout: 120_000 });
+});
 
 test('mobile readers retain working content and navigation without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({
