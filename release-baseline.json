@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "f731ef4ae0e4fb5cdf3b622869879640d4b1c773",
-  "appImageDigest": "sha256:61292103146df15b7b0b2ade6d47f2d022e0c1de8aadae7d76ffedb3c9b24d70",
-  "verifiedAt": "2026-12-10T05:30:12Z",
-  "evidence": "Production Release https://github.com/srulyt/commentary/actions/runs/48471682646 succeeded. The production health response matched its commit, the production job used the exact image digest, and the live OpenAPI matched the released source. The CLI tarball and skills tag were checked against their published releases.",
+  "appBaselineSha": "c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7",
+  "appImageDigest": "sha256:bd60f2cdeb0e9f9358a68679fd0bca429234509376e6682cfa9dacd1639c9009",
+  "verifiedAt": "2026-12-13T08:05:37.359Z",
+  "evidence": "Successful production Release https://github.com/srulyt/commentary/actions/runs/49040105710. Production health matched the exact released commit and its OpenAPI matched the released source. The production release log verified the recorded image digest. The public npm versions and skills tag retain the verified release pins.",
   "packages": {
     "@commentary-dev/cli": "0.6.0",
     "@commentary-dev/review-sdk": "0.3.4",
@@ -16,7 +16,7 @@
   ],
   "contracts": {
     "docs/api/openapi.json": "1cee76bf5d680170304de9e1baad93c392aa120156e358636d2c02ba422530cc",
-    "docs/api/mcp-tools.md": "cf5c7c017b15e207bb998ea5d0d0b5a05daf03752956570864f093055a56d334"
+    "docs/api/mcp-tools.md": "341f4edf011288c377e97057f6c72c5e1e992614e16a6bca2b4d1f6a344cf3d8"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",

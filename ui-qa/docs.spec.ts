@@ -13,6 +13,11 @@ const routes = [
   { path: '/docs/workflows/review-a-local-draft', name: 'local-draft' },
   { path: '/docs/reference/api/add-review-participant', name: 'api-operation' },
   { path: '/docs/use/decisions', name: 'decisions' },
+  { path: '/docs/workflows/review-and-decide', name: 'review-tour' },
+  { path: '/docs/workflows/build-a-review-guide', name: 'guide-tour' },
+  { path: '/docs/workflows/set-up-a-review-profile', name: 'profile-tour' },
+  { path: '/docs/workflows/make-a-workspace-decision', name: 'decision-tour' },
+  { path: '/docs/use/final-reviews', name: 'final-reviews' },
   { path: '/docs/use/knowledge', name: 'knowledge' },
   { path: '/docs/build/decision-knowledge', name: 'workspace-automation' },
 ];
@@ -63,6 +68,33 @@ test.describe('public documentation pages', () => {
       }
     });
   }
+});
+
+test('home and onboarding lead to the guided review sequence', async ({ page }) => {
+  await page.goto('/docs');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Review and decide on agent work' })).toBeVisible();
+  const tours = [
+    ['Walk through a Review', '/docs/workflows/review-and-decide'],
+    ['Build a Review Guide', '/docs/workflows/build-a-review-guide'],
+    ['Set up a Review Profile', '/docs/workflows/set-up-a-review-profile'],
+    ['Make a workspace Decision', '/docs/workflows/make-a-workspace-decision'],
+  ];
+  for (const [title, route] of tours) {
+    await expect(main.getByRole('link', { name: title, exact: true }).first()).toHaveAttribute('href', route);
+  }
+
+  await main.getByRole('link', { name: 'Get started', exact: true }).first().click();
+  await main.getByRole('link', { name: 'Walk through a Review', exact: true }).click();
+  await expect(page).toHaveURL('/docs/workflows/review-and-decide');
+  await main.getByRole('link', { name: 'build a Guide for your own work' }).click();
+  await expect(page).toHaveURL('/docs/workflows/build-a-review-guide');
+  await main.getByRole('link', { name: 'set up reusable expectations' }).click();
+  await expect(page).toHaveURL('/docs/workflows/set-up-a-review-profile');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav.getByText('Guided tours', { exact: true })).toBeVisible();
+  await nav.getByRole('link', { name: 'Make a workspace Decision' }).click();
+  await expect(page).toHaveURL('/docs/workflows/make-a-workspace-decision');
 });
 
 test('Pagefind search supports keyboard opening, scoped filters, and Escape', async ({ page }) => {

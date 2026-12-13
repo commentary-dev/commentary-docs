@@ -5,8 +5,8 @@ slug: workflows/review-a-pull-request
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 2
 ---
 
@@ -34,7 +34,7 @@ For example, a PR that changes `docs/release-checklist.md` should open with the 
 5. Use **Changes** only to answer a concrete change question. Choose all PR changes, a recorded update, a commit, or a custom range. Commentary preserves the selected endpoints and does not silently widen an unavailable comparison.
 6. Track reviewed files or sections with the progress control when you need to resume later.
 
-![An anonymous public GitHub pull request review in rendered Document view with the Threads panel open](../assets/github-pr-review-workspace.jpg)
+![The public launch-readiness sample in the rendered reader with Files and Threads open](../assets/github-pr-review-workspace.jpg)
 
 ## Start a focused conversation
 
@@ -51,8 +51,6 @@ For structured votes or a formal proposal decision, use [Polls and Consensus](re
 
 When ready, select **Submit review**. Review the count of pending threads that still need synchronization, then choose **Comment**, **Approve**, or **Request changes** and optionally add an overall summary. Submit only when the review state accurately represents your recommendation.
 
-![Review submission dialog](../assets/submit-review-dialog.png)
-
 The selected event is sent through the provider review workflow. If submission fails, keep the page open, read the reported synchronization state, and retry only after the pending items are clear; do not assume a provider event succeeded because local threads are visible.
 
 ## Expected result
@@ -67,3 +65,5 @@ Reviewers have a readable rendered artifact, comments are anchored to content, a
 - **Merged PR:** keep the historical PR view for its conversations, or follow the offered redirect to a target-branch review filtered to files from that PR.
 
 Next: [Review a branch document](review-a-branch-document.md), [understand review modes](../use/review-modes.md), or [track review progress](../use/review-progress.md).
+
+For stakeholder feedback or exact Commentary approval, [walk through a prepared Review](review-and-decide.md).

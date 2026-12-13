@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-10
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 ---
 
 Use the Review plugin to bring people into the point where an agent-generated artifact needs judgment. It combines skills for opening and operating reviews with a practice skill that checks whether a plan has enough evidence and clear tradeoffs to execute.

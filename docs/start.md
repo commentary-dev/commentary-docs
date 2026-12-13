@@ -5,13 +5,20 @@ slug: start
 section: start
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 1
 ---
 
 
-Commentary turns a document, change, or running preview into a place where a team can read the work and discuss it in context. Start with the artifact you already have: a pull request, a branch, a local draft, or a deployed preview.
+Commentary helps people review agent work and record the human decision that moves it forward. Start with an existing artifact or respond to a request in [Inbox](use/inbox.md). When the work needs a deeper review, prepare the Guide, check the evidence, and ask an eligible person for the exact outcome.
+
+## See the full workflow
+
+1. [Walk through a Review](workflows/review-and-decide.md) using a public example. Read the rendered work, check the evidence, and see how a correction reaches approval.
+2. [Build a Review Guide](workflows/build-a-review-guide.md) to give different reviewers a path through the same work.
+3. [Set up a Review Profile](workflows/set-up-a-review-profile.md) to reuse questions, evidence requests, and acceptance criteria.
+4. [Make a workspace Decision](workflows/make-a-workspace-decision.md) when a choice needs alternatives, a recorded human outcome, or dependent work.
 
 ## Choose your first review
 
@@ -52,4 +59,3 @@ After signing in, open **Workspace** to resume work or find Reviews. **Inbox** h
 - Try [draft review](workflows/review-a-local-draft.md) when content is not in Git yet.
 - Use [Live Preview Reviews](workflows/review-a-live-preview.md) for a browser preview you own or are authorized to review.
 - Browse [all task guides](use.md) or [end-to-end workflows](workflows/index.md).
-

@@ -5,8 +5,8 @@ slug: workflows/review-a-live-preview
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 5
 ---
 
@@ -22,12 +22,10 @@ Private LAN addresses are rejected by default. Do not disable production securit
 
 ## Create the review
 
-1. Sign in, select a workspace, and choose **New review → Live Preview**.
+1. Sign in, select a workspace, and choose **Open review → Review a live preview**.
 2. Select **Deployed preview** or **Localhost**, enter the URL, and add optional repository, branch, commit, deployment, or build metadata.
 3. Choose Automatic, Inside Commentary, or New tab delivery when available, then create the review.
 4. Open the generated review link. Use **Interact** to use the app normally and **Comment** to select elements.
-
-![Create a Live Preview Review](../assets/web-app-review-create.png)
 
 ## Enable element comments in your preview build
 
@@ -52,8 +50,6 @@ Select **Comment**, point to the element, and write the concern. Commentary stor
 Share deployed HTTPS reviews with a signed link for anyone with the link or a specific GitHub user. Recipients sign in to claim full comment access. Localhost remains private to the local reviewer.
 
 For example, a reviewer selects the “Save changes” button on a checkout preview and asks that its pending state be visible. The expected result is a thread with route and element summary in the comments pane. Selecting it later asks the SDK for a fresh target rectangle; if the element disappeared, the thread remains readable and its target is marked unavailable.
-
-![Live preview review workspace](../assets/web-app-review-workspace.png)
 
 ## Recover connection problems
 

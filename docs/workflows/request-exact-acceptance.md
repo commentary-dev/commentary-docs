@@ -5,8 +5,8 @@ slug: workflows/request-exact-acceptance
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-07
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 11
 ---
 
@@ -40,6 +40,6 @@ Since-your-last-visit comparison uses an immutable visit receipt and exact snaps
 
 ## Expected result and limits
 
-The Project shows evidence and execution state separately from the exact human Decision. The Decision receipt identifies the accepted action and immutable target set; it does not prove the external action happened. Any later execution report is Fulfillment, and any independent verification is a separate evidence fact.
+Open the Review for evidence and its exact human decision. A linked Project shows the handoff and the status of any dependent work. Use a [Final Review](../use/final-reviews.md) when sign-off depends on several supporting Reviews. The Decision receipt identifies the accepted action and immutable target set; it does not prove the external action happened. Any later execution report is Fulfillment, and any independent verification is a separate evidence fact.
 
 If eligibility changes, a role is revoked, or a required reviewer becomes unavailable, ask the human manager to repair the chain. Never substitute agent approval. See [Projects and Trackers](../use/projects.md), [Project evidence](../reference/project-evidence.md), and [Interactions](../reference/interactions.md).

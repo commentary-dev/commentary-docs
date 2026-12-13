@@ -6,7 +6,7 @@ section: build
 contentType: guide
 published: true
 updated: 2026-12-10
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 ---
 
 Use the Inbox plugin when an agent can do the work but needs a person to answer a question, choose an option, or approve a specific action. It keeps the request, response, and follow-up together so a decision does not disappear into a chat transcript.

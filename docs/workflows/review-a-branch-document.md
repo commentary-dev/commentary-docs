@@ -5,8 +5,8 @@ slug: workflows/review-a-branch-document
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 3
 ---
 
@@ -31,7 +31,7 @@ For a public GitHub repository you can open a document read-only without an acco
 
 Example artifact: open `docs/adr/004-cache-policy.md` on `feature/cache-policy`, then compare the selected branch with its recorded base. The expected result is the ADR rendered in Document mode, with a separate Changes view showing only the selected comparison; switching Raw preserves that range.
 
-![Azure DevOps branch document review](../assets/ado-document-branch-review.png)
+![The rendered customer escalation runbook with the branch file navigator and Preview and Raw controls](../assets/branch-document-reader.jpg)
 
 ## What the conversation means
 

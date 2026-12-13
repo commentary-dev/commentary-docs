@@ -5,8 +5,8 @@ slug: workflows/collect-form-responses
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 6
 ---
 
@@ -66,7 +66,7 @@ Validate the contract before asking participants to fill it in. The server valid
 4. For a dedicated response link, have an authorized owner create the link from the existing Form. Choose whether it accepts anonymous or authenticated submissions and revoke it when collection ends.
 5. Participants submit one final response; repeat submissions are allowed unless the source or link configuration says otherwise.
 
-![Native Form embedded in a review](../assets/forms-demo-review.png)
+In the review, look for the Form title and submission status. For multi-section Forms, the current section and progress appear above the questions.
 
 ## Review results and export
 

@@ -325,6 +325,7 @@ for (const page of pages) {
     slug: page.data.slug,
     section: page.data.section,
     contentType: page.data.contentType || "guide",
+    order: page.data.order ?? 100,
     updated: new Date(updated).toISOString(),
     aliases: page.data.aliases || [],
     body,
@@ -368,45 +369,37 @@ for (const [kind, title, description] of [
     body,
   });
 }
+const home = (await fs.readFile(path.join(docsRoot, "index.md"), "utf8")).replace(/\r\n/g, "\n");
+const [, homeTitle, homeBody] = /^# ([^\n]+)\n\s*([\s\S]+)$/.exec(home);
+const homeDescription = "Learn to review agent work, guide reviewers, reuse expectations, and record human decisions.";
 await write(
   path.join(outputDir, "index.mdx"),
   frontmatter(
     {
-      title: "Build a clearer review process",
-      description:
-        "Use Commentary, learn complete workflows, and connect your tools and agents.",
+      title: homeTitle,
+      description: homeDescription,
       template: "splash",
       hero: {
-        tagline:
-          "Technical guides, practical workflows, and complete references for people and agents working together.",
+        tagline: homeBody.split("\n\n")[0],
         actions: [
-          {
-            text: "Start your first review",
-            link: "/docs/start",
-            icon: "right-arrow",
-          },
-          {
-            text: "Build an integration",
-            link: "/docs/build",
-            variant: "minimal",
-          },
+          { text: "Walk through a Review", link: "/docs/workflows/review-and-decide", icon: "right-arrow" },
+          { text: "Get started", link: "/docs/start", variant: "minimal" },
         ],
       },
     },
-    `import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';\n\n<CardGrid>\n<LinkCard title="Use Commentary" href="/docs/use" description="Review documents, organize feedback, and move work forward." />\n<LinkCard title="Follow a workflow" href="/docs/workflows" description="Go from a real problem to a working result, step by step." />\n<LinkCard title="Build with Commentary" href="/docs/build" description="Connect the CLI, agent skills, MCP, and the HTTP API." />\n<LinkCard title="Find a reference" href="/docs/reference" description="Look up released commands, endpoints, schemas, and permissions." />\n</CardGrid>\n\n## Start with the outcome\n\n- [Review a pull request as a document](/docs/use/pull-requests)\n- [Publish a local draft for feedback](/docs/build/cli-draft-reviews)\n- [Install an agent skill](/docs/build/agent-skills)\n- [Find and fix a connection problem](/docs/help/troubleshooting)\n\n## Documentation you can use\n\nEvery public guide describes shipped functionality. Examples explain prerequisites, expected results, and recovery steps. [View the documentation release receipt](/docs/version.json).`,
+    homeBody.slice(homeBody.indexOf("\n\n") + 2),
   ),
 );
 articleIndex.push({
   source: "index.md",
-  title: "Commentary documentation",
-  description:
-    "Technical guides, practical workflows, and complete references.",
+  title: homeTitle,
+  description: homeDescription,
   slug: "",
   section: "start",
   contentType: "guide",
-  updated: baseline.verifiedAt,
+  updated: "2026-12-13",
   aliases: [],
-  body: "Use Commentary, follow complete workflows, and build integrations. See /docs/start, /docs/use, /docs/workflows, /docs/build, /docs/reference and /docs/help.",
+  body: homeBody,
 });
 const labels = {
   start: "Get started",
@@ -431,9 +424,19 @@ const navigation = Object.entries(labels).map(([section, label]) => {
           ? 1
           : a.title.localeCompare(b.title),
     );
+  const tours = entries
+    .filter((page) => page.contentType === "tutorial" && page.section === "workflows")
+    .sort((a, b) => a.order - b.order);
   const items = entries
+    .filter((page) => !tours.includes(page))
     .filter((p) => !p.slug.startsWith("build/skills/") && !p.slug.startsWith("build/plugins/") && !p.slug.startsWith("reference/cli/"))
     .map((p) => ({ label: p.title, link: `/${p.slug}` }));
+  if (tours.length) {
+    items.splice(1, 0, {
+      label: "Guided tours",
+      items: tours.map((page) => ({ label: page.title, link: `/${page.slug}` })),
+    });
+  }
   const plugins = entries.filter((p) => p.slug.startsWith("build/plugins/"));
   if (plugins.length)
     items.push({

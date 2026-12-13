@@ -5,19 +5,30 @@ slug: use
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 1
 ---
 
 
-Find guidance for the everyday work of reading, discussing, organizing, and sharing reviews.
+Start with the work, use the relevant expectations and evidence, and record the response that lets the next person or agent continue.
+
+## Prepare, review, and decide
+
+- [Walk through a Review](workflows/review-and-decide.md)
+- [Read and use a Review Guide](use/review-guides.md)
+- [Build a Review Guide](workflows/build-a-review-guide.md)
+- [Set up and apply a Review Profile](workflows/set-up-a-review-profile.md)
+- [Make a workspace Decision](workflows/make-a-workspace-decision.md)
+- [Bring supporting approvals together in a Final Review](use/final-reviews.md)
+
+## Find a task guide
 
 - [Review a pull request](use/pull-requests.md)
 - [Review branches and repository documents](use/branch-reviews.md)
 - [Choose Preview, Raw, Document, and Changes](use/review-modes.md)
 - [Manage draft reviews](use/draft-reviews.md)
-- [Collaborate with polls and decisions](use/review-collaboration.md)
+- [Use Polls and Consensus within a Review](use/review-collaboration.md)
 - [Resume work with review progress](use/review-progress.md)
 - [Use Inbox](use/inbox.md)
 - [Work in a personal or team workspace](use/workspace.md)
@@ -30,4 +41,3 @@ Find guidance for the everyday work of reading, discussing, organizing, and shar
 - [Run research studies](use/research-studies.md)
 - [Review forms and knowledge bases](use/forms-and-knowledge.md)
 - [Review rendered Markdown, HTML, and visual artifacts](use/rendered-content.md)
-

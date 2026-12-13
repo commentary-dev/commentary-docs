@@ -5,8 +5,8 @@ slug: start/azure-devops
 section: start
 contentType: guide
 published: true
-updated: 2026-10-25
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 4
 ---
 
@@ -19,19 +19,13 @@ Commentary supports Azure DevOps pull request and direct document reviews. Micro
 3. Review the requested provider scopes and approve the consent needed for the task.
 4. Open Workspace and confirm that the intended organization, project, and repository appear.
 
-![Azure DevOps permissions dialog](../assets/ado-access-permissions.png)
-
 The workspace can show accessible organizations, projects/repositories, active pull requests, recent Commentary review sessions, and permission state. Provider access remains separate from Commentary workspace membership and agent grants.
 
 ## Open a PR or document
 
 Paste an Azure DevOps PR, repository, branch, folder, or Markdown-file URL into the homepage or **Open review**. Prefer a project-scoped URL because it identifies the organization, project, and repository unambiguously. PR reviews use the same document-first shell: read rendered content, switch to Raw for source, use Changes for an intentional range, add comments, and submit the provider review when ready.
 
-![Azure DevOps pull request workspace](../assets/ado-pr-review-workspace.png)
-
 Direct branch and document reviews use app-native Commentary threads and do not submit an Azure DevOps PR review event.
-
-![Azure DevOps branch document review](../assets/ado-document-branch-review.png)
 
 ## Recover access
 

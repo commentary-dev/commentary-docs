@@ -5,12 +5,14 @@ slug: use/planning-with-decisions
 section: use
 contentType: tutorial
 published: true
-updated: 2026-12-09
-appBaselineSha: f731ef4ae0e4fb5cdf3b622869879640d4b1c773
+updated: 2026-12-13
+appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
 order: 14
 ---
 
 Your team is launching scheduled reports. It needs to settle when the first reports run, what happens when a delivery fails, and how support will know a report has been delayed. The rollout Guide describes the choices. The delivery spec and support playbook should reflect the outcomes.
+
+New to these controls? [Build a Review Guide](../workflows/build-a-review-guide.md) and [make a workspace Decision](../workflows/make-a-workspace-decision.md) first.
 
 ## 1. Write the Guide around the open questions
 
