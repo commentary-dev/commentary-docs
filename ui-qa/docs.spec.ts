@@ -20,6 +20,7 @@ const routes = [
   { path: '/docs/use/final-reviews', name: 'final-reviews' },
   { path: '/docs/use/knowledge', name: 'knowledge' },
   { path: '/docs/build/decision-knowledge', name: 'workspace-automation' },
+  { path: '/docs/reference/mcp/commentary-decision-passes', name: 'decision-pass-reference' },
 ];
 
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -68,6 +69,16 @@ test.describe('public documentation pages', () => {
       }
     });
   }
+});
+
+test('guided Decision Pass guide links to its actual MCP reference and schema', async ({ page }) => {
+  await page.goto('/docs/build/decision-knowledge');
+  await page.getByRole('main').getByRole('link', { name: 'commentary_decision_passes', exact: true }).click();
+  await expect(page).toHaveURL('/docs/reference/mcp/commentary-decision-passes');
+  await expect(page.getByRole('main').getByRole('heading', { level: 1, name: 'commentary_decision_passes' })).toBeVisible();
+  const schema = await page.request.get('/docs/reference/mcp/commentary-decision-passes.json');
+  expect(schema.status()).toBe(200);
+  expect((await schema.json()).properties.action.enum).toContain('create');
 });
 
 test('home and onboarding lead to the guided review sequence', async ({ page }) => {

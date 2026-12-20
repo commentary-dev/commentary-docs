@@ -90,3 +90,16 @@ test("Markdown exports use available immutable screenshot and sample assets", as
       assert.ok(paths.has(match[1]), `${file.path}: ${match[1]}`);
   }
 });
+
+test("DOCS-002 every released MCP tool has its canonical public reference and input schema", async () => {
+  const source = await fs.readFile(path.join(root, "docs/api/mcp-tools.md"), "utf8");
+  const tools = [...source.matchAll(/^## `([^`]+)`\r?$/gm)].map(match => match[1]);
+  assert.ok(tools.includes("commentary_decision_passes"), "Guided Decision Pass reference must be included");
+  const files = new Map(manifest.files.map(file => [file.publicPath, file]));
+  for (const name of tools) {
+    const route = "/docs/reference/mcp/" + name.replaceAll("_", "-");
+    assert.equal(files.get(route)?.kind, "page", route);
+    assert.ok(files.has(route + ".json"), "Missing schema: " + route);
+    assert.ok(files.has(route + ".md"), "Missing Markdown reference: " + route);
+  }
+});

@@ -14,7 +14,7 @@ Use a registered Agent connection in the workspace that owns the case or referen
 | Workflow | HTTP | MCP |
 | --- | --- | --- |
 | Read or contribute to a workspace Decision | [GET](/docs/reference/api/read-decision-cases) and [POST](/docs/reference/api/submit-decision-case-action) `/api/v1/decisions` | [`commentary_decisions`](/docs/reference/mcp/commentary-decisions) |
-| Author or read a guided Decision pass | GET and POST `/api/v1/decision-passes` | `commentary_decision_passes` |
+| Author or read a guided Decision pass | GET and POST `/api/v1/decision-passes` | [`commentary_decision_passes`](/docs/reference/mcp/commentary-decision-passes) |
 | Read the Knowledge map, an exact artifact, or a suggestion | [GET](/docs/reference/api/read-knowledge) `/api/v1/knowledge` | [`commentary_knowledge`](/docs/reference/mcp/commentary-knowledge) with `action: "read"` |
 | Suggest, approve where eligible, claim, or report Knowledge work | [POST](/docs/reference/api/submit-knowledge-action) `/api/v1/knowledge` | [`commentary_knowledge`](/docs/reference/mcp/commentary-knowledge) |
 | Read or reply in Review, Knowledge, or Decision Conversations | [GET](/docs/reference/api/read-scoped-conversations) and [POST](/docs/reference/api/write-scoped-conversation) `/api/v1/conversations` | [`commentary_conversations`](/docs/reference/mcp/commentary-conversations) |
