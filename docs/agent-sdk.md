@@ -7,7 +7,7 @@
 Install a reviewed SDK package artifact for the deployed app.
 
 ```bash
-npm install ./commentary-dev-agent-sdk-0.3.0.tgz
+npm install ./commentary-dev-agent-sdk-0.4.0.tgz
 ```
 
 ```ts
@@ -42,6 +42,19 @@ its agent has explicit delegation permission.
 The client covers Interaction list/create/get/update/cancel/revision and browser-session feedback, Decision read/wait, Fulfillment read/report, public review-participant agent registration, webhook subscriptions and authorized delivery diagnostics, health, and OpenAPI capability discovery. It adds transport mechanics only: bearer headers, base URLs, correlation and idempotency, ETags, cursor iteration, bounded polling and cancellation, stable errors, and shallow runtime response validation.
 
 ## Pagination, waits, and cancellation
+
+The registered agent communication feed uses the same task-scoped client and credential.
+
+```ts
+const agent = commentary.asAgent("agt_release");
+await agent.messages.follow({ kind: "decisions", resourceId: "case-id" });
+const feedback = await agent.messages.wait({ kind: "decision_pass", resourceId: "pass-id" }, {
+  timeoutMs: 60_000,
+  signal: AbortSignal.timeout(60_000),
+});
+```
+
+Each message points to its native resource and source context. Use the original workflow to respond, and acknowledge informational deliveries after processing. A fresh check recovers pending communication after a restart.
 
 ```ts
 for await (const page of commentary.interactions.pages(

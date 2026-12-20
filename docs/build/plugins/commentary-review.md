@@ -5,8 +5,8 @@ slug: build/plugins/commentary-review
 section: build
 contentType: guide
 published: true
-updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 ---
 
 Use the Review plugin to bring people into the point where an agent-generated artifact needs judgment. It combines skills for opening and operating reviews with a practice skill that checks whether a plan has enough evidence and clear tradeoffs to execute.
@@ -21,7 +21,7 @@ Start with an artifact you are allowed to review. Draft Review needs the install
 
 ## A complete workflow
 
-1. Use `review-agentic-plans` to surface missing evidence, risks, and unresolved decisions before execution. For open-ended ideation, install the standalone [Brainstorm Review skill](../skills/commentary-brainstorm-review.md).
+1. Use `review-agentic-plans` to surface missing evidence, risks, and unresolved decisions before execution. Use the [agent communication guide](../agent-communication.md) to follow feedback on the resulting Review.
 2. Choose `commentary-draft-review` for local text, `commentary-pr-review` for a pull request, or `commentary-live-preview-review` for a running web app.
 3. Create or open the review, confirm the target and revision, and share it with people only when authorized.
 4. Read reviewer comments in context, make the requested changes, and publish or sync the next revision using the selected workflow.
@@ -37,7 +37,7 @@ Use the Review plugin to critique my release plan, create a Draft Review from ./
 
 ## Included skills
 
-The [published v0.8.2 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.8.2/catalog/plugins.yaml) contains 5 skills in this bundle (plugin version 0.5.2). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
+The [published v0.9.0 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.9.0/catalog/plugins.yaml) contains 5 skills in this bundle (plugin version 0.5.2). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
 
 | Skill | What it contributes |
 | --- | --- |
@@ -73,18 +73,18 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-review@commentary-skills
 ```
 
-These marketplace commands use the repository's current default branch, which can be newer than the v0.8.2 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.8.2 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.8.2/commentary-review-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
+These marketplace commands use the repository's current default branch, which can be newer than the v0.9.0 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.9.0 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.9.0/commentary-review-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
 
 ### Other agents: install the skills with npx
 
-Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.8.2:
+Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.9.0:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/commentary-workspace
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/commentary-draft-review
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/commentary-live-preview-review
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/commentary-pr-review
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.8.2/skills/review-agentic-plans
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/commentary-workspace
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/commentary-draft-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/commentary-live-preview-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/commentary-pr-review
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/review-agentic-plans
 ```
 
 This installs standalone skills, not the native plugin wrapper or MCP configuration. Connect [MCP](../mcp.md) or install and authenticate the [CLI](../cli.md) when the selected workflow requires it. See [all installation methods](../plugins.md#choose-an-installation-method), including GitHub CLI and Microsoft Copilot Cowork.

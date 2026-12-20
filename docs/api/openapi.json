@@ -57227,7 +57227,7 @@
           "MCP"
         ],
         "summary": "Call Commentary MCP over Streamable HTTP JSON-RPC.",
-        "description": "Authenticated tools/list advertises: commentary_agents, commentary_agent_presence, commentary_conversations, commentary_decisions, commentary_knowledge, commentary_agent_profile, inbox_saved_view, interaction, commentary_forms, commentary_research, github_app_access, draft_review, review_comments, web_app_review, review_participants, review_settings, review_polls, review_gate_status, review_document, brain_review, commentary_reviews, commentary_assessments, commentary_review_profiles, commentary_projects, commentary_trackers, review_package, project_review_session, codebase_review, project_evidence.",
+        "description": "Authenticated tools/list advertises: commentary_agents, commentary_agent_presence, commentary_messages, commentary_conversations, commentary_decisions, commentary_decision_passes, commentary_send_feedback, commentary_knowledge, commentary_agent_profile, inbox_saved_view, interaction, commentary_forms, commentary_research, github_app_access, draft_review, review_comments, web_app_review, review_participants, review_settings, review_polls, review_gate_status, review_document, brain_review, commentary_reviews, commentary_assessments, commentary_review_profiles, commentary_projects, commentary_trackers, review_package, project_review_session, codebase_review, project_evidence.",
         "security": [
           {
             "bearerAuth": []
@@ -132515,6 +132515,342 @@
         }
       }
     },
+    "/api/v1/agents/me/messages": {
+      "get": {
+        "operationId": "readAgentMessages",
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Discover pending communication for the selected registered agent",
+        "description": "Checks current native resource and thread access before revealing references. Check again without a cursor to recover unacknowledged work. Wait is bounded to ten seconds per request.",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.reviews.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.decisions.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.knowledge.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.comments.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.interactions.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.projects.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.review.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Workspace bound to the account credential."
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "check",
+                "wait",
+                "status",
+                "following"
+              ]
+            },
+            "description": "Choose check (default), wait, status, or following."
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "review",
+                "decisions",
+                "decision_pass",
+                "knowledge",
+                "knowledge_suggestion",
+                "draft_review",
+                "interaction",
+                "project",
+                "thread"
+              ]
+            },
+            "description": "Optional scope, paired with resourceId."
+          },
+          {
+            "name": "resourceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Exact native resource or thread ID."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Opaque continuation for the same scope and page size."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Maximum items."
+          },
+          {
+            "name": "waitMs",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "description": "Duration of this wait."
+          },
+          {
+            "name": "runtimeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique opaque identifier for an active waiting runtime."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current projection or operation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unsupported request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Current workspace, credential or source permission required."
+          },
+          "404": {
+            "description": "Resource unavailable."
+          },
+          "409": {
+            "description": "Current version, retry, or lease conflicts."
+          }
+        }
+      },
+      "post": {
+        "operationId": "updateAgentMessages",
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Follow, unfollow, acknowledge or report a processing failure",
+        "description": "Acknowledge informational communication only after processing. Native direct requests require the original authorized response.",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.reviews.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.decisions.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.knowledge.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.comments.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.interactions.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.projects.read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "commentary.review.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Workspace bound to the account credential."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "follow",
+                      "unfollow",
+                      "ack",
+                      "failure"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "review",
+                      "decisions",
+                      "decision_pass",
+                      "knowledge",
+                      "knowledge_suggestion",
+                      "draft_review",
+                      "interaction",
+                      "project",
+                      "thread"
+                    ]
+                  },
+                  "resourceId": {
+                    "type": "string"
+                  },
+                  "deliveryId": {
+                    "type": "string"
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "follow",
+                            "unfollow"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "kind",
+                        "resourceId"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "ack",
+                            "failure"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "deliveryId"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current projection or operation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unsupported request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Current workspace, credential or source permission required."
+          },
+          "404": {
+            "description": "Resource unavailable."
+          },
+          "409": {
+            "description": "Current version, retry, or lease conflicts."
+          }
+        }
+      }
+    },
     "/api/v1/knowledge": {
       "get": {
         "operationId": "readKnowledge",
@@ -132922,7 +133258,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Use assigned for questions, issue-preview to read an exact GitHub Issue revision, or issue-publication to read a publication receipt."
+            "description": "Use compact with an ID for current status, assigned for questions, issue-preview to read an exact GitHub Issue revision, or issue-publication to read a publication receipt."
           },
           {
             "name": "issue",
@@ -133018,7 +133354,7 @@
           "Decisions"
         ],
         "summary": "Contribute to an authorized Decision case",
-        "description": "Agents may propose, revise an exact Issue-backed Decision, and request publication of an authorized outcome. An eligible administrator approves and posts the exact GitHub comment in the browser. Human approval and ballots require the browser.",
+        "description": "Agents may propose or revise Decisions, open eligible ballots, and request publication of an authorized outcome. Eligible humans vote and close ballots in the browser. An eligible administrator approves and posts the exact GitHub comment.",
         "security": [
           {
             "bearerAuth": [
@@ -133061,6 +133397,7 @@
                       "create",
                       "amend",
                       "open",
+                      "open_ballot",
                       "contribute",
                       "report",
                       "resolve",
@@ -133762,6 +134099,61 @@
                   "terms": {
                     "$ref": "#/components/schemas/DecisionTermsInput"
                   },
+                  "ballot": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "multiple",
+                          "acceptability",
+                          "ranked",
+                          "ranked_acceptability"
+                        ]
+                      },
+                      "eligibleIds": {
+                        "type": "array",
+                        "maxItems": 40,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        },
+                        "minItems": 1
+                      },
+                      "visibility": {
+                        "type": "string",
+                        "enum": [
+                          "live",
+                          "after_close"
+                        ]
+                      },
+                      "partial": {
+                        "type": "boolean"
+                      },
+                      "binding": {
+                        "type": "boolean"
+                      },
+                      "minResponses": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 40
+                      },
+                      "dueAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "ISO 8601 date and time with a timezone. Null or an empty string clears the deadline."
+                      }
+                    }
+                  },
                   "issueRevision": {
                     "type": "string",
                     "pattern": "^[a-f0-9]{64}$",
@@ -133993,6 +134385,22 @@
                     "if": {
                       "properties": {
                         "action": {
+                          "const": "open_ballot"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "id",
+                        "version",
+                        "ballot"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
                           "const": "contribute"
                         }
                       }
@@ -134084,6 +134492,298 @@
                     "data": {
                       "$ref": "#/components/schemas/DecisionMutationResult"
                     }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unsupported request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Current workspace, credential or source permission required."
+          },
+          "404": {
+            "description": "Resource unavailable."
+          },
+          "409": {
+            "description": "Current version, retry, or lease conflicts."
+          }
+        }
+      }
+    },
+    "/api/v1/decision-passes": {
+      "get": {
+        "operationId": "readGuidedDecisionPass",
+        "tags": [
+          "Decisions"
+        ],
+        "summary": "Read an authorized guided decision pass",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.decisions.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Workspace bound to the account credential."
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Guided decision pass ID",
+            "required": true
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "full"
+              ]
+            },
+            "description": "Use compact for current status without full history or upcoming lists."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current projection or operation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unsupported request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Current workspace, credential or source permission required."
+          },
+          "404": {
+            "description": "Resource unavailable."
+          },
+          "409": {
+            "description": "Current version, retry, or lease conflicts."
+          }
+        }
+      },
+      "post": {
+        "operationId": "changeGuidedDecisionPass",
+        "tags": [
+          "Decisions"
+        ],
+        "summary": "Create a guided decision pass or replace its upcoming steps",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.decisions.write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Workspace bound to the account credential."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Repeat the same key and body after a lost response."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "create",
+                      "update"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Pass version from the latest read."
+                  },
+                  "reviewerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "Defaults to the credential owner."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "introduction": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Optional Markdown introduction for the reviewer."
+                  },
+                  "returnHref": {
+                    "type": "string",
+                    "maxLength": 1500,
+                    "description": "Optional local Decisions, Project or Review guide destination."
+                  },
+                  "steps": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "description": "Ordered Decision references. On update, replace the upcoming steps.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "decisionId"
+                      ],
+                      "properties": {
+                        "decisionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 180
+                        },
+                        "waitFor": {
+                          "type": "string",
+                          "enum": [
+                            "manual",
+                            "response",
+                            "outcome"
+                          ],
+                          "description": "Manual by default. Response waits for the reviewer's vote, approval or consent. Outcome waits for the authorized case result."
+                        },
+                        "note": {
+                          "type": "string",
+                          "maxLength": 1200,
+                          "description": "Optional Markdown note associated with this Decision step."
+                        }
+                      }
+                    }
+                  },
+                  "basedOn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180,
+                    "description": "The current signal ID. Supplying it releases the wait after the update."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300,
+                    "description": "Explain the changed upcoming steps to the reviewer."
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "create"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "title",
+                        "steps"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "read"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "update"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "id",
+                        "version",
+                        "steps",
+                        "reason"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current projection or operation receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {}
                   }
                 }
               }
@@ -135236,6 +135936,7 @@
           "commentary.evidence.verify",
           "commentary.decisions.read",
           "commentary.decisions.write",
+          "commentary.feedback.write",
           "commentary.agents.presence",
           "commentary.knowledge.read",
           "commentary.knowledge.write",
@@ -138032,8 +138733,11 @@
                   "enum": [
                     "commentary_agents",
                     "commentary_agent_presence",
+                    "commentary_messages",
                     "commentary_conversations",
                     "commentary_decisions",
+                    "commentary_decision_passes",
+                    "commentary_send_feedback",
                     "commentary_knowledge",
                     "commentary_agent_profile",
                     "inbox_saved_view",

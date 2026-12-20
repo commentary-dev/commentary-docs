@@ -195,9 +195,168 @@ Successful structured output schema:
 }
 ```
 
+## `commentary_messages`
+
+Find outstanding human and agent communication for the selected registered agent. Check before acting, wait for clarification or feedback, follow an authorized resource, and acknowledge informational deliveries after processing. Reading does not settle a message; reply to direct requests in their original native conversation.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "check",
+        "wait",
+        "follow",
+        "unfollow",
+        "following",
+        "ack",
+        "failure",
+        "status"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "review",
+        "decisions",
+        "decision_pass",
+        "knowledge",
+        "knowledge_suggestion",
+        "draft_review",
+        "interaction",
+        "project",
+        "thread"
+      ],
+      "description": "Optional resource filter; required for follow and unfollow."
+    },
+    "resourceId": {
+      "type": "string",
+      "description": "Exact ID of the selected resource or thread."
+    },
+    "deliveryId": {
+      "type": "string",
+      "description": "Exact delivery ID returned by check; required for ack and failure."
+    },
+    "cursor": {
+      "type": "string",
+      "description": "Opaque continuation from a previous check, with the same resource filter and page limit."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Maximum number of records to return. Server-side bounds still apply."
+    },
+    "waitMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Wait ms used by the selected Agent communication action."
+    },
+    "runtimeId": {
+      "type": "string",
+      "description": "Opaque unique ID for this active waiting request."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "follow",
+              "unfollow"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "kind",
+          "resourceId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "ack",
+              "failure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "deliveryId"
+        ]
+      }
+    }
+  ]
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Agent communication.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_messages"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Agent communication."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
 ## `commentary_conversations`
 
-Read, start or reply to conversations in an authorized Review, Knowledge workspace or Decision. Use read with view=invitations to find messages for this registered agent. Review private threads require an explicit invitation from their owner. For a structured work request, reply in the same thread with work.phase=draft, the requestId, exact target and matching kind, title and body. Use a unique retry key for writes.
+Read, start or reply to conversations in an authorized saved Review, Knowledge workspace or Decision. Use commentary_messages to discover outstanding ordinary messages; view=invitations is the focused mention/invitation reader. Standalone Draft annotation threads use review_comments. Review private threads require an explicit invitation from their owner. For a structured work request, reply in the same thread with work.phase=draft, the requestId, exact target and matching kind, title and body. Use a unique retry key for writes.
 
 Input schema:
 
@@ -222,11 +381,11 @@ Input schema:
     },
     "id": {
       "type": "string",
-      "description": "Id used by the selected Workspace conversations action."
+      "description": "Saved Review ID, Knowledge workspace ID, or Decision case ID."
     },
     "revision": {
       "type": "string",
-      "description": "Revision used by the selected Workspace conversations action."
+      "description": "Exact saved Review revision for Review scope."
     },
     "action": {
       "type": "string",
@@ -255,23 +414,23 @@ Input schema:
     },
     "thread": {
       "type": "string",
-      "description": "Thread used by the selected Workspace conversations action."
+      "description": "Native conversation thread ID."
     },
     "before": {
       "type": "string",
-      "description": "Before used by the selected Workspace conversations action."
+      "description": "Page older messages using the returned before sequence."
     },
     "after": {
       "type": "string",
-      "description": "After used by the selected Workspace conversations action."
+      "description": "Message/invitation sequence cursor, or the returned thread-list continuation when listing threads."
     },
     "at": {
       "type": "string",
-      "description": "At used by the selected Workspace conversations action."
+      "description": "Exact message ID to focus inside the thread."
     },
     "q": {
       "type": "string",
-      "description": "Q used by the selected Workspace conversations action."
+      "description": "Filter eligible mention recipients when view=mentions."
     },
     "title": {
       "type": "string",
@@ -311,7 +470,56 @@ Input schema:
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "review"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "revision"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "send"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "thread",
+          "message",
+          "citations",
+          "mentions",
+          "retry"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "start"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "title",
+          "retry"
+        ]
+      }
+    }
+  ]
 }
 ```
 
@@ -360,7 +568,7 @@ Successful structured output schema:
 
 ## `commentary_decisions`
 
-Read exact workspace Decisions or preview a GitHub Issue, prepare or revise a proposal, and request or track publication of an authorized outcome. A human administrator approves the exact GitHub comment in the browser. Changes require an idempotency key.
+Read exact workspace Decisions, prepare or revise a proposal, open a ballot when authorized, and request or track publication of an authorized outcome. Eligible humans vote and close ballots. A human administrator approves GitHub outcome comments. Changes require an idempotency key.
 
 Input schema:
 
@@ -487,6 +695,22 @@ Input schema:
       "if": {
         "properties": {
           "action": {
+            "const": "open_ballot"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "version",
+          "ballot"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
             "const": "contribute"
           }
         }
@@ -567,6 +791,7 @@ Input schema:
               "create",
               "amend",
               "open",
+              "open_ballot",
               "contribute",
               "report",
               "resolve",
@@ -623,6 +848,7 @@ Input schema:
         "create",
         "amend",
         "open",
+        "open_ballot",
         "contribute",
         "report",
         "resolve",
@@ -1392,7 +1618,7 @@ Input schema:
     },
     "key": {
       "type": "string",
-      "description": "Key used by the selected Decisions action."
+      "description": "Stable idempotency key for this exact write. Repeat the same key and arguments after an interrupted response."
     },
     "id": {
       "type": "string",
@@ -1401,7 +1627,9 @@ Input schema:
     "view": {
       "type": "string",
       "enum": [
-        "assigned"
+        "assigned",
+        "compact",
+        "full"
       ],
       "description": "Allowed view value for the selected Decisions action."
     },
@@ -2122,6 +2350,68 @@ Input schema:
       "type": "boolean",
       "description": "Whether to enable open for the selected Decisions action."
     },
+    "ballot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multiple",
+            "acceptability",
+            "ranked",
+            "ranked_acceptability"
+          ],
+          "description": "Allowed mode value for the selected Decisions action."
+        },
+        "eligibleIds": {
+          "type": "array",
+          "maxItems": 40,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "minItems": 1,
+          "description": "Eligible ids values used by the selected Decisions action."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "live",
+            "after_close"
+          ],
+          "description": "Allowed visibility value for the selected Decisions action."
+        },
+        "partial": {
+          "type": "boolean",
+          "description": "Whether to enable partial for the selected Decisions action."
+        },
+        "binding": {
+          "type": "boolean",
+          "description": "Whether to enable binding for the selected Decisions action."
+        },
+        "minResponses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Min responses used by the selected Decisions action."
+        },
+        "dueAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 date and time with a timezone. Null or an empty string clears the deadline."
+        }
+      },
+      "description": "Ballot object used by the selected Decisions action."
+    },
     "kind": {
       "type": "string",
       "enum": [
@@ -2270,6 +2560,425 @@ Successful structured output schema:
     },
     "result": {
       "description": "Result returned by Decisions."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
+## `commentary_decision_passes`
+
+Prepare a guided pass for a human to review existing workspace Decisions in order. Give the reviewer the returned absolute url. Read the pass by ID, and replace upcoming steps using the current version. With the reviewer’s consent, response or outcome steps expose an exact signal. Send its ID as basedOn to let the reviewer proceed after an update. Writes use a unique retry key.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "create",
+        "read",
+        "update"
+      ],
+      "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180,
+      "description": "Id used by the selected Guided decision passes action."
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180,
+      "description": "Retry key for a creation or update."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Pass version from the latest read."
+    },
+    "reviewerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180,
+      "description": "Defaults to the credential owner."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Human-readable title for the created or updated artifact."
+    },
+    "introduction": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Optional Markdown introduction for the reviewer."
+    },
+    "returnHref": {
+      "type": "string",
+      "maxLength": 1500,
+      "description": "Optional local Decisions, Project or Review guide destination."
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "Ordered Decision references. On update, replace the upcoming steps.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decisionId"
+        ],
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "Stable decision identifier used by the selected Guided decision passes action."
+          },
+          "waitFor": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "response",
+              "outcome"
+            ],
+            "description": "Manual by default. Response waits for the reviewer's vote, approval or consent. Outcome waits for the authorized case result."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1200,
+            "description": "Optional Markdown note associated with this Decision step."
+          }
+        }
+      }
+    },
+    "basedOn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180,
+      "description": "The current signal ID. Supplying it releases the wait after the update."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Explain the changed upcoming steps to the reviewer."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "full"
+      ],
+      "description": "Allowed view value for the selected Guided decision passes action."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "create"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "key",
+          "title",
+          "steps"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "read"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "update"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id",
+          "key",
+          "version",
+          "steps",
+          "reason"
+        ]
+      }
+    }
+  ]
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Guided decision passes.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_decision_passes"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "description": "Result returned by Guided decision passes."
+    }
+  },
+  "required": [
+    "ok",
+    "tool",
+    "action",
+    "result"
+  ],
+  "additionalProperties": false
+}
+```
+
+## `commentary_send_feedback`
+
+Publish a user-approved product bug or feature request in Commentary’s public GitHub feedback repository. Show the exact report and get permission to publish publicly before calling. Exclude credentials, private source, customer data, and sensitive security reports. Returns a receipt with a verified issue link when submitted. Reuse the key to check an uncertain delivery.
+
+Input schema:
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "title",
+    "description",
+    "key",
+    "approvedForPublicPosting"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "bug",
+        "feature"
+      ],
+      "description": "Allowed kind value for the selected Send Commentary feedback action."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Human-readable title for the created or updated artifact."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2400,
+      "description": "For a bug, explain what you observed. For a feature request, describe the problem and who encounters it."
+    },
+    "stepsToReproduce": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800,
+      "description": "Required for bugs. Give a minimal public-safe reproduction using sample data."
+    },
+    "expectedBehavior": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Required for bugs. Describe the result the reporter expected."
+    },
+    "proposedBehavior": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500,
+      "description": "Required for feature requests. Describe the desired behavior or outcome."
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "Optional product surface, client and version. Exclude private URLs, identifiers and logs."
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180,
+      "description": "Use the same key when following up on the same request. Use a new key for a different approved report."
+    },
+    "approvedForPublicPosting": {
+      "type": "boolean",
+      "const": true,
+      "description": "Set to true only after the user authorizes publishing the exact report publicly on GitHub."
+    },
+    "actingAgentId": {
+      "type": "string",
+      "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "bug"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stepsToReproduce",
+          "expectedBehavior"
+        ],
+        "not": {
+          "required": [
+            "proposedBehavior"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "feature"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "proposedBehavior"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "stepsToReproduce"
+              ]
+            },
+            {
+              "required": [
+                "expectedBehavior"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
+Successful structured output schema:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Structured successful result from Send Commentary feedback.",
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "True when the tool call completed successfully."
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "commentary_send_feedback"
+      ],
+      "description": "Programmatic name of the Commentary tool that produced this result."
+    },
+    "action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected action, or null for a tool without an action parameter."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "state",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "submitted",
+            "pending",
+            "rejected"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "Result returned by Send Commentary feedback."
     }
   },
   "required": [
@@ -4004,6 +4713,7 @@ Create a form draft: {"action":"create","title":"Intake form","files":[{"path":"
 Create empty draft: {"action":"create","title":"Spec"}
 For an explicitly designated personal Draft question, get returns inboxQuestions on the Draft. Pass inboxQuestions.next as cursor to continue.
 Upload one changed file and omit unchanged files: {"action":"upload_revision","sessionId":"dr_123","files":[{"fileId":"file_1","content":"# Spec\nUpdated.\n"}]}
+Add a new file to an existing Draft by supplying its relative path and content without fileId. Existing omitted files are retained.
 Use actingAgentId to select an authorized agent on a shared connection. For an unregistered connection, provide a stable agentAlias for an authored operation. The connected human identity remains visible. The alias supplies display attribution only. Authenticated agents use their registered identity.
 
 Input schema:

@@ -5,8 +5,8 @@ slug: reference/cli/review-sessions-evidence
 section: reference
 contentType: reference
 published: true
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
-updated: 2026-12-10
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-20
 ---
 
 Released command help for Reviews, reading paths, conversations, profiles, assessments, and evidence.

@@ -5,18 +5,18 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.6.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.7.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.6.0 --help
-npm install --global @commentary-dev/cli@0.6.0
+npx @commentary-dev/cli@0.7.0 --help
+npm install --global @commentary-dev/cli@0.7.0
 commentary login
 ```
 
@@ -36,6 +36,16 @@ commentary --profile team --agent agt_docs inbox list
 Choose **Share this connection with named agents** during login. `--profile` selects the saved credential and `--agent` selects the acting identity. Prefer its stable ID for automation and use `COMMENTARY_AGENT` to configure one process or task. Use `commentary agents create` from an explicitly authorized parent agent to create a specialist with a name, permitted scopes and retry key.
 
 Global options include `--base-url`, `--token`, `--json`, `--verbose`, `--quiet`, `--no-color`, `--session-file`, `--profile`, and `--agent`. Environment settings include `COMMENTARY_BASE_URL`, `COMMENTARY_TOKEN`, `COMMENTARY_CONFIG_DIR`, `COMMENTARY_AGENT`, and `COMMENTARY_AGENT_ALIAS`.
+
+## Follow and wait for communication
+
+```bash
+commentary --agent AGENT_ID messages follow --decision CASE_ID
+commentary --agent AGENT_ID messages check --json
+commentary --agent AGENT_ID messages wait --pass PASS_ID --timeout 5m --json
+```
+
+The selected registered agent can discover pending communication from its authorized work. Use the returned context to read and respond through the original resource. See [reliable agent communication](agent-communication.md) for following, acknowledgement, and recovery after interruptions.
 
 ## Review local files
 

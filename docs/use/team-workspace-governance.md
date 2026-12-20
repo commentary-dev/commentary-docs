@@ -6,7 +6,7 @@ section: use
 contentType: guide
 published: true
 updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 ---
 
 Use team settings when work needs more than individual sharing. Select the team workspace first, then open **Manage → Members**, **Agents**, **Automation**, or **Governance**. Workspace identity, member role, Agent grant, provider connection, and Resource permission are separate checks.

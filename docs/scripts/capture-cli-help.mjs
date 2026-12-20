@@ -6,12 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_NAME = "@commentary-dev/cli";
-const PACKAGE_VERSION = "0.6.0";
-const DIST_SHA256 = "c0bb2c851b56c01130b133baadb7ad6d34c909dafaa9c03256a395b4e3d4718b";
-const TARBALL_SHA256 = "466be346baf20b3d6bcbd9aabc46814e978ed5d71489493048f2751f9b48e4f1";
-const APP_BASELINE_SHA = "c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7";
+const PACKAGE_VERSION = "0.7.0";
+const DIST_SHA256 = "93711c65e1422027ef6f325ef917d83832d8f019f0c6c209718c870f179242d5";
+const TARBALL_SHA256 = "e8c203ce7087cce5bbb70f835cd768419f487dd2ba91cf4da5a22bf903a036d1";
+const APP_BASELINE_SHA = "94e51feebfd018a10906b904c0c3ed190c18e9a7";
 const SOURCE_DOC = "docs/commentary-cli.md";
-const CAPTURE_DATE = "2026-12-10";
+const CAPTURE_DATE = "2026-12-20";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultOutputRoot = path.resolve(scriptDir, "../..");
 const runFile = promisify(execFile);
@@ -128,7 +128,7 @@ const groups = [
   { slug: "draft-reviews", title: "Draft Reviews", description: "Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.", commands: ["abandon","collaboration","comments","login","logout","next-comment","open","pull","rebase","reply","resolve","restore","review","revision","revisions","sessions","share","status","sync","track","upload","wait-comment","watch","whoami"] },
   { slug: "interactions", title: "Interactions and Decisions", description: "Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.", commands: ["decision","fulfillment","interaction"] },
   { slug: "workspace-inbox", title: "Workspace and Inbox", description: "Released command help for named agents, workspace resources, queues, and Inbox operations.", commands: ["agents","inbox","workspace"] },
-  { slug: "conversations-knowledge", title: "Conversations and Knowledge", description: "Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.", commands: ["conversation","knowledge"] },
+  { slug: "conversations-knowledge", title: "Conversations, Agent Messages, and Knowledge", description: "Released command help for scoped Conversation invitations and replies, agent communication, exact Knowledge reads, and Knowledge curation.", commands: ["conversation","messages","knowledge"] },
   { slug: "webhooks", title: "Webhooks", description: "Released command help for scoped webhook subscriptions and delivery receipts.", commands: ["webhook"] },
   { slug: "projects-trackers", title: "Projects and Trackers", description: "Released command help for Project resources, typed Trackers, records, views, imports, and proposals.", commands: ["project","tracker"] },
   { slug: "packages", title: "Review packages", description: "Released command help for validating and publishing static walkthrough packages.", commands: ["package"] },

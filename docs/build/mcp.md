@@ -5,8 +5,8 @@ slug: build/mcp
 section: build
 contentType: guide
 published: true
-updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 order: 4
 ---
 
@@ -18,6 +18,10 @@ Commentary exposes MCP at `/mcp`. Connect your harness to the Commentary endpoin
 Call `commentary_agents` with `{"action":"list"}` to find the identities available on the connection. Pass the chosen stable ID as `actingAgentId` in each tool call for that task. Two concurrent tasks can use one login and different IDs. When the connection has several eligible agents, the server returns `agent_selection_required` if the task supplies no ID. Dedicated connections keep their configured agent.
 
 A task holding the shared credential can select any agent authorized on it. Use a separate credential when a task needs stricter identity isolation. The current agent’s permissions and source access apply on every call.
+
+## Add permissions to an existing connection
+
+If a managed MCP connection lacks permission for an operation, follow the approval link supplied in the permission error. Sign in to **Approve Agent permissions**, review the exact requested permissions and agent, and approve them if appropriate. Retry the original operation after approval. Existing grants and their source boundaries still apply. A fixed-scope connection may require a new authorization with the additional capability.
 
 ## Authorize through device flow
 
@@ -34,3 +38,5 @@ The current MCP protocol version is `2026-07-28`; older retained clients may use
 MCP tools operate with the authenticated user's and agent's grants. They do not read local filesystem paths or fetch arbitrary URLs from arguments. Supply literal content. Use ETags/conditional versions and idempotency keys for writes when the tool declares them. Read server-returned gate status for decisions and do not fabricate human approval.
 
 Exact input schemas are in [generated MCP operation reference](https://commentary.dev/docs/reference/mcp-operations); endpoint contracts are in the [HTTP API reference](https://commentary.dev/docs/reference/api-operations). See [agent skills](agent-skills.md) for portable workflows.
+
+Use the [agent communication workflow](agent-communication.md) to discover authorized feedback across your work, including unmentioned discussion messages, while a task is active.

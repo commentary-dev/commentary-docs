@@ -5,8 +5,8 @@ slug: reference/cli/interactions
 section: reference
 contentType: reference
 published: true
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
-updated: 2026-12-10
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-20
 ---
 
 Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.
@@ -24,6 +24,7 @@ Options:
   -h, --help                                    display help for command
 
 Commands:
+  pass                                          Author and read guided Decision passes.
   case                                          Read and contribute to workspace Decision cases.
   get [options] <interaction-id> <decision-id>  Get one privacy-safe immutable Decision receipt.
   wait [options] <interaction-id>               Poll until a Decision receipt is available or the timeout expires.
@@ -125,6 +126,8 @@ Read an authorized case and its current proposal.
 
 Options:
   --correlation-id <id>  Request correlation id.
+  --compact              Return only the current case state and response
+                         summary.
   -h, --help             display help for command
 ```
 
@@ -231,6 +234,70 @@ Get one privacy-safe immutable Decision receipt.
 Options:
   --correlation-id <id>  Opaque correlation id returned by the server.
   -h, --help             display help for command
+```
+
+### `commentary decision pass --help`
+
+```text
+Usage: commentary decision pass [options] [command]
+
+Author and read guided Decision passes.
+
+Options:
+  -h, --help                  display help for command
+
+Commands:
+  get [options] <pass-id>     Read the current guided pass, including exact
+                              revision status.
+  create [options]            Create a pass with ordered steps and optional
+                              Markdown notes.
+  update [options] <pass-id>  Replace upcoming steps and explain the change.
+  help [command]              display help for command
+```
+
+#### `commentary decision pass create --help`
+
+```text
+Usage: commentary decision pass create [options]
+
+Create a pass with ordered steps and optional Markdown notes.
+
+Options:
+  --correlation-id <id>    Request correlation id.
+  --idempotency-key <key>  Reuse for an identical retry.
+  --file <path>            Read the JSON payload from a file.
+  --stdin                  Read the JSON payload from standard input.
+  -h, --help               display help for command
+```
+
+#### `commentary decision pass get --help`
+
+```text
+Usage: commentary decision pass get [options] <pass-id>
+
+Read the current guided pass, including exact revision status.
+
+Options:
+  --correlation-id <id>  Request correlation id.
+  --compact              Return current state without history or the full
+                         upcoming list.
+  -h, --help             display help for command
+```
+
+#### `commentary decision pass update --help`
+
+```text
+Usage: commentary decision pass update [options] <pass-id>
+
+Replace upcoming steps and explain the change.
+
+Options:
+  --correlation-id <id>        Request correlation id.
+  --idempotency-key <key>      Reuse for an identical retry.
+  --file <path>                Read the JSON payload from a file.
+  --stdin                      Read the JSON payload from standard input.
+  --expected-version <number>  Current guided pass version.
+  -h, --help                   display help for command
 ```
 
 ### `commentary decision wait --help`

@@ -1,15 +1,15 @@
 ---
-title: "CLI: Conversations and Knowledge"
-description: "Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation."
+title: "CLI: Conversations, Agent Messages, and Knowledge"
+description: "Released command help for scoped Conversation invitations and replies, agent communication, exact Knowledge reads, and Knowledge curation."
 slug: reference/cli/conversations-knowledge
 section: reference
 contentType: reference
 published: true
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
-updated: 2026-12-10
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-20
 ---
 
-Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.
+Released command help for scoped Conversation invitations and replies, agent communication, exact Knowledge reads, and Knowledge curation.
 
 Every block is the exact output of the released `commentary <command> --help` invocation. Use these snapshots to confirm command paths and accepted flags; use the [task-oriented CLI guide](/docs/build/cli) for workflows and request semantics.
 
@@ -129,6 +129,199 @@ Options:
                            ID.
   --revision <id>          Required exact Review revision.
   -h, --help               display help for command
+```
+
+## `commentary messages --help`
+
+```text
+Usage: commentary messages [options] [command]
+
+Discover and follow human and agent communication.
+
+Options:
+  -h, --help            display help for command
+
+Commands:
+  check [options]       Check outstanding messages.
+  wait [options]        Wait for the first relevant message batch.
+  watch [options]       Wait for the first relevant message batch.
+  follow [options]      follow an authorized resource.
+  unfollow [options]    unfollow an authorized resource.
+  following [options]   Inspect authorized communication state.
+  status [options]      Inspect authorized communication state.
+  ack <deliveryId>      Record an exact delivery disposition.
+  failure <deliveryId>  Record an exact delivery disposition.
+  help [command]        display help for command
+```
+
+### `commentary messages ack --help`
+
+```text
+Usage: commentary messages ack [options] <deliveryId>
+
+Record an exact delivery disposition.
+
+Options:
+  -h, --help  display help for command
+```
+
+### `commentary messages check --help`
+
+```text
+Usage: commentary messages check [options]
+
+Check outstanding messages.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>    Knowledge workspace ID.
+  --suggestion <id>   Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  --cursor <cursor>   Resume an opaque continuation.
+  --limit <count>     Page size, 1–100.
+  -h, --help          display help for command
+```
+
+### `commentary messages failure --help`
+
+```text
+Usage: commentary messages failure [options] <deliveryId>
+
+Record an exact delivery disposition.
+
+Options:
+  -h, --help  display help for command
+```
+
+### `commentary messages follow --help`
+
+```text
+Usage: commentary messages follow [options]
+
+follow an authorized resource.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>    Knowledge workspace ID.
+  --suggestion <id>   Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  -h, --help          display help for command
+```
+
+### `commentary messages following --help`
+
+```text
+Usage: commentary messages following [options]
+
+Inspect authorized communication state.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>    Knowledge workspace ID.
+  --suggestion <id>   Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  -h, --help          display help for command
+```
+
+### `commentary messages status --help`
+
+```text
+Usage: commentary messages status [options]
+
+Inspect authorized communication state.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>    Knowledge workspace ID.
+  --suggestion <id>   Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  -h, --help          display help for command
+```
+
+### `commentary messages unfollow --help`
+
+```text
+Usage: commentary messages unfollow [options]
+
+unfollow an authorized resource.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>    Knowledge workspace ID.
+  --suggestion <id>   Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  -h, --help          display help for command
+```
+
+### `commentary messages wait --help`
+
+```text
+Usage: commentary messages wait [options]
+
+Wait for the first relevant message batch.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>      Knowledge workspace ID.
+  --suggestion <id>     Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  --cursor <cursor>     Resume an opaque continuation.
+  --limit <count>       Page size, 1–100.
+  --timeout <duration>  Total waiting budget (default 5m).
+  -h, --help            display help for command
+```
+
+### `commentary messages watch --help`
+
+```text
+Usage: commentary messages watch [options]
+
+Wait for the first relevant message batch.
+
+Options:
+  --review <id>
+  --decision <id>
+  --pass <id>
+  --knowledge <id>      Knowledge workspace ID.
+  --suggestion <id>     Exact Knowledge suggestion ID.
+  --draft <id>
+  --project <id>
+  --interaction <id>
+  --thread <id>
+  --cursor <cursor>     Resume an opaque continuation.
+  --limit <count>       Page size, 1–100.
+  --timeout <duration>  Total waiting budget (default 5m).
+  -h, --help            display help for command
 ```
 
 ## `commentary knowledge --help`

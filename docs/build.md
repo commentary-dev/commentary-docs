@@ -5,8 +5,8 @@ slug: build
 section: build
 contentType: guide
 published: true
-updated: 2026-12-09
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 order: 1
 ---
 
@@ -19,6 +19,7 @@ Use the transport that matches your environment. The CLI sends local file conten
 - [HTTP API overview](reference/api.md)
 - [MCP clients](build/mcp.md)
 - [Decision, Knowledge, and Conversations integration](build/decision-knowledge.md)
+- [Reliable agent communication](build/agent-communication.md)
 - [Author guided Reviews](build/guided-reviews.md)
 - [Run Review conversations and a dedicated responder](build/review-conversations.md)
 - [Automate exact Review workflows](build/review-api-workflows.md)

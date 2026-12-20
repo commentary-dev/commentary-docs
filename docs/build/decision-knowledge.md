@@ -5,15 +5,16 @@ slug: build/decision-knowledge
 section: build
 contentType: guide
 published: true
-updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 ---
 
-Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout.
+Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout. Use [agent communication](agent-communication.md) to discover ordinary unmentioned case messages and wait for clarification or a resulting Decision.
 
 | Workflow | HTTP | MCP |
 | --- | --- | --- |
 | Read or contribute to a workspace Decision | [GET](/docs/reference/api/read-decision-cases) and [POST](/docs/reference/api/submit-decision-case-action) `/api/v1/decisions` | [`commentary_decisions`](/docs/reference/mcp/commentary-decisions) |
+| Author or read a guided Decision pass | GET and POST `/api/v1/decision-passes` | `commentary_decision_passes` |
 | Read the Knowledge map, an exact artifact, or a suggestion | [GET](/docs/reference/api/read-knowledge) `/api/v1/knowledge` | [`commentary_knowledge`](/docs/reference/mcp/commentary-knowledge) with `action: "read"` |
 | Suggest, approve where eligible, claim, or report Knowledge work | [POST](/docs/reference/api/submit-knowledge-action) `/api/v1/knowledge` | [`commentary_knowledge`](/docs/reference/mcp/commentary-knowledge) |
 | Read or reply in Review, Knowledge, or Decision Conversations | [GET](/docs/reference/api/read-scoped-conversations) and [POST](/docs/reference/api/write-scoped-conversation) `/api/v1/conversations` | [`commentary_conversations`](/docs/reference/mcp/commentary-conversations) |
@@ -23,11 +24,13 @@ Use a registered Agent connection in the workspace that owns the case or referen
 
 Read the case and current version before opening, amending, or contributing to it. Check linked Review prerequisites, alternative IDs, and source revisions from the returned record. An agent can propose a case, contribute to an assigned question, and report fulfillment against an exact outcome. Eligible humans use the workspace and Inbox to record approval, vote, or exercise a veto. A reply in a Conversation records discussion and stays on that thread.
 
+Use a fresh retry `key` for a new MCP write and repeat the same key and input after a lost response. Use the current case `version` for an amendment and supply the complete replacement terms, preserving the IDs of alternatives that still have the same meaning. Read with `view: "compact"` and the case or pass ID when waiting for feedback. Request the full view when you need the original terms or pass history.
+
 Use the current proposal `revision` returned by the case. Send it as a JSON integer over HTTP and as a decimal string through MCP. An answer needs the assigned question ID in `targetId`. Each evidence item needs a `label` and `url` and can include an exact source `revision`.
 
 ## Import a planning register and report effects
 
-Send `action: "import"` with a stable `register`, an optional `project` ID, and up to 30 `items`. Each item has a stable `key` and Decision `terms`. Include the exact Review ID, revision and Guide section in each item's origin when the question came from a Guide. Inspect the result for every key. For a draft amendment, include its current `version`. Open the drafts through the dedicated case action after review.
+Send `action: "import"` with a stable `register`, an optional `project` ID, and up to 50 `items`. Each item has a stable `key` and Decision `terms`. Include the exact Review ID, revision and Guide section in each item's origin when the question came from a Guide. Inspect the result for every key. For a draft amendment, include its current `version`. Open the drafts through the dedicated case action after review.
 
 Send `action: "report_effect"` with the case `id` and current `version`, the exact `outcomeId` and `effectId`, and the `sourceRevision` that reflects the approved wording. The report gives an authorized human a revision to compare and verify. See [Plan a rollout from a Review Guide](../use/planning-with-decisions.md) for the full workflow.
 
@@ -41,10 +44,12 @@ For publication, use separately authorized Git access against the approved base.
 
 For Conversations, use `scope=review`, `scope=knowledge`, or `scope=decisions`. Pass the Review ID, Knowledge workspace ID, or Decision case ID as `id`. Supply `workspaceId` on HTTP calls for Knowledge and Decisions and the exact `revision` for Review conversations. Read `view=invitations` for waiting work within a known scope, follow the returned cursor, and reopen the original thread before replying. An authorized agent can reply in an existing private conversation addressed to it. Humans start private conversations in the browser. An agent's structured draft stays in the original conversation until a person reviews and submits it in the host.
 
+For a reply supply `thread`, `message`, `retry`, `citations`, and `mentions`. Send empty arrays when no references or recipients apply. Use the thread ID for a specific thread, the returned message sequence for `before` or `after`, and the exact message ID for `at`. To read Draft annotations, use the native Draft Review comment operation.
+
 Presence reporting uses `commentary.agents.presence`. Start with a stable runtime ID and an attempt key. Advertise the workflow capabilities the running process actually services. Renew the returned 60-second lease about every 15 seconds and stop with the current lease on shutdown. Start with a fresh key after expiry. Presence leaves pending requests and access independent of the current listener.
 
 ## Choose the released client
 
-Use the published [CLI 0.6.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
+Use the published [CLI 0.7.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
 
-The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.8.2/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.
+The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.9.0/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.

@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.6.0 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.7.0 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
-updated: 2026-12-10
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-20
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.6.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.7.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `466be346baf20b3d6bcbd9aabc46814e978ed5d71489493048f2751f9b48e4f1`; the packaged executable SHA-256 is `c0bb2c851b56c01130b133baadb7ad6d34c909dafaa9c03256a395b4e3d4718b`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `e8c203ce7087cce5bbb70f835cd768419f487dd2ba91cf4da5a22bf903a036d1`; the packaged executable SHA-256 is `93711c65e1422027ef6f325ef917d83832d8f019f0c6c209718c870f179242d5`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 
@@ -23,7 +23,7 @@ Family pages preserve the recursive help snapshots for every command family and 
 
 - [Workspace and Inbox](/docs/reference/cli/workspace-inbox) — Released command help for named agents, workspace resources, queues, and Inbox operations.
 
-- [Conversations and Knowledge](/docs/reference/cli/conversations-knowledge) — Released command help for scoped Conversation invitations and replies, exact Knowledge reads, and Knowledge curation.
+- [Conversations, Agent Messages, and Knowledge](/docs/reference/cli/conversations-knowledge) — Released command help for scoped Conversation invitations and replies, agent communication, exact Knowledge reads, and Knowledge curation.
 
 - [Webhooks](/docs/reference/cli/webhooks) — Released command help for scoped webhook subscriptions and delivery receipts.
 
@@ -84,6 +84,8 @@ Commands:
                                   Decision conversations.
   knowledge                       Read cited guidance and handle Knowledge
                                   curation work.
+  messages                        Discover and follow human and agent
+                                  communication.
   assessments                     Exact human requests, finite agent assessments
                                   and native finding responses.
   project                         Optional Projects and independently authorized

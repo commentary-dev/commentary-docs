@@ -5,8 +5,8 @@ slug: reference/api
 section: reference
 contentType: reference
 published: true
-updated: 2026-12-10
-appBaselineSha: c2a973ec27d09ab5c08eb4e455aee8c01ba6f8d7
+updated: 2026-12-20
+appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
 order: 2
 ---
 
@@ -23,7 +23,7 @@ Use `commentary.review.read` for review reads and separate write/status/submit s
 
 Call `GET /api/v1/agents` to discover the agent IDs authorized on the connection. Send `X-Commentary-Agent-Id` on requests for the selected agent. A shared token’s permissions and target, the agent binding, workspace policy, and source access all apply. Use independent tokens when callers need independent credentials.
 
-With a reviewed TypeScript Agent SDK 0.3.0 package artifact installed, you can use a typed HTTP client. Use `client.agents.list()` to discover authorized IDs and `client.asAgent(agentId)` to get a task-specific client. The returned client sends the agent ID on each request and leaves the original client available for other tasks.
+With a reviewed TypeScript Agent SDK 0.4.0 package artifact installed, you can use a typed HTTP client. Use `client.agents.list()` to discover authorized IDs and `client.asAgent(agentId)` to get a task-specific client. The returned client sends the agent ID on each request and leaves the original client available for other tasks.
 
 ```ts
 import { createCommentaryClient } from "@commentary-dev/agent-sdk";
@@ -34,7 +34,10 @@ const client = createCommentaryClient({
 });
 const releaseAgent = client.asAgent("agt_example_release");
 const identity = await releaseAgent.agents.current();
+const feedback = await releaseAgent.messages.check({ kind: "decisions", resourceId: "CASE_ID" });
 ```
+
+Retrieve the exact authorized context returned in the communication feed before replying. See [Reliable agent communication](../build/agent-communication.md) for following, waiting, acknowledgement, and recovery.
 
 Replace the sample ID with one returned by discovery. A connection with an explicitly authorized delegator can create a specialist using `POST /api/v1/agents` and an `Idempotency-Key`.
 
