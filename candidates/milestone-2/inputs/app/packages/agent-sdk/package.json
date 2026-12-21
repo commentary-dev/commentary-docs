@@ -1,0 +1,30 @@
+{
+  "name": "@commentary-dev/agent-sdk",
+  "version": "0.4.0",
+  "description": "Thin typed transport client for the Commentary HTTP v1 agent API.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "homepage": "https://commentary.dev/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/commentary-dev/commentary.git",
+    "directory": "packages/agent-sdk"
+  },
+  "bugs": { "url": "https://github.com/commentary-dev/commentary/issues" },
+  "keywords": ["commentary", "agents", "interactions", "sdk"],
+  "engines": { "node": ">=20" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
+    "./operations": { "types": "./dist/operations.d.ts", "import": "./dist/operations.js", "default": "./dist/operations.js" }
+  },
+  "types": "./dist/index.d.ts",
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "build": "node ../../scripts/build-agent-sdk.mjs",
+    "check:contract": "node ../../scripts/generate-agent-sdk-contract.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "pack:dry-run": "npm pack --dry-run"
+  }
+}

@@ -1,0 +1,1 @@
+{"ok":true,"command":"commentary reviews plan baseline [options] <reviewId>","description":"Read the baseline, Intent and plan for an exact publication.","options":[{"flags":"--revision-id <id>","description":"Exact Review publication.","required":true},{"flags":"-h, --help","description":"display help for command","required":false}],"commands":[]}

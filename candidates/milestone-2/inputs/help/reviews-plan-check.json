@@ -1,0 +1,1 @@
+{"ok":true,"command":"commentary reviews plan check [options]","description":"Check HTTP v1 Review and comparison capabilities for this caller.","options":[{"flags":"--write","description":"Require create, publish and comparison writes too.","required":false},{"flags":"-h, --help","description":"display help for command","required":false}],"commands":[]}

@@ -1,0 +1,4 @@
+inputs/** -text
+docs/api/** -text
+docs/api/mcp-tools.md whitespace=-blank-at-eof
+docs/assets/** -text

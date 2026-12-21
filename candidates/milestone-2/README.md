@@ -1,0 +1,26 @@
+# Collaborative planning publication candidate
+
+Phase 018 only. This checkout starts at docs commit `75bda0542950c1ebada47c0383d3253cb4abc1f8`. [The source lock and path mapping](candidate.json) identifies a local scratch commit by its exact tree. It is neither the final qualified app commit nor deployment evidence. The 0.8.0 CLI help and 0.10.0 skills catalogs describe local builds. The Agent SDK 0.4.0 version describes source only. Integrated app qualification and persistent Tracker contract reconciliation are pending.
+
+## Review locally
+
+Use Node 24 and the installed docs dependencies. Run from the docs checkout.
+
+1. Run `node candidates/milestone-2/verify.mjs`. This uses the companion CLI checkout’s installed Ajv 8 for the 2020-12 agent definitions and MCP union. Add `--sources` with all three sibling Git object stores, the pinned CLI build and the named browser artifacts available. This also compares source bytes and replays read-only JSON help. The examples are synthetic inputs, not live service receipts.
+2. Run `npm run build`, `npm run check`, `npm test` and `npm run test:ui -- --grep "Pagefind search|mobile navigation|/docs/use/decisions is accessible"` at the root. These gates exercise the unchanged served documentation and assert candidate exclusion.
+3. From a clean local commit run `node candidates/milestone-2/preview.mjs`. It creates a unique ignored site directory, copies the native build stages, uses the scratch commit as a preview identifier and emits candidate-only metadata. Only staged pages get the build inclusion flag. Contract hashes remain enforced. It supplies no production receipt, image digest, release workflow or publisher.
+4. In the printed directory run `npm run test:ui -- --grep "planning navigation|collaborative-planning|compare-invitations"`. For manual reading use the native preview on a free loopback port. Start at `/docs/use/collaborative-planning`. Never upload its output.
+
+[Screenshot provenance](screenshots.json) is relative to the app's browser-evidence directory. These synthetic frames show product behavior in local journeys, including separate before and after examples. The captures are not proof of final acceptance. Recheck on the qualified host, including the page-based Profile editor and always-available Markdown. Reject popup, formatting opt-in, private or stale captures.
+
+## Phase 020 promotion map and stop conditions
+
+This is a manual mapping. No promotion is authorized by this candidate. Stop if **any** check below lacks independently verified evidence.
+
+- [ ] Obtain the approved integrated source commit, successful signed production deployment, exact image digest, health SHA and deployment timestamp. Match the deployed revision and immutable image to the reviewed source. Reject the scratch snapshot, a tree alone, stale health, placeholders or a mismatched digest. Record the actual evidence in the root baseline only at promotion.
+- [ ] Reconcile persistent Tracker mapping with the final app, CLI and skill contracts. No mapping command examples are proposed here. Recheck directed work initiation, ordinary feedback, scope, independent ownership and generated schemas. Repeat the relevant examples and product journeys on that revision.
+- [ ] Verify exact released CLI package and tarball, executable SHA-256 and recursive help against the release. Update docs/scripts/capture-cli-help.mjs and its README with the real receipts and rerun it for docs/reference/cli.md and every family. Reconcile planning links, docs/build/cli.md and docs/build/cli-draft-reviews.md with that capture. Replace local build instructions only after registry verification.
+- [ ] Verify the skills release tag, source commit, package assets, both plugin versions, catalogs, skill folder and all host marketplaces. Update every affected plugin, skill and installer pin, including prior bundle counts. Verify SDK registry availability separately. If unpublished, keep it in unpublishedPackages and omit npm installation. Confirm all other package pins. Reject unverified versions or reference checksums.
+- [ ] Each candidate.json overlay path maps to the identical repository-relative path after removing candidates/milestone-2/. Merge intervening editorial changes and preserve prior slugs, aliases and workflows. Replace docs/api/openapi.json and docs/api/mcp-tools.md byte-for-byte from the deployed source after comparing SHA-256 with public references. Regenerate operation, schema and tool pages through the native build. Keep inputs/, scripts here, source lock and evidence notes internal. Never promote this directory wholesale.
+- [ ] Recheck all candidate hashes against the final sources. Refresh the mapping and checks if inputs changed. Replace preview language, set published and appBaselineSha only on reviewed pages, and align all current pages, release-baseline.json, release-content.json, migration-ledger.csv and the root README. Retain substantive edit dates on metadata-only changes. Replace provisional exclusion tests with released route and behavior assertions.
+- [ ] Run the complete release checks including build, check, tests, browser review, package bounds, dependency audit, link crawl, search, accessibility and public safety. Review rollback compatibility. Use the protected publication workflow only under the separate release process.

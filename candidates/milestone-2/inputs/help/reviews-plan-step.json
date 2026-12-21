@@ -1,0 +1,1 @@
+{"ok":true,"command":"commentary reviews plan step [options] <reviewId>","description":"Read one exact step.","options":[{"flags":"--revision-id <id>","description":"Exact Review publication.","required":true},{"flags":"--step <id>","description":"Stable step ID.","required":true},{"flags":"-h, --help","description":"display help for command","required":false}],"commands":[]}
