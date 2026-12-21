@@ -36,7 +36,11 @@ commentary --profile team --agent "Release reviewer" interaction list
 commentary --profile team --agent agt_docs inbox list
 ```
 
-Choose **Share this connection with named agents** during login. `--profile` selects the saved credential and `--agent` selects the acting identity. Prefer its stable ID for automation and use `COMMENTARY_AGENT` to configure one process or task. Use `commentary agents create` from an explicitly authorized parent agent to create a specialist with a name, permitted scopes and retry key.
+Choose **Use workspace agents** during login. On compatible servers **All permissions** includes future ordinary permissions. **All workspaces** follows authorized memberships and **All agents** includes newly available owned identities. Rerun `agents list` after changes. `--profile` selects the saved credential and `--agent` selects the acting identity. Prefer its stable ID for automation and use `COMMENTARY_AGENT` to configure one process or task. Use `commentary agents create` from an explicitly authorized parent agent to create a specialist with a name, permitted scopes and retry key.
+
+With the [candidate CLI](/docs/reference/cli/planning), use `commentary login --profile team --workspace ws_example --agent agt_example --all-scopes` to suggest a specific target. Combine `--choose-permissions` with scope options to start browser selection with those permissions. `--all-scopes` requests the advertised ordinary scopes. Confirm continuous access in the browser.
+
+Device login verifies requested permissions, the selected agent’s access and the requested workspace before saving. Missing access leaves the previous profile credential intact. Check the granted scopes and available identities in the login summary, correct the target or obtain [scoped approval](mcp.md) and try again. With `--json` the device code goes to standard output and the verified summary to standard error. Check for `COMMENTARY_TOKEN` or an explicit token overriding your profile.
 
 Global options include `--base-url`, `--token`, `--json`, `--verbose`, `--quiet`, `--no-color`, `--session-file`, `--profile`, and `--agent`. Environment settings include `COMMENTARY_BASE_URL`, `COMMENTARY_TOKEN`, `COMMENTARY_CONFIG_DIR`, `COMMENTARY_AGENT`, and `COMMENTARY_AGENT_ALIAS`.
 

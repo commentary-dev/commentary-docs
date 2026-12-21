@@ -21769,6 +21769,250 @@
             "data"
           ]
         },
+        "getReviewPlanTrackingInput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "reviewId",
+            "revision"
+          ]
+        },
+        "getReviewPlanTrackingOutput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "complete": {
+                        "type": "boolean"
+                      },
+                      "trackerId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "recordId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "tracker": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "href": {
+                        "type": "string",
+                        "maxLength": 8192
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "status",
+                      "complete"
+                    ]
+                  },
+                  "maxItems": 60,
+                  "minItems": 0
+                },
+                "tracked": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "complete": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              },
+              "required": [
+                "version",
+                "rows",
+                "tracked",
+                "complete"
+              ]
+            },
+            "idempotencyReplayed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "data"
+          ]
+        },
+        "saveReviewPlanTrackingInput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "create",
+                "link",
+                "remove"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 60,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "trackerId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "recordId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "reviewId",
+            "revision",
+            "version",
+            "mode",
+            "steps"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "link"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "trackerId",
+                  "recordId"
+                ],
+                "properties": {
+                  "steps": {
+                    "maxItems": 1
+                  }
+                }
+              },
+              "else": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "trackerId"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "recordId"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "saveReviewPlanTrackingOutput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "version"
+              ]
+            },
+            "idempotencyReplayed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "data"
+          ]
+        },
         "getAssuranceCapabilitiesInput": {
           "type": "object",
           "additionalProperties": false,
@@ -29476,6 +29720,379 @@
             "data"
           ]
         },
+        "requestReviewPlanningWorkInput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "thread": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 12000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "citations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReviewRoomCitation"
+              },
+              "maxItems": 8,
+              "minItems": 0
+            },
+            "recipientId": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "work": {
+              "$ref": "#/$defs/ReviewRoomRequest"
+            }
+          },
+          "required": [
+            "reviewId",
+            "revision",
+            "thread",
+            "message",
+            "citations",
+            "recipientId",
+            "work"
+          ]
+        },
+        "ReviewRoomCitation": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "planning"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "resource": {
+                  "const": "version"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "resource"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "planning"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "resource": {
+                  "type": "string",
+                  "enum": [
+                    "intent",
+                    "step",
+                    "option",
+                    "evaluation"
+                  ]
+                },
+                "entry": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "resource",
+                "entry"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "planning"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "resource": {
+                  "const": "criterion"
+                },
+                "entry": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "entryRevision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "resource",
+                "entry",
+                "entryRevision"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "planning"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "resource": {
+                  "const": "cell"
+                },
+                "entry": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "dimension": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "resource",
+                "entry",
+                "dimension"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "guide"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "block": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "selection": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "required": [
+                "kind",
+                "revision"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "entry"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "entry": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "entryRevision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "entry"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "source"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                },
+                "target": {
+                  "type": "string",
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "file": {
+                  "type": "string",
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "anchor": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "kind",
+                "revision",
+                "target"
+              ],
+              "dependentRequired": {
+                "line": [
+                  "end"
+                ],
+                "end": [
+                  "line"
+                ]
+              }
+            }
+          ]
+        },
+        "ReviewRoomRequest": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phase": {
+              "const": "request"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "contribute",
+                "challenge",
+                "investigate",
+                "synthesize"
+              ]
+            },
+            "target": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/ReviewRoomCitation"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "planning",
+                        "guide",
+                        "source"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "phase",
+            "kind",
+            "target"
+          ]
+        },
+        "requestReviewPlanningWorkOutput": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "idempotencyReplayed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "data"
+          ]
+        },
         "readReviewRoomInput": {
           "type": "object",
           "additionalProperties": false,
@@ -30100,261 +30717,6 @@
             "requestId",
             "title",
             "body"
-          ]
-        },
-        "ReviewRoomCitation": {
-          "oneOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "planning"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "resource": {
-                  "const": "version"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "resource"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "planning"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "resource": {
-                  "type": "string",
-                  "enum": [
-                    "intent",
-                    "step",
-                    "option",
-                    "evaluation"
-                  ]
-                },
-                "entry": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "resource",
-                "entry"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "planning"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "resource": {
-                  "const": "criterion"
-                },
-                "entry": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "entryRevision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "resource",
-                "entry",
-                "entryRevision"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "planning"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "resource": {
-                  "const": "cell"
-                },
-                "entry": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "dimension": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "resource",
-                "entry",
-                "dimension"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "guide"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "block": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "selection": {
-                  "type": "array",
-                  "prefixItems": [
-                    {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100000
-                    },
-                    {
-                      "type": "integer",
-                      "minimum": 1,
-                      "maximum": 100000
-                    }
-                  ],
-                  "minItems": 2,
-                  "maxItems": 2
-                }
-              },
-              "required": [
-                "kind",
-                "revision"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "entry"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "entry": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "entryRevision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "entry"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "source"
-                },
-                "revision": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                },
-                "target": {
-                  "type": "string",
-                  "maxLength": 1000,
-                  "minLength": 1,
-                  "pattern": "\\S"
-                },
-                "file": {
-                  "type": "string",
-                  "maxLength": 1000,
-                  "minLength": 1,
-                  "pattern": "\\S"
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "end": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "anchor": {
-                  "type": "string",
-                  "pattern": "^[\\w.:-]{1,200}$"
-                }
-              },
-              "required": [
-                "kind",
-                "revision",
-                "target"
-              ],
-              "dependentRequired": {
-                "line": [
-                  "end"
-                ],
-                "end": [
-                  "line"
-                ]
-              }
-            }
           ]
         },
         "ReviewRoomEntryUpdate": {
@@ -38954,6 +39316,52 @@
         "owner": "CONSOLIDATION"
       },
       {
+        "operationId": "getReviewPlanTracking",
+        "family": "commentary_reviews",
+        "action": "plan_tracking",
+        "method": "GET",
+        "path": "/api/v1/reviews/{reviewId}/tracking",
+        "scopes": [
+          "commentary.reviews.read",
+          "commentary.trackers.read"
+        ],
+        "feature": "project_reviews.basic",
+        "additionalFeatures": [
+          "trackers.basic",
+          "trackers.agent_api"
+        ],
+        "inputSchema": "getReviewPlanTrackingInput",
+        "outputSchema": "getReviewPlanTrackingOutput",
+        "ifMatch": false,
+        "idempotencyKey": false,
+        "status": "implemented",
+        "owner": "CONSOLIDATION"
+      },
+      {
+        "operationId": "saveReviewPlanTracking",
+        "family": "commentary_reviews",
+        "action": "plan_tracking_save",
+        "method": "POST",
+        "path": "/api/v1/reviews/{reviewId}/tracking",
+        "scopes": [
+          "commentary.reviews.read",
+          "commentary.reviews.write",
+          "commentary.trackers.read",
+          "commentary.trackers.write"
+        ],
+        "feature": "project_reviews.basic",
+        "additionalFeatures": [
+          "trackers.basic",
+          "trackers.agent_api"
+        ],
+        "inputSchema": "saveReviewPlanTrackingInput",
+        "outputSchema": "saveReviewPlanTrackingOutput",
+        "ifMatch": false,
+        "idempotencyKey": true,
+        "status": "implemented",
+        "owner": "CONSOLIDATION"
+      },
+      {
         "operationId": "getAssuranceCapabilities",
         "family": "commentary_reviews",
         "action": "capabilities",
@@ -39674,6 +40082,26 @@
         "status": "implemented",
         "owner": "CONSOLIDATION",
         "sideEffect": "none"
+      },
+      {
+        "operationId": "requestReviewPlanningWork",
+        "family": "commentary_reviews",
+        "action": "room_request",
+        "method": "POST",
+        "path": "/api/v1/reviews/{reviewId}/room/requests",
+        "scopes": [
+          "commentary.reviews.read",
+          "commentary.reviews.write",
+          "commentary.interactions.create"
+        ],
+        "feature": "project_reviews.basic",
+        "additionalFeatures": [],
+        "inputSchema": "requestReviewPlanningWorkInput",
+        "outputSchema": "requestReviewPlanningWorkOutput",
+        "ifMatch": false,
+        "idempotencyKey": true,
+        "status": "implemented",
+        "owner": "CONSOLIDATION"
       },
       {
         "operationId": "readReviewRoom",
@@ -40601,6 +41029,8 @@
       "reviews": [
         "getReviewComparison",
         "publishReviewComparison",
+        "getReviewPlanTracking",
+        "saveReviewPlanTracking",
         "getAssuranceCapabilities",
         "listFinalReviewChoices",
         "saveFinalReview",
@@ -40638,6 +41068,7 @@
         "resolveReviewSubjectProfiles",
         "resolveReviewSubjectRecipients",
         "listReviewSubjectAssessmentCandidates",
+        "requestReviewPlanningWork",
         "readReviewRoom",
         "writeReviewRoom",
         "processReviewResponderWork"
@@ -40740,7 +41171,7 @@
       "rendererSdk": "commentary-tracker-v1 host broker only; no API credentials, Decision or direct Git write",
       "events": "ordered durable outbox; authorized opaque cursor pages, 10-second waits and bounded SSE batches; additive signed webhook wakeups"
     },
-    "digest": "ec303687ebdb1d132ab010817add3b06c19f163997747b0ce5511cb0bba61f14"
+    "digest": "a9c0a01d45a06dd39bd743424b92dede803472f3f9a5a0a09d26f5e3dea3b6f4"
   },
   "servers": [
     {
@@ -42620,7 +43051,7 @@
           "Authentication"
         ],
         "summary": "Start OAuth device authorization.",
-        "description": "Scope-less requests for the canonical /mcp resource defer permission selection to the signed-in device consent page; other omitted-scope requests stay read-only.",
+        "description": "Ordinary account-level device requests for the canonical API or MCP resource offer browser permission selection. Explicitly requested scopes form the starting choice. The signed-in user can authorize the full catalog. Workspace and Agent hints preselect eligible identities during consent.",
         "requestBody": {
           "required": true,
           "content": {
@@ -42645,6 +43076,22 @@
                   },
                   "client_name": {
                     "type": "string"
+                  },
+                  "select_scopes": {
+                    "type": "string",
+                    "enum": [
+                      "browser"
+                    ]
+                  },
+                  "workspace_id": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Optional intended workspace for ordinary API device consent."
+                  },
+                  "agent": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Optional intended Agent ID or name for ordinary API device consent."
                   }
                 }
               }
@@ -42670,6 +43117,22 @@
                   },
                   "client_name": {
                     "type": "string"
+                  },
+                  "select_scopes": {
+                    "type": "string",
+                    "enum": [
+                      "browser"
+                    ]
+                  },
+                  "workspace_id": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Optional intended workspace for ordinary API device consent."
+                  },
+                  "agent": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Optional intended Agent ID or name for ordinary API device consent."
                   }
                 }
               }
@@ -60866,18 +61329,16 @@
           }
         ],
         "x-commentary-feature-key": "agents.basic",
-        "responses": {
-          "200": {
-            "description": "Available identities and their granted scopes."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Connection or agent access denied."
-          }
-        },
         "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Continue with the returned nextCursor."
+          },
           {
             "name": "X-Commentary-Workspace-Id",
             "in": "header",
@@ -60896,14 +61357,25 @@
               "maxLength": 128
             }
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Available identities and their granted scopes."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Connection or agent access denied."
+          }
+        }
       },
       "post": {
         "operationId": "createDelegatedAgent",
         "tags": [
           "Agents"
         ],
-        "summary": "Create a specialist on this shared connection",
+        "summary": "Create an authorized agent on this shared connection",
         "security": [
           {
             "bearerAuth": [
@@ -60916,10 +61388,11 @@
           {
             "name": "X-Commentary-Agent-Id",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Select a parent for delegated creation. All-agents connections can create directly."
           },
           {
             "name": "Idempotency-Key",
@@ -60956,8 +61429,7 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "name",
-                  "scopes"
+                  "name"
                 ],
                 "properties": {
                   "name": {
@@ -60969,12 +61441,16 @@
                     "type": "string",
                     "maxLength": 240
                   },
+                  "workspaceId": {
+                    "type": "string"
+                  },
                   "scopes": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "uniqueItems": true
+                    "uniqueItems": true,
+                    "description": "Required for delegated creation. Omit on an all-agents connection to authorize all available agent permissions."
                   }
                 }
               }
@@ -61414,6 +61890,14 @@
           }
         ],
         "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "X-Commentary-Workspace-Id",
             "in": "header",
@@ -110541,6 +111025,665 @@
         }
       }
     },
+    "/api/v1/reviews/{reviewId}/tracking": {
+      "get": {
+        "operationId": "getReviewPlanTracking",
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "getReviewPlanTracking",
+        "description": "Explicit workspace Review contexts with independently authorized exact native material, optional local and published Profile expectations, native Questions and typed requests. Existing PR, branch, Draft and preview identities stay native. New scopes require explicit consent; old grants cannot discover private contexts. Published versions and response targets remain immutable. Human Decisions use the existing browser writer and do not submit provider reviews or complete related work.",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.reviews.read",
+              "commentary.trackers.read"
+            ]
+          }
+        ],
+        "x-commentary-feature-key": "project_reviews.basic",
+        "x-commentary-additional-feature-keys": [
+          "trackers.basic",
+          "trackers.agent_api"
+        ],
+        "parameters": [
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized domain result with the exact applicable ETag.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAgentgetReviewPlanTrackingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "saveReviewPlanTracking",
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "saveReviewPlanTracking",
+        "description": "Explicit workspace Review contexts with independently authorized exact native material, optional local and published Profile expectations, native Questions and typed requests. Existing PR, branch, Draft and preview identities stay native. New scopes require explicit consent; old grants cannot discover private contexts. Published versions and response targets remain immutable. Human Decisions use the existing browser writer and do not submit provider reviews or complete related work.",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.reviews.read",
+              "commentary.reviews.write",
+              "commentary.trackers.read",
+              "commentary.trackers.write"
+            ]
+          }
+        ],
+        "x-commentary-feature-key": "project_reviews.basic",
+        "x-commentary-additional-feature-keys": [
+          "trackers.basic",
+          "trackers.agent_api"
+        ],
+        "parameters": [
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "create",
+                      "link",
+                      "remove"
+                    ]
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "maxItems": 60,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "trackerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "version",
+                  "mode",
+                  "steps"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "mode": {
+                          "const": "link"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "trackerId",
+                        "recordId"
+                      ],
+                      "properties": {
+                        "steps": {
+                          "maxItems": 1
+                        }
+                      }
+                    },
+                    "else": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "trackerId"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "recordId"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized domain result with the exact applicable ETag.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAgentsaveReviewPlanTrackingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/reviews/capabilities": {
       "get": {
         "operationId": "getAssuranceCapabilities",
@@ -122802,6 +123945,333 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProjectAgentlistReviewSubjectAssessmentCandidatesOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bounded v1 machine-readable failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ProjectAgentError"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reviews/{reviewId}/room/requests": {
+      "post": {
+        "operationId": "requestReviewPlanningWork",
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "requestReviewPlanningWork",
+        "description": "Explicit workspace Review contexts with independently authorized exact native material, optional local and published Profile expectations, native Questions and typed requests. Existing PR, branch, Draft and preview identities stay native. New scopes require explicit consent; old grants cannot discover private contexts. Published versions and response targets remain immutable. Human Decisions use the existing browser writer and do not submit provider reviews or complete related work.",
+        "security": [
+          {
+            "bearerAuth": [
+              "commentary.reviews.read",
+              "commentary.reviews.write",
+              "commentary.interactions.create"
+            ]
+          }
+        ],
+        "x-commentary-feature-key": "project_reviews.basic",
+        "x-commentary-additional-feature-keys": [],
+        "parameters": [
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[\\w.:-]{1,200}$"
+                  },
+                  "thread": {
+                    "type": "string",
+                    "pattern": "^[\\w.:-]{1,200}$"
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProjectAgentReviewRoomCitation"
+                    },
+                    "maxItems": 8,
+                    "minItems": 0
+                  },
+                  "recipientId": {
+                    "type": "string",
+                    "pattern": "^[\\w.:-]{1,200}$"
+                  },
+                  "work": {
+                    "$ref": "#/components/schemas/ProjectAgentReviewRoomRequest"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "thread",
+                  "message",
+                  "citations",
+                  "recipientId",
+                  "work"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized domain result with the exact applicable ETag.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAgentrequestReviewPlanningWorkOutput"
                 }
               }
             }
@@ -167864,6 +169334,250 @@
           "data"
         ]
       },
+      "ProjectAgentgetReviewPlanTrackingInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          }
+        },
+        "required": [
+          "reviewId",
+          "revision"
+        ]
+      },
+      "ProjectAgentgetReviewPlanTrackingOutput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "step": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "trackerId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "recordId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    "tracker": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "href": {
+                      "type": "string",
+                      "maxLength": 8192
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  },
+                  "required": [
+                    "step",
+                    "status",
+                    "complete"
+                  ]
+                },
+                "maxItems": 60,
+                "minItems": 0
+              },
+              "tracked": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "complete": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "version",
+              "rows",
+              "tracked",
+              "complete"
+            ]
+          },
+          "idempotencyReplayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ProjectAgentsaveReviewPlanTrackingInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "create",
+              "link",
+              "remove"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "trackerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          }
+        },
+        "required": [
+          "reviewId",
+          "revision",
+          "version",
+          "mode",
+          "steps"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "link"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "trackerId",
+                "recordId"
+              ],
+              "properties": {
+                "steps": {
+                  "maxItems": 1
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "trackerId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "recordId"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ProjectAgentsaveReviewPlanTrackingOutput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "version"
+            ]
+          },
+          "idempotencyReplayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "ProjectAgentgetAssuranceCapabilitiesInput": {
         "type": "object",
         "additionalProperties": false,
@@ -175571,6 +177285,379 @@
           "data"
         ]
       },
+      "ProjectAgentrequestReviewPlanningWorkInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[\\w.:-]{1,200}$"
+          },
+          "thread": {
+            "type": "string",
+            "pattern": "^[\\w.:-]{1,200}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 12000,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectAgentReviewRoomCitation"
+            },
+            "maxItems": 8,
+            "minItems": 0
+          },
+          "recipientId": {
+            "type": "string",
+            "pattern": "^[\\w.:-]{1,200}$"
+          },
+          "work": {
+            "$ref": "#/components/schemas/ProjectAgentReviewRoomRequest"
+          }
+        },
+        "required": [
+          "reviewId",
+          "revision",
+          "thread",
+          "message",
+          "citations",
+          "recipientId",
+          "work"
+        ]
+      },
+      "ProjectAgentReviewRoomCitation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "planning"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "resource": {
+                "const": "version"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "resource"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "planning"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "resource": {
+                "type": "string",
+                "enum": [
+                  "intent",
+                  "step",
+                  "option",
+                  "evaluation"
+                ]
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "resource",
+              "entry"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "planning"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "resource": {
+                "const": "criterion"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "entryRevision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "resource",
+              "entry",
+              "entryRevision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "planning"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "resource": {
+                "const": "cell"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "dimension": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "resource",
+              "entry",
+              "dimension"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "guide"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "section": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "block": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "selection": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "kind",
+              "revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "entry"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "entryRevision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "entry"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "source"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              },
+              "target": {
+                "type": "string",
+                "maxLength": 1000,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "file": {
+                "type": "string",
+                "maxLength": 1000,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "anchor": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "target"
+            ],
+            "dependentRequired": {
+              "line": [
+                "end"
+              ],
+              "end": [
+                "line"
+              ]
+            }
+          }
+        ]
+      },
+      "ProjectAgentReviewRoomRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "phase": {
+            "const": "request"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "contribute",
+              "challenge",
+              "investigate",
+              "synthesize"
+            ]
+          },
+          "target": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectAgentReviewRoomCitation"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "planning",
+                      "guide",
+                      "source"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "phase",
+          "kind",
+          "target"
+        ]
+      },
+      "ProjectAgentrequestReviewPlanningWorkOutput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[\\w.:-]{1,200}$"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "idempotencyReplayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "ProjectAgentreadReviewRoomInput": {
         "type": "object",
         "additionalProperties": false,
@@ -176195,261 +178282,6 @@
           "requestId",
           "title",
           "body"
-        ]
-      },
-      "ProjectAgentReviewRoomCitation": {
-        "oneOf": [
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "planning"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "section": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "resource": {
-                "const": "version"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "resource"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "planning"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "section": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "resource": {
-                "type": "string",
-                "enum": [
-                  "intent",
-                  "step",
-                  "option",
-                  "evaluation"
-                ]
-              },
-              "entry": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "resource",
-              "entry"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "planning"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "section": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "resource": {
-                "const": "criterion"
-              },
-              "entry": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "entryRevision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "resource",
-              "entry",
-              "entryRevision"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "planning"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "section": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "resource": {
-                "const": "cell"
-              },
-              "entry": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "dimension": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "resource",
-              "entry",
-              "dimension"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "guide"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "section": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "block": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "selection": {
-                "type": "array",
-                "prefixItems": [
-                  {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 100000
-                  },
-                  {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 100000
-                  }
-                ],
-                "minItems": 2,
-                "maxItems": 2
-              }
-            },
-            "required": [
-              "kind",
-              "revision"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "entry"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "entry": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "entryRevision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "entry"
-            ]
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "const": "source"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              },
-              "target": {
-                "type": "string",
-                "maxLength": 1000,
-                "minLength": 1,
-                "pattern": "\\S"
-              },
-              "file": {
-                "type": "string",
-                "maxLength": 1000,
-                "minLength": 1,
-                "pattern": "\\S"
-              },
-              "line": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 9007199254740991
-              },
-              "end": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 9007199254740991
-              },
-              "anchor": {
-                "type": "string",
-                "pattern": "^[\\w.:-]{1,200}$"
-              }
-            },
-            "required": [
-              "kind",
-              "revision",
-              "target"
-            ],
-            "dependentRequired": {
-              "line": [
-                "end"
-              ],
-              "end": [
-                "line"
-              ]
-            }
-          }
         ]
       },
       "ProjectAgentReviewRoomEntryUpdate": {

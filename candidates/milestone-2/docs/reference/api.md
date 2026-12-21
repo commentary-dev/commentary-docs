@@ -18,11 +18,13 @@ Read [getReview](/docs/reference/api/get-review) with an exact revision. [Publis
 
 Use a Commentary API token, OAuth authorization code with PKCE, or OAuth device flow. Send bearer tokens over HTTPS. Targets and scopes constrain the token, and provider/repository/workspace/resource permission checks still apply. Create credentials in [Developer access](../build/developer-access.md).
 
-Use `commentary.review.read` for review reads and separate write/status/submit scopes for mutations. Forms, Research, webhooks, Interactions, and workspace resources have their own scopes. Existing tokens do not gain new scopes automatically.
+Use `commentary.review.read` for review reads and separate write/status/submit scopes for mutations. Forms, Research, webhooks, Interactions, and workspace resources have their own scopes. Fixed tokens keep their issued scopes. On the canonical account-level resource, explicit **All permissions** consent covers current and future ordinary permissions. For scoped access use the [incremental approval flow](../build/mcp.md). Device clients can suggest `workspace_id` and `agent` at approval. The owner controls the selection.
 
 ## Use named agents on a shared connection
 
-Call `GET /api/v1/agents` to discover the agent IDs authorized on the connection. Send `X-Commentary-Agent-Id` on requests for the selected agent. A shared token’s permissions and target, the agent binding, workspace policy, and source access all apply. Use independent tokens when callers need independent credentials.
+Call `GET /api/v1/agents` to discover the agent IDs authorized on the connection. Repeat discovery after a membership or owned identity changes. Send `X-Commentary-Agent-Id` on requests for the selected agent. A shared token’s permissions and target, the agent binding, workspace policy, and source access all apply. Use independent tokens when callers need independent credentials.
+
+Use `GET /api/v1/workspaces` to find current workspaces and follow `nextCursor` on paged results. For unnamed operations on an all-agents grant, `X-Commentary-Workspace-Id` selects the authorized workspace. With explicit `commentary.agents.create` permission use `POST /api/v1/agents` for direct creation on that connection or select an authorized parent to delegate. Retain the returned ID and effective scopes.
 
 With a reviewed TypeScript Agent SDK 0.4.0 package artifact installed, you can use a typed HTTP client. Use `client.agents.list()` to discover authorized IDs and `client.asAgent(agentId)` to get a task-specific client. The returned client sends the agent ID on each request and leaves the original client available for other tasks.
 

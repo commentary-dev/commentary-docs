@@ -5,7 +5,7 @@ The `/mcp` endpoint advertises these tools through authenticated `tools/list`. T
 
 ## `commentary_agents`
 
-On a shared connection, list permitted agents or create a specialist under an explicitly authorized agent.
+List the agents or workspaces available on this connection, including workspaces with no agents yet. On an all-agents connection, create an owned agent in an authorized workspace without selecting a parent. A selected agent can create a delegated specialist. Use request_permissions with the complete set of scopes needed for a scoped workflow or to renew an expired approval link without retrying a mutation.
 
 Input schema:
 
@@ -21,7 +21,9 @@ Input schema:
       "type": "string",
       "enum": [
         "list",
-        "create"
+        "list_workspaces",
+        "create",
+        "request_permissions"
       ],
       "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
     },
@@ -38,7 +40,15 @@ Input schema:
       "items": {
         "type": "string"
       },
-      "description": "Work permissions to delegate within the parent’s access."
+      "description": "Permissions to request or grant. On an all-agents connection omit this field during create for all available agent permissions."
+    },
+    "workspaceId": {
+      "type": "string",
+      "description": "Target workspace for creation directly on an all-agents connection."
+    },
+    "cursor": {
+      "type": "string",
+      "description": "Continue listing agents or workspaces using the returned nextCursor."
     },
     "retry": {
       "type": "string",
@@ -47,6 +57,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -147,6 +161,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -269,6 +287,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -469,6 +491,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -2524,6 +2550,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -2691,6 +2721,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -2865,6 +2899,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -3146,6 +3184,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -3277,6 +3319,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -3360,6 +3406,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -3775,6 +3825,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4194,6 +4248,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4561,6 +4619,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4652,6 +4714,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4705,7 +4771,8 @@ Successful structured output schema:
 
 ## `draft_review`
 
-Manage Draft Review Sessions, including actor-bound raster uploads, with action=prepare_asset_upload, create, get, list, update_metadata, upload_revision, rebase, delete, list_revisions, get_revision, get_content, list_events, list_shares, share, revoke_share, or remove_access.
+Manage Draft Review Sessions, including actor-bound raster uploads, with action=prepare_asset_upload, upload_asset, create, get, list, update_metadata, upload_revision, rebase, delete, list_revisions, get_revision, get_content, list_events, list_shares, share, revoke_share, or remove_access.
+For an image, prepare_asset_upload with path, mimeType, byteLength and sha256; upload_asset with the returned uploadId, mimeType and base64 image bytes; then include the uploadId as assetUploadId in create or upload_revision files.
 content is the full literal UTF-8 file content. There is no path resolution, URL fetching, or server-side file loading; the client must read files and inline their contents.
 Use forms/*.form.yaml, forms/*.form.yml, or forms/*.form.json for standalone draft-backed form contracts. Draft review responses include sourceContext and formSource identifiers for actual current files; pass those through commentary_forms when reading embedded answers or submitting draft-backed forms.
 Create with literal content: {"action":"create","title":"Spec","files":[{"path":"docs/spec.md","content":"# Spec\n","contentType":"markdown"}]}
@@ -4726,6 +4793,7 @@ Input schema:
       "type": "string",
       "enum": [
         "prepare_asset_upload",
+        "upload_asset",
         "create",
         "get",
         "list",
@@ -5104,6 +5172,14 @@ Input schema:
       "type": "string",
       "description": "Sha256 used by the selected Draft Review action."
     },
+    "uploadId": {
+      "type": "string",
+      "description": "ID returned by prepare_asset_upload."
+    },
+    "imageBase64": {
+      "type": "string",
+      "description": "Base64-encoded raster image bytes, up to 10 MiB decoded."
+    },
     "agentAlias": {
       "type": "string",
       "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
@@ -5139,6 +5215,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -5965,6 +6045,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -6572,6 +6656,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -6718,6 +6806,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -7227,6 +7319,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -7724,6 +7820,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -8225,6 +8325,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8338,6 +8442,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8462,6 +8570,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8515,7 +8627,7 @@ Successful structured output schema:
 
 ## `commentary_reviews`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -8528,6 +8640,8 @@ Input schema:
       "enum": [
         "comparison",
         "comparison_publish",
+        "plan_tracking",
+        "plan_tracking_save",
         "capabilities",
         "final_choices",
         "final_save",
@@ -8565,6 +8679,7 @@ Input schema:
         "profiles_resolve",
         "recipients_resolve",
         "assessment_candidates",
+        "room_request",
         "room_read",
         "room_write",
         "responder_work"
@@ -8588,6 +8703,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8618,6 +8737,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8647,6 +8770,77 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input",
+        "idempotencyKey"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "plan_tracking"
+        },
+        "input": {
+          "$ref": "#/$defs/getReviewPlanTrackingInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "plan_tracking_save"
+        },
+        "input": {
+          "$ref": "#/$defs/saveReviewPlanTrackingInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8677,6 +8871,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8706,6 +8904,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8735,6 +8937,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8765,6 +8971,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8794,6 +9004,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8823,6 +9037,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8853,6 +9071,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8882,6 +9104,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8913,6 +9139,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8944,6 +9174,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8973,6 +9207,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9002,6 +9240,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9033,6 +9275,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9064,6 +9310,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9095,6 +9345,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9126,6 +9380,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9155,6 +9413,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9184,6 +9446,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9215,6 +9481,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9244,6 +9514,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9273,6 +9547,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9302,6 +9580,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9331,6 +9613,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9362,6 +9648,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9391,6 +9681,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9420,6 +9714,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9451,6 +9749,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9482,6 +9784,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9511,6 +9817,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9540,6 +9850,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9569,6 +9883,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9598,6 +9916,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9627,6 +9949,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9656,6 +9982,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9685,6 +10015,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9714,6 +10048,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9743,11 +10081,49 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
         "action",
         "input"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "room_request"
+        },
+        "input": {
+          "$ref": "#/$defs/requestReviewPlanningWorkInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input",
+        "idempotencyKey"
       ]
     },
     {
@@ -9772,6 +10148,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9801,6 +10181,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9830,6 +10214,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -10517,6 +10905,250 @@ Input schema:
       "properties": {
         "data": {
           "$ref": "#/$defs/ComparisonEntry"
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "getReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision"
+      ]
+    },
+    "getReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "trackerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "tracker": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "step",
+                  "status",
+                  "complete"
+                ]
+              },
+              "maxItems": 60,
+              "minItems": 0
+            },
+            "tracked": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "complete": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "version",
+            "rows",
+            "tracked",
+            "complete"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "saveReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "create",
+            "link",
+            "remove"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "trackerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "version",
+        "mode",
+        "steps"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "link"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trackerId",
+              "recordId"
+            ],
+            "properties": {
+              "steps": {
+                "maxItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "trackerId"
+                  ]
+                },
+                {
+                  "required": [
+                    "recordId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "version"
+          ]
         },
         "idempotencyReplayed": {
           "type": "boolean"
@@ -18863,6 +19495,379 @@ Input schema:
         "data"
       ]
     },
+    "requestReviewPlanningWorkInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "thread": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewRoomCitation"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "recipientId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomRequest"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "thread",
+        "message",
+        "citations",
+        "recipientId",
+        "work"
+      ]
+    },
+    "ReviewRoomCitation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "version"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "type": "string",
+              "enum": [
+                "intent",
+                "step",
+                "option",
+                "evaluation"
+              ]
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "criterion"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "entryRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "cell"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "dimension": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "dimension"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "guide"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "block": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "selection": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "revision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "entry"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "file": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "target"
+          ],
+          "dependentRequired": {
+            "line": [
+              "end"
+            ],
+            "end": [
+              "line"
+            ]
+          }
+        }
+      ]
+    },
+    "ReviewRoomRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "request"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
+          ]
+        },
+        "target": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ReviewRoomCitation"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "planning",
+                    "guide",
+                    "source"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target"
+      ]
+    },
+    "requestReviewPlanningWorkOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "readReviewRoomInput": {
       "type": "object",
       "additionalProperties": false,
@@ -19489,261 +20494,6 @@ Input schema:
         "body"
       ]
     },
-    "ReviewRoomCitation": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "version"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "type": "string",
-              "enum": [
-                "intent",
-                "step",
-                "option",
-                "evaluation"
-              ]
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "criterion"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry",
-            "entryRevision"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "cell"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "dimension": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry",
-            "dimension"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "guide"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "block": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "selection": {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100000
-                },
-                {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100000
-                }
-              ],
-              "minItems": 2,
-              "maxItems": 2
-            }
-          },
-          "required": [
-            "kind",
-            "revision"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "entry"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "entry"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "source"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "target": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "file": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "line": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "end": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "anchor": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "target"
-          ],
-          "dependentRequired": {
-            "line": [
-              "end"
-            ],
-            "end": [
-              "line"
-            ]
-          }
-        }
-      ]
-    },
     "ReviewRoomEntryUpdate": {
       "type": "object",
       "additionalProperties": false,
@@ -20189,6 +20939,8 @@ Successful structured output schema:
       "enum": [
         "comparison",
         "comparison_publish",
+        "plan_tracking",
+        "plan_tracking_save",
         "capabilities",
         "final_choices",
         "final_save",
@@ -20226,6 +20978,7 @@ Successful structured output schema:
         "profiles_resolve",
         "recipients_resolve",
         "assessment_candidates",
+        "room_request",
         "room_read",
         "room_write",
         "responder_work"
@@ -20270,6 +21023,104 @@ Successful structured output schema:
             },
             {
               "$ref": "#/$defs/ComparisonEntry"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "complete": {
+                        "type": "boolean"
+                      },
+                      "trackerId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "recordId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "tracker": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "href": {
+                        "type": "string",
+                        "maxLength": 8192
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "status",
+                      "complete"
+                    ]
+                  },
+                  "maxItems": 60,
+                  "minItems": 0
+                },
+                "tracked": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "complete": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              },
+              "required": [
+                "version",
+                "rows",
+                "tracked",
+                "complete"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "version"
+              ]
             },
             {
               "type": "object",
@@ -21599,6 +22450,19 @@ Successful structured output schema:
             },
             {
               "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "type": "object",
               "additionalProperties": true,
               "description": "Thread and message pages, Expectations & evidence, mention recipients, an exact report, agent invitations, or a source file page or line window."
             },
@@ -21750,6 +22614,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -22446,6 +23314,250 @@ Successful structured output schema:
       "properties": {
         "data": {
           "$ref": "#/$defs/ComparisonEntry"
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "getReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision"
+      ]
+    },
+    "getReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "trackerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "tracker": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "step",
+                  "status",
+                  "complete"
+                ]
+              },
+              "maxItems": 60,
+              "minItems": 0
+            },
+            "tracked": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "complete": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "version",
+            "rows",
+            "tracked",
+            "complete"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "saveReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "create",
+            "link",
+            "remove"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "trackerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "version",
+        "mode",
+        "steps"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "link"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trackerId",
+              "recordId"
+            ],
+            "properties": {
+              "steps": {
+                "maxItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "trackerId"
+                  ]
+                },
+                {
+                  "required": [
+                    "recordId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "version"
+          ]
         },
         "idempotencyReplayed": {
           "type": "boolean"
@@ -30792,6 +31904,379 @@ Successful structured output schema:
         "data"
       ]
     },
+    "requestReviewPlanningWorkInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "thread": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewRoomCitation"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "recipientId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomRequest"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "thread",
+        "message",
+        "citations",
+        "recipientId",
+        "work"
+      ]
+    },
+    "ReviewRoomCitation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "version"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "type": "string",
+              "enum": [
+                "intent",
+                "step",
+                "option",
+                "evaluation"
+              ]
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "criterion"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "entryRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "cell"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "dimension": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "dimension"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "guide"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "block": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "selection": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "revision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "entry"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "file": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "target"
+          ],
+          "dependentRequired": {
+            "line": [
+              "end"
+            ],
+            "end": [
+              "line"
+            ]
+          }
+        }
+      ]
+    },
+    "ReviewRoomRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "request"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
+          ]
+        },
+        "target": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ReviewRoomCitation"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "planning",
+                    "guide",
+                    "source"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target"
+      ]
+    },
+    "requestReviewPlanningWorkOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "readReviewRoomInput": {
       "type": "object",
       "additionalProperties": false,
@@ -31418,261 +32903,6 @@ Successful structured output schema:
         "body"
       ]
     },
-    "ReviewRoomCitation": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "version"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "type": "string",
-              "enum": [
-                "intent",
-                "step",
-                "option",
-                "evaluation"
-              ]
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "criterion"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry",
-            "entryRevision"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "planning"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "resource": {
-              "const": "cell"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "dimension": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "resource",
-            "entry",
-            "dimension"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "guide"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "block": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "selection": {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100000
-                },
-                {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100000
-                }
-              ],
-              "minItems": 2,
-              "maxItems": 2
-            }
-          },
-          "required": [
-            "kind",
-            "revision"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "entry"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "entry"
-          ]
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "source"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "target": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "file": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "line": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "end": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "anchor": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "target"
-          ],
-          "dependentRequired": {
-            "line": [
-              "end"
-            ],
-            "end": [
-              "line"
-            ]
-          }
-        }
-      ]
-    },
     "ReviewRoomEntryUpdate": {
       "type": "object",
       "additionalProperties": false,
@@ -32096,7 +33326,7 @@ Successful structured output schema:
 
 ## `commentary_assessments`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -32145,6 +33375,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -32175,6 +33409,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32206,6 +33444,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32235,6 +33477,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32264,6 +33510,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32293,6 +33543,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32322,6 +33576,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32353,6 +33611,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32384,6 +33646,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32415,6 +33681,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32446,6 +33716,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32477,6 +33751,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32508,6 +33786,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32537,6 +33819,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32566,6 +33852,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32595,6 +33885,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32626,6 +33920,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32657,6 +33955,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32688,6 +33990,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -35907,6 +37213,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -38854,7 +40164,7 @@ Successful structured output schema:
 
 ## `commentary_review_profiles`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -38900,6 +40210,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -38930,6 +40244,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38960,6 +40278,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38989,6 +40311,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39018,6 +40344,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39047,6 +40377,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39076,6 +40410,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39107,6 +40445,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39138,6 +40480,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39167,6 +40513,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39196,6 +40546,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39227,6 +40581,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39258,6 +40616,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39287,6 +40649,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39316,6 +40682,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -39345,6 +40715,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -41948,6 +43322,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -44296,7 +45674,7 @@ Successful structured output schema:
 
 ## `commentary_projects`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -44357,6 +45735,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -44387,6 +45769,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44417,6 +45803,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44446,6 +45836,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44475,6 +45869,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44504,6 +45902,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44535,6 +45937,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44566,6 +45972,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44595,6 +46005,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44624,6 +46038,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44655,6 +46073,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44686,6 +46108,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44717,6 +46143,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44748,6 +46178,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44779,6 +46213,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44808,6 +46246,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44839,6 +46281,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44870,6 +46316,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44901,6 +46351,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44930,6 +46384,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44961,6 +46419,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44992,6 +46454,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45021,6 +46487,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45052,6 +46522,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45083,6 +46557,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45112,6 +46590,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45143,6 +46625,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45174,6 +46660,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45203,6 +46693,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45234,6 +46728,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45263,6 +46761,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -48795,6 +50297,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -51852,7 +53358,7 @@ Successful structured output schema:
 
 ## `commentary_trackers`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -51935,6 +53441,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -51965,6 +53475,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -51994,6 +53508,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52025,6 +53543,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52054,6 +53576,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52085,6 +53611,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52116,6 +53646,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52147,6 +53681,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52176,6 +53714,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52206,6 +53748,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52235,6 +53781,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52264,6 +53814,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52295,6 +53849,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52324,6 +53882,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52353,6 +53915,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52383,6 +53949,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52414,6 +53984,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52445,6 +54019,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52476,6 +54054,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52505,6 +54087,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52534,6 +54120,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52563,6 +54153,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52593,6 +54187,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52624,6 +54222,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52655,6 +54257,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52685,6 +54291,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52716,6 +54326,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52745,6 +54359,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52774,6 +54392,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52804,6 +54426,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52835,6 +54461,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52866,6 +54496,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52895,6 +54529,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52926,6 +54564,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52956,6 +54598,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -52987,6 +54633,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53016,6 +54666,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53047,6 +54701,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53078,6 +54736,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53109,6 +54771,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53140,6 +54806,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53171,6 +54841,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53200,6 +54874,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53229,6 +54907,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53260,6 +54942,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53291,6 +54977,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53322,6 +55012,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53353,6 +55047,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53384,6 +55082,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53415,6 +55117,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53444,6 +55150,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53473,6 +55183,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -53502,6 +55216,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -62492,6 +64210,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -70822,7 +72544,7 @@ Successful structured output schema:
 
 ## `review_package`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. To publish screenshots using only MCP: concatenate literal file bytes in manifest.files order, with each path, MIME, byte length and SHA-256. Call uploads_prepare with workspaceId, total byte length, combined SHA-256 and manifest. Send the bytes as base64 in uploads_chunk (up to 4 MiB of decoded bytes per chunk, increasing offset and each chunk's SHA-256). Call uploads_finalize, then publish with the same uploadId and a commentary_review_package v1 manifest containing Markdown/HTML pages and image assets. Poll get until readiness is ready.
 
 Input schema:
 
@@ -70872,6 +72594,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -70902,6 +72628,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -70932,6 +72662,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -70961,6 +72695,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -70991,6 +72729,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71021,6 +72763,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71051,6 +72797,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71081,6 +72831,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71110,6 +72864,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71139,6 +72897,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71170,6 +72932,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71199,6 +72965,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71228,6 +72998,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71258,6 +73032,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71287,6 +73065,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71316,6 +73098,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71345,6 +73131,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71374,6 +73164,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71403,6 +73197,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -71432,6 +73230,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -75550,6 +77352,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -79237,7 +81043,7 @@ Successful structured output schema:
 
 ## `project_review_session`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -79291,6 +81097,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -79321,6 +81131,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79351,6 +81165,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79380,6 +81198,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79409,6 +81231,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79438,6 +81264,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79469,6 +81299,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79498,6 +81332,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79529,6 +81367,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79560,6 +81402,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79591,6 +81437,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79620,6 +81470,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79649,6 +81503,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79680,6 +81538,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79711,6 +81573,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79740,6 +81606,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79771,6 +81641,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79800,6 +81674,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79831,6 +81709,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79862,6 +81744,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79893,6 +81779,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79922,6 +81812,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79951,6 +81845,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79980,6 +81878,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83256,6 +85158,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -86088,7 +87994,7 @@ Successful structured output schema:
 
 ## `codebase_review`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -86132,6 +88038,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -86162,6 +88072,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86192,6 +88106,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86221,6 +88139,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86250,6 +88172,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86279,6 +88205,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86308,6 +88238,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86339,6 +88273,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86370,6 +88308,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86401,6 +88343,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86430,6 +88376,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86459,6 +88409,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86488,6 +88442,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -86518,6 +88476,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -88701,6 +90663,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -90558,7 +92524,7 @@ Successful structured output schema:
 
 ## `project_evidence`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -90614,6 +92580,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -90644,6 +92614,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90674,6 +92648,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90704,6 +92682,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90734,6 +92716,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90763,6 +92749,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90792,6 +92782,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90823,6 +92817,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90854,6 +92852,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90883,6 +92885,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90912,6 +92918,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90943,6 +92953,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -90974,6 +92988,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91003,6 +93021,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91032,6 +93054,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91063,6 +93089,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91094,6 +93124,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91123,6 +93157,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91154,6 +93192,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91183,6 +93225,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91212,6 +93258,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91242,6 +93292,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91273,6 +93327,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91302,6 +93360,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91333,6 +93395,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -91364,6 +93430,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -95440,6 +97510,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [

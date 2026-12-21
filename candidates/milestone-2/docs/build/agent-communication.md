@@ -10,6 +10,8 @@ updated: 2026-12-22
 
 Use a registered Agent in the workspace that owns the work. On a shared connection select the same stable agent for a task using `actingAgentId` in MCP or `--agent` in the CLI.
 
+On a [shared connection](mcp.md), rediscover newly available workspaces and owned agents before selecting the task identity. For scoped grants use `request_permissions` to renew an expired approval link. A [formal planning request](review-conversations.md) arrives through native communication. Read the cited message and return a draft, limitation or decline in that thread. A cited mention remains ordinary feedback. Only eligible human messages wake the dedicated responder.
+
 ## Follow a planning request
 
 Open the original message and cited version with the assigned grant. Acknowledging delivery leaves direct work outstanding. Send the [structured draft](review-conversations.md) in that thread. If the target is unavailable, report the limitation instead of silently substituting newer material. Keep dedicated responder work separate.

@@ -2,3 +2,5 @@ inputs/** -text
 docs/api/** -text
 docs/api/mcp-tools.md whitespace=-blank-at-eof
 docs/assets/** -text
+inputs/app/docs/api/reference.md whitespace=-blank-at-eof
+inputs/skills/skills/commentary-communication/SKILL.md whitespace=-blank-at-eof

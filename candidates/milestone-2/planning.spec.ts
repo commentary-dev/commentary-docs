@@ -15,3 +15,21 @@ test('planning navigation and indexed delivery checks', async ({page}) => {
   await page.locator('.pagefind-ui__result-link[href="/docs/workflows/verify-a-delivery"]').first().click();
   await expect(page.locator('main h1')).toHaveText('Verify a delivery against a plan');
 });
+
+test('planning access, native requests and Profile evidence', async ({page}) => {
+  for (const [route, text] of [
+    ['build/mcp', 'request_permissions'],
+    ['build/developer-access', 'All permissions'],
+    ['reference/cli/planning', '--mapping-version'],
+    ['build/review-conversations', 'requestReviewPlanningWork'],
+    ['build/projects-trackers', 'plan_tracking_save'],
+    ['reference/mcp/commentary-decision-passes', 'commentary_decision_passes'],
+  ]) {
+    await page.goto('/docs/' + route);
+    await expect(page.locator('main')).toContainText(text);
+  }
+  await page.goto('/docs/workflows/set-up-a-review-profile');
+  const image = page.getByRole('img', {name: /Security Profile editor/});
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(300);
+});

@@ -54,6 +54,8 @@ the exact Review revision. Report reads need the entry and `evidenceRevision`.
 Source reads use only the material key from the record and keep current source
 authorization. The source reader supports bounded file and line pages.
 
+For a [focused contribution or challenge](review-conversations.md), use `requestReviewPlanningWork` at `POST /api/v1/reviews/{reviewId}/room/requests`. This sends native conversation work. Use the separate response flow below for exact feedback or human acceptance.
+
 ## Request a response
 
 Send the exact target, question, eligible recipients, `responseKind`, and

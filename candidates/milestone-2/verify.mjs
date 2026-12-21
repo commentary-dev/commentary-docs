@@ -30,7 +30,7 @@ for (const file of articles) {
   else assert(!inventory.some(e => e.slug === data.slug));
   assert(!slugs.has(data.slug));
   slugs.add(data.slug);
-  assert.doesNotMatch(body, /(?:C:\\Users|app-checkpoint|localhost:\d+|127\.0\.0\.1:\d+|COLLABPLAN-|ghp_\w{20}|Bearer [\w-]{24,}|npm (?:i|install).*@commentary-dev\/agent-sdk|reviews plan map)/i, file);
+  assert.doesNotMatch(body, /(?:C:\\Users|app-checkpoint|localhost:\d+|127\.0\.0\.1:\d+|COLLABPLAN-|ghp_\w{20}|Bearer [\w-]{24,}|npm (?:i|install).*@commentary-dev\/agent-sdk|Share this connection with named agents|Only the human Review owner starts formal work)/i, file);
   for (const [,link] of body.matchAll(/\]\((\.\.?\/[^)#]+)\)/g)) {
     assert([file, '../../'+file].some(path => fs.existsSync(new URL(link, new URL(path, import.meta.url)))), link);
   }
@@ -41,6 +41,12 @@ for (const name of Object.keys(json('screenshots.json'))) {
 }
 const catalog = json('inputs/app/contracts/projects-agent-v1.json');
 assert.deepEqual(json('inputs/cli/contracts/projects-agent-v1.json'), catalog);
+assert.deepEqual(json('inputs/cli/src/projects-contract.json'), catalog);
+assert.deepEqual(json('inputs/skills/contracts/projects-agent-v1.json'), catalog);
+assert.equal(catalog.digest, lock.app.contractDigest);
+assert.equal(catalog.operations.length, lock.app.operationCount);
+assert.equal(lock.app.qualification, 'pending');
+assert(json('inputs/skills/evals/forward-tests.json').cases.some(c => c.id === 'workspace-continuous-consent-agent-selection'));
 const api = json('docs/api/openapi.json');
 const mcp = read('docs/api/mcp-tools.md');
 const Ajv = createRequire(root + '/../commentary-cli/package.json')('ajv/dist/2020');
@@ -53,11 +59,18 @@ function validate(schema, input) {
   assert(check(input), schema + ' ' + ajv.errorsText(check.errors));
   count++;
 }
+const { PROJECT_OPERATIONS } = await import('./inputs/app/packages/agent-sdk/src/project-operations.js');
+assert.equal(PROJECT_OPERATIONS.length, catalog.operations.length);
+for (const op of catalog.operations) {
+  const sdk = PROJECT_OPERATIONS.find(item => item.operationId === op.operationId);
+  for (const key of ['method','path','inputSchema','outputSchema','ifMatch','idempotencyKey'])
+    assert.equal(sdk[key], op[key], op.operationId + ' ' + key);
+  assert.equal(api.paths[op.path][op.method.toLowerCase()].operationId, op.operationId);
+  assert(mcp.split('## `' + op.family + '`')[1].split('\n## ')[0].includes(JSON.stringify(op.action)), op.operationId);
+}
 function example(id, input) {
   const op = catalog.operations.find(o => o.operationId === id);
-  assert.equal(api.paths[op.path][op.method.toLowerCase()].operationId, id);
-  const tool = mcp.split('## `' + op.family + '`')[1].split('\n## ')[0];
-  assert(tool.includes('"' + op.action + '"'), id);
+  assert(op, id);
   validate(op.inputSchema, input);
 }
 function blocks(file, type) {
@@ -68,10 +81,37 @@ const operations = ['createReview','reviseReview','previewReviewExpectations','p
   'publishReviewComparison','publishReviewComparison','reviseReview','getReview','requestReviewAgentAssessment'];
 assert.equal(inputs.length, operations.length);
 inputs.forEach((body,i) => example(operations[i], JSON.parse(body)));
-for (const body of blocks('build/review-conversations','json')) {
-  const value = JSON.parse(body);
-  example('writeReviewRoom', value.input ?? value);
+for (const {operationId,input} of catalog.fixtures.requests) example(operationId,input);
+// Reconstruct route parameters supplied separately by the candidate CLI.
+const cliBodies = {
+  'expectations create': ['createReviewProfile',{workspaceId:'w'}],
+  'reviews expectations preview': ['previewReviewExpectations',{reviewId:'r'}],
+  'reviews expectations save': ['saveReviewExpectations',{reviewId:'r'}],
+  'reviews publish': ['reviseReview',{reviewId:'r'}],
+  'reviews comparison publish': ['publishReviewComparison',{reviewId:'r'}],
+  'reviews room request': ['requestReviewPlanningWork',{reviewId:'r'}],
+  'reviews room write': ['writeReviewRoom',{reviewId:'r'}],
+  'evidence attach': ['attachProjectEvidence',{}],
+  'assessments review agent request': ['requestReviewAgentAssessment',{}],
+  'assessments review result request': ['completeReviewAssessment',{requestId:'request'}],
+};
+for (const {command,body} of json('inputs/cli/examples/planning-candidate.json')) {
+  if (!body) continue;
+  const [id,params] = cliBodies[command.split(' --')[0].replace(/ r$/, '')];
+  example(id,{...params,...body});
 }
+const room = blocks('build/review-conversations','json').map(JSON.parse);
+assert.equal(room.length,4);
+for (const value of room) example(value.recipientId ? 'requestReviewPlanningWork' : 'writeReviewRoom', value.input ?? value);
+for (const reply of room.slice(2)) {
+  assert.deepEqual(reply.work.target,room[1].work.target);
+  assert.equal(reply.work.kind,room[1].work.kind);
+  assert.equal(reply.thread,room[1].thread);
+}
+assert.equal(room[3].work.outcome,'declined');
+const tracking = blocks('build/projects-trackers','json').map(JSON.parse);
+assert.deepEqual(tracking.slice(1).map(v=>v.mode),['link','create','remove']);
+for (const value of tracking) example(value.mode ? 'saveReviewPlanTracking' : 'getReviewPlanTracking',value);
 example('writeReviewRoom', {reviewId:'r', ...JSON.parse(blocks('reference/cli/planning','json')[0])});
 assert.equal(blocks('build/guided-reviews','markdown').at(-1), read('inputs/cli/examples/planning-guide.md').trim());
 const skill = 'inputs/skills/skills/commentary-collaborative-planning/';
@@ -91,6 +131,11 @@ for (const page of ['build/mcp','build/review-api-workflows','build/review-conve
   count++;
 }
 validate('ReviewRoomCitation',JSON.parse(read(skill+'references/collaboration.md').split('```json')[1].split('```')[0]));
+for (const [action,input] of [['room_request',room[1]], ...tracking.map(v=>[v.mode ? 'plan_tracking_save':'plan_tracking',v])]) {
+  const args = {action,input,...(action === 'plan_tracking' ? {} : {idempotencyKey:'example-1'})};
+  assert(checkTool(args), action + ' ' + ajv.errorsText(checkTool.errors).slice(-500));
+  count++;
+}
 const help = files('inputs/help').map(json);
 const commands = blocks('reference/cli/planning','sh').join('\n').split('\n');
 for (const file of ['publication','verification']) {
@@ -99,14 +144,17 @@ for (const file of ['publication','verification']) {
 }
 for (const line of commands) {
   const args = line.replace(/^node dist\/index.js /,'').replace(/--json ?/g,'').trim();
-  const entry = help.find(h => h.command.split(' [options]')[0] === 'commentary ' + args.split(' --')[0].replace(/ r$/, ''));
+  const entry = help.find(h => h.command.split(' [options]')[0] === 'commentary ' + args.split(' --')[0].replace(/ r$| Reviewer$/, ''));
   assert(entry?.ok, line);
-  for (const flag of args.match(/--[a-z-]+/g) ?? []) assert(entry.options.some(o => o.flags.includes(flag)), line);
+  for (const flag of args.match(/--[a-z-]+/g) ?? []) assert([...entry.options,...json('inputs/help/root.json').options]
+    .some(o => o.flags.split(/[ ,]+/).includes(flag)), line);
   for (const option of entry.options.filter(o => o.required)) assert(args.includes(option.flags.split(' ')[0]),line);
 }
 if (process.argv.includes('--sources')) {
-  const git = (repo, ...args) => execFileSync('git',['-C','../../../commentary'+repo,...args],{maxBuffer:32e6});
-  assert.equal(git('', 'rev-parse', lock.app.scratchCommit+'^{tree}').toString().trim(),lock.app.tree);
+  const git = (repo, ...args) => execFileSync('git',['-C',repo ? '../../../commentary'+repo : '../../../../m2-combined',...args],{maxBuffer:32e6});
+  assert.equal(git('', 'cat-file','-t',lock.app.tree).toString().trim(),'tree');
+  assert.equal(git('', 'rev-parse', 'HEAD').toString().trim(),lock.app.baseCommit);
+  git('-cli','merge-base','--is-ancestor',lock.cli.consentCommit,lock.cli.commit);
   for (const [file,hash] of Object.entries(lock.sha256)) {
     if (file.startsWith('inputs/help/') || file.startsWith('docs/assets/')) continue;
     const [,source] = file.split('/');
@@ -115,10 +163,11 @@ if (process.argv.includes('--sources')) {
     assert.equal(sha256(git(repo,'show',ref+':'+file.replace(/^inputs\/[^/]+\//,''))),hash,file);
   }
   for (const [name,path] of Object.entries(json('screenshots.json'))) {
-    assert.equal(sha256(fs.readFileSync('../../../commentary/tmp/milestone-2-fast-checkpoints/browser-evidence/'+path)),
+    assert.equal(sha256(fs.readFileSync((name === 'actual-profile-ready' ? '../../../../m2-combined/tmp/' :
+      '../../../commentary/tmp/milestone-2-fast-checkpoints/browser-evidence/') + path)),
       lock.sha256['docs/assets/planning/'+name+'.png']);
   }
-  const binary = '../../../commentary-cli/dist/index.js';
+  const binary = process.env.M2_CLI_BINARY || '../../../commentary-cli/dist/index.js';
   assert.equal(sha256(fs.readFileSync(binary)),lock.cli.binarySha256);
   for (const h of help) {
     const args = h.command.split(' [options]')[0].split(' ').slice(1);

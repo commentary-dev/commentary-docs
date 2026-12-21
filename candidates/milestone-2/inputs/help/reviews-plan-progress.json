@@ -1,0 +1,1 @@
+{"ok":true,"command":"commentary reviews plan progress [options] <reviewId>","description":"Read native execution progress and the current mapping revision for an exact plan.","options":[{"flags":"--revision-id <id>","description":"Exact Review publication.","required":true},{"flags":"-h, --help","description":"display help for command","required":false}],"commands":[]}

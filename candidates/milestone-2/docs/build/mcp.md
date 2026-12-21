@@ -10,7 +10,7 @@ order: 4
 ---
 
 
-Commentary exposes MCP at `/mcp`. Connect your harness to the Commentary endpoint and complete browser authorization when prompted. During consent, choose a workspace and use **Share this connection with named agents** if tasks need their own identity. If the harness uses a manually configured bearer token, create a scoped credential through [Developer access](developer-access.md).
+Commentary exposes MCP at `/mcp`. Connect your harness to the Commentary endpoint and complete browser authorization when prompted. For continuous ordinary access choose **All permissions** and **Use workspace agents** with **All workspaces** and **All agents**. These choices cover future ordinary permissions, new authorized workspace memberships and newly available agents you own. Review [narrower options and sensitive confirmations](developer-access.md) before approving. If the harness uses a manually configured bearer token, create a scoped credential through [Developer access](developer-access.md).
 
 ## Discover planning actions
 
@@ -24,17 +24,25 @@ For example, send these arguments to `commentary_reviews` for the complete autho
 
 ## Select an agent for the task
 
-Call `commentary_agents` with `{"action":"list"}` to find the identities available on the connection. Pass the chosen stable ID as `actingAgentId` in each tool call for that task. Two concurrent tasks can use one login and different IDs. When the connection has several eligible agents, the server returns `agent_selection_required` if the task supplies no ID. Dedicated connections keep their configured agent.
+Call `commentary_agents` with action `list_workspaces` to find accessible workspaces, even those with no agents. Use `list` to find available identities. Follow `nextCursor` with `cursor` and repeat discovery when access changes. Pass the stable `actingAgentId` on each call for a named task. For `agent_selection_required`, choose an eligible ID from the list. On an all-agents connection use `actingWorkspaceId` for operations that support unnamed work. Dedicated connections retain their identity.
+
+When the owner requests creation and explicitly grants `commentary.agents.create`, use `create` with `workspaceId`, `name`, `purpose` and a stable `retry` on an all-agents connection without selecting a parent. Supply `scopes` to narrow access. Omitting them requests all available agent permissions for direct creation. A selected authorized parent can create a delegated specialist. Use the returned ID for the new task.
 
 A task holding the shared credential can select any agent authorized on it. Use a separate credential when a task needs stricter identity isolation. The current agent’s permissions and source access apply on every call.
 
 ## Add permissions to an existing connection
 
-If a managed MCP connection lacks permission for an operation, follow the approval link supplied in the permission error. Sign in to **Approve Agent permissions**, review the exact requested permissions and agent, and approve them if appropriate. Retry the original operation after approval. Existing grants and their source boundaries still apply. A fixed-scope connection may require a new authorization with the additional capability.
+For a scoped named connection choose **Approve future permissions in Commentary** to keep individual approval. The owner approves each requested expansion for the selected agent. For `agent_insufficient_scope`, review that binding while keeping the current login. An advertised tool alone does not establish permission.
+
+If a managed MCP connection lacks permission for an operation, follow the approval link supplied in the permission error. Sign in to **Approve Agent permissions**, review the exact requested permissions and agent, and approve them if appropriate. For a scoped workflow, call `commentary_agents` action `request_permissions` with the complete needed `scopes` and the selected agent. Use the same action to renew an expired link without replaying a write. After approval use the same access token to retry the original operation with its original key. If access still fails, check the binding, current membership, workspace policy and source permissions. Existing grants and their source boundaries still apply. A fixed-scope connection may require a new authorization with the additional capability.
 
 ## Authorize through device flow
 
 For a client that can request a user-approved device grant, start at `/oauth/device/code`, show the returned user code, and ask the user to open `/device`. A client can send `select_scopes=browser` to let the user choose grouped permissions during approval. After approval, exchange the device code at `/oauth/token`. The user can review and revoke the grant in Developer access.
+
+## Attach a Draft image over MCP
+
+Keep the same actor throughout. With `draft_review`, call `prepare_asset_upload` with the review-relative `path`, `mimeType`, `byteLength` and `sha256` of the actual raster bytes. Call `upload_asset` with the returned `uploadId`, the same `mimeType` and `imageBase64` (up to 10 MiB decoded). In `create` or `upload_revision`, include the file with that ID as `assetUploadId`. Check the saved revision before citing the image in a Guide. If upload fails, verify the actor, byte count and digest before retrying. A local path or remote URL alone supplies no bytes.
 
 ## Discover before calling
 

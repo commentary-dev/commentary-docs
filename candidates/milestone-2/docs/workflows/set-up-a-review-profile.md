@@ -34,7 +34,9 @@ Sign in and open **Workspace → Reviews → Review Profiles**. You need permiss
 
 Write criteria so a reviewer can connect each one to a concrete observation. Use **When to use this profile** to narrow it to relevant work. For a repository Profile, choose the applicable repositories and file path patterns. Choose a scope you are authorized to use.
 
-![The phone Profile page shows Expected outcome, Verification method and Expected evidence.](../assets/planning/page-guidance-390.png)
+The Profile opens on its own page. Under **What this profile is for**, use the Markdown toolbar immediately to add a heading, emphasis or a link. Choose **Preview** to check formatting. Expand **What to prepare** for materials and evidence.
+
+![Security Profile editor with the Markdown toolbar above the purpose and the expanded What to prepare section.](../assets/planning/actual-profile-ready.png)
 
 ## 2. Preview and publish
 

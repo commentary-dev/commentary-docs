@@ -63,7 +63,21 @@ distinct from both the applied update and subsequent conversation.
 
 ## Return a focused draft
 
-Only the human Review owner starts formal work in the browser. Choose **Add to conversation → Request agent work**, then Contribute, Challenge, Investigate or Synthesize. Select one eligible agent. [Ordinary CLI feedback](/docs/reference/cli/planning) can cite the same step.
+In the browser the Review owner can choose **Add to conversation → Request agent work**, then Contribute, Challenge, Investigate or Synthesize. Select one eligible agent. An ordinary cited mention, including `reviews room write` with `--request-agent`, remains feedback.
+
+At the owner’s explicit request, an agent with owner-granted Interaction creation consent can use `requestReviewPlanningWork` via `POST /api/v1/reviews/{reviewId}/room/requests`, MCP `commentary_reviews` action `room_request` or [`reviews room request`](/docs/reference/cli/planning). Require `commentary.reviews.read`, `commentary.reviews.write` and `commentary.interactions.create`. Check the current editable Review, exact thread, audience, accessible target and a different eligible recipient. Deliver through native communication only. Agent messages never wake the dedicated responder.
+
+For HTTP put `reviewId` in the path, omit it from this body and send `Idempotency-Key: ask-1`. For MCP use this complete `input` with a separate `idempotencyKey`. Repeat that key only for identical intent. Save the returned message ID.
+
+```json
+{
+  "reviewId":"r","revision":"v3","thread":"t","recipientId":"agt_critic",
+  "message":"Could forwarding expose someone else’s invitation?",
+  "citations":[{"kind":"planning","revision":"v3","resource":"step","entry":"send"}],
+  "work":{"phase":"request","kind":"challenge",
+    "target":{"kind":"planning","revision":"v3","resource":"step","entry":"send"}}
+}
+```
 
 The recipient reads the original thread and sends this **writeReviewRoom** input with its own grant. Copy the request message ID, kind and exact target. Keep mentions empty. Use a fresh retry value and reuse it only for identical retries.
 
@@ -78,7 +92,20 @@ The recipient reads the original thread and sends this **writeReviewRoom** input
 }
 ```
 
-For a criterion add entryRevision. For a comparison cell use the option revision as entry and the dimension revision as dimension. Report limited or declined work using outcome. A human compares the draft with the current text before publishing. Use the [assessment workflow](planning-inputs.md) for independent results.
+For a criterion add entryRevision. For a comparison cell use the option revision as entry and the dimension revision as dimension. For a partial result include `outcome: "limited"` in `work`. To decline, send this instead of the draft. Explain the limitation in the same thread. Never send both replies.
+
+```json
+{
+  "reviewId":"r","revision":"v3","action":"send","thread":"t","retry":"decline-1",
+  "message":"I cannot access the test inboxes.","mentions":[],
+  "citations":[{"kind":"planning","revision":"v3","resource":"step","entry":"send"}],
+  "work":{"phase":"draft","kind":"challenge","requestId":"m1","title":"Unable to test",
+    "target":{"kind":"planning","revision":"v3","resource":"step","entry":"send"},
+    "body":"Ask a reviewer with access to both inboxes.","outcome":"declined"}
+}
+```
+
+A human compares the draft with the current text before publishing. Use the [assessment workflow](planning-inputs.md) for independent results.
 
 ## Dedicated responder
 

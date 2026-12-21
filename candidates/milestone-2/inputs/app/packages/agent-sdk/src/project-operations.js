@@ -2444,6 +2444,34 @@ export const PROJECT_OPERATIONS = Object.freeze([
     "binary": false
   },
   {
+    "operationId": "getReviewPlanTracking",
+    "group": "reviews",
+    "action": "planTracking",
+    "method": "GET",
+    "path": "/api/v1/reviews/{reviewId}/tracking",
+    "inputSchema": "getReviewPlanTrackingInput",
+    "outputSchema": "getReviewPlanTrackingOutput",
+    "ifMatch": false,
+    "idempotencyKey": false,
+    "paginated": false,
+    "pagination": null,
+    "binary": false
+  },
+  {
+    "operationId": "saveReviewPlanTracking",
+    "group": "reviews",
+    "action": "planTrackingSave",
+    "method": "POST",
+    "path": "/api/v1/reviews/{reviewId}/tracking",
+    "inputSchema": "saveReviewPlanTrackingInput",
+    "outputSchema": "saveReviewPlanTrackingOutput",
+    "ifMatch": false,
+    "idempotencyKey": true,
+    "paginated": false,
+    "pagination": null,
+    "binary": false
+  },
+  {
     "operationId": "getAssuranceCapabilities",
     "group": "reviews",
     "action": "capabilities",
@@ -3007,6 +3035,20 @@ export const PROJECT_OPERATIONS = Object.freeze([
       "output": "nextCursor",
       "limit": false
     },
+    "binary": false
+  },
+  {
+    "operationId": "requestReviewPlanningWork",
+    "group": "reviews",
+    "action": "roomRequest",
+    "method": "POST",
+    "path": "/api/v1/reviews/{reviewId}/room/requests",
+    "inputSchema": "requestReviewPlanningWorkInput",
+    "outputSchema": "requestReviewPlanningWorkOutput",
+    "ifMatch": false,
+    "idempotencyKey": true,
+    "paginated": false,
+    "pagination": null,
     "binary": false
   },
   {

@@ -12,7 +12,18 @@ test('planning sources stay outside the released articles and packaged files', a
   const inventory = await readJson(path.join(root, 'release-content.json'));
   const routes = new Set(manifest.files.map(f => f.publicPath));
   assert.equal(candidate.candidateOnly, true);
-  assert.notEqual(manifest.appBaselineSha, candidate.app.scratchCommit);
+  assert.equal(candidate.app.approvedReleaseCommit, null);
+  assert.equal(candidate.app.qualification, 'pending');
+  assert.equal(manifest.appBaselineSha, inventory.baselineSha);
+  assert.notEqual(manifest.appBaselineSha, candidate.app.tree);
+  assert.notEqual(manifest.appBaselineSha, candidate.app.baseCommit);
+  const contract = await readJson(path.join(dir, 'inputs/app/contracts/projects-agent-v1.json'));
+  assert.equal(contract.operations.length, 240);
+  assert.equal(contract.digest, candidate.app.contractDigest);
+  for (const repo of ['cli', 'skills']) {
+    assert.equal(candidate.sha256['inputs/' + repo + '/contracts/projects-agent-v1.json'],
+      candidate.sha256['inputs/app/contracts/projects-agent-v1.json']);
+  }
   assert(!articles.some(a => a.source?.includes('candidates/')));
   assert(!manifest.files.some(f => /milestone-2|assets\/planning\//.test(f.publicPath)));
   for (const [file, hash] of Object.entries(candidate.sha256)) {

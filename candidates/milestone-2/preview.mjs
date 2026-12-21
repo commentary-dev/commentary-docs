@@ -25,7 +25,7 @@ for (const file of lock.overlay) {
   copy(file,'candidates/milestone-2/'+file);
 }
 const baseline = {
-  candidateOnly:true, appBaselineSha:lock.app.scratchCommit, contracts:lock.sha256,
+  candidateOnly:true, appBaselineSha:lock.app.tree, contracts:lock.sha256,
   packages:{'@commentary-dev/cli':lock.cli.version+'-candidate','commentary-skills':lock.skills.version+'-candidate'}
 };
 const entries = JSON.parse(fs.readFileSync('release-content.json')).entries.filter(e=>e.published);

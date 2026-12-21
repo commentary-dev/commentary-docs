@@ -1,0 +1,1 @@
+{"ok":true,"command":"commentary agents list [options]","description":"List the agents this credential can use.","options":[{"flags":"-h, --help","description":"display help for command","required":false}],"commands":[]}
