@@ -17,7 +17,7 @@ console.log('Candidate preview:',stage);
 const dest = file => path.join(stage,file);
 const save = (file,value) => fs.writeFileSync(dest(file),value);
 const copy = (file,source=file) => fs.cpSync(source,dest(file),{recursive:true});
-for (const file of ['astro.config.mjs','docs','package.json','playwright.config.ts','ui-qa',
+for (const file of ['astro.config.mjs','docs','package.json','package-lock.json','migration-ledger.csv','playwright.config.ts','ui-qa',
   ...git('ls-files','src').split('\n'),
   ...['prepare-content','site-lib','reference-content','package-site','check-site','preview-site','build-site'].map(n=>'scripts/'+n+'.mjs')]) copy(file);
 for (const file of lock.overlay) {
