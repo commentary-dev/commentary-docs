@@ -16,3 +16,7 @@ The local build source was `48f33cf8a5d41fb48aac5dfce9d65a7d08b95c6a`. The previ
 | Candidate npm run test:ui | 5 passed covering responsive tutorial and comparison layouts, light and dark accessibility, Use navigation, loaded screenshots and Pagefind discovery of delivery verification. |
 
 Counts above use the packaged manifest, excluding Astro’s standalone error page. These checks evaluate documentation, offline examples and the local browser preview only. They do not qualify the product, verify credentials, run authenticated commands, attest to a deployment or confirm package publication. Follow the [promotion gates](README.md) when the qualified app commit and approved release evidence are available.
+
+## Simplicity revision
+
+The provisional source lock now includes the local human-first Guide, Profile, plan-step and verification redesign, and the exact CLI correction and regenerated simpler-guide skills. Source checks passed for 36 articles, 75 schema examples, 27 CLI commands, the 240-operation catalog, and the exact CLI binary and help. The Security Profile image was recaptured from the current synthetic local preview with its Markdown toolbar and acceptance criteria visible on the routed page. Other affected native journey images are pending the final candidate browser run. The app release commit and deployment receipt remain unset.

@@ -32,7 +32,7 @@ Defaults apply to absent fields at record creation. A partial patch preserves om
 
 ## Check execution from a plan
 
-From the [planning Guide](collaborative-planning.md) open **Track progress**. Link one step to an existing authorized record or create a checklist for selected steps. Removing a link keeps the record. For automation see [saved plan mappings](../build/projects-trackers.md). Open a linked record, check its native status and use Back to return to the same section. Refresh to read changes. An unavailable record stays in the linked total. Only confirmed completion counts. A revised plan contribution starts untracked. Review execution again before [checking proof](../workflows/verify-a-delivery.md).
+From the [planning Guide](collaborative-planning.md) open **Track progress**. Choose **Link an existing Tracker record** to link one step or **Create a new checklist** to turn selected plan steps into checklist items. The dialog names each plan step and shows how many you selected. Removing a link keeps the record. For automation see [saved plan mappings](../build/projects-trackers.md). Open a linked record, check its native status and use Back to return to the same section. Refresh to read changes. An unavailable record stays in the linked total. Only confirmed completion counts. A revised plan contribution starts untracked. Review execution again before [checking proof](../workflows/verify-a-delivery.md).
 
 ## Keep edits and schema changes recoverable
 

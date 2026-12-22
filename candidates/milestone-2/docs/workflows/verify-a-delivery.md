@@ -8,7 +8,7 @@ published: false
 updated: 2026-12-22
 ---
 
-Open the [invitation pilot](../use/collaborative-planning.md) with access to both publications and the original material. In **Expectations & evidence**, open the baseline and the delivery from the version selector. Check the Decision terms or proposal, exact material versions and applied Profiles. The previous publication can differ from the agreed one.
+Open the [invitation pilot](../use/collaborative-planning.md) with access to both publications and the original material. In **Expectations & evidence**, open **Versions and reviewed material** and choose the baseline or delivery. Check the Decision terms or proposal, exact material versions and applied Profiles. The previous publication can differ from the agreed one.
 
 ## Account for every original outcome
 
@@ -22,7 +22,7 @@ Compare the original wording, method and scope with the current requirement. If 
 | Changed or withdrawn criterion | Read the previous version and reason. Preserve historical proof and seek fresh review for the changed scope. |
 | Unavailable baseline or partial results | Restore access to the original, load remaining pages or ask its owner for help. Leave the result unresolved if history has expired. |
 
-Select a Profile to review its original and current obligations. Check **Local criteria**, then **All perspectives** for the full authorized record. A filter leaves the overall count and request scope intact. Open **View execution progress** separately to inspect [Tracker work](../use/trackers.md).
+Use **Review Profile** to review its original and current obligations. Choose **Local criteria** for criteria specific to this review or **All perspectives** for the full authorized record. Use **Evidence status** to focus on missing or other evidence states. The attention count always covers the full visible record. Open **Evidence and changes** to inspect details. Open **View execution progress** separately to inspect [Tracker work](../use/trackers.md).
 
 ## Check a correction independently
 

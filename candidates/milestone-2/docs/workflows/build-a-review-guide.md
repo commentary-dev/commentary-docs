@@ -13,7 +13,7 @@ Use this tour when several reviewers need to understand different parts of the s
 
 ## Prepare shared sections
 
-In **Edit guide source → Guide sections**, add a section for access, place the saved Intent and choose the relevant expectations and plan steps. Create two paths through that section. Select the applied Privacy Profile version for Security and leave Product independent. Preview both paths before saving. If an item is unavailable, reopen the version that supplied it or select an authorized replacement before publishing. [Check the reader’s view](../use/review-guides.md).
+In **Edit guide**, add a section for access under **Guide sections**. Use **Section to edit** to write its introduction and **Intent, plan and expectations** to place the saved content. Open **Reading paths** and create two paths through that section. Select the applied Privacy Profile version for Security and leave Product independent. Preview both paths before saving. If an item is unavailable, reopen the version that supplied it or select an authorized replacement before publishing. [Check the reader’s view](../use/review-guides.md).
 
 ## 1. Choose the material and the workspace
 
@@ -31,7 +31,7 @@ Put reusable criteria and the full set of supporting claims in **Expectations & 
 
 ## 3. Publish paths and send a request
 
-In **Edit guide source**, use [authored Guide Markdown](../build/guided-reviews.md) to define a Product path through **Requester status** and **Denied requests**, and a Security path through **Approval boundary** and **Denied requests**. Keep shared section IDs stable and save the Guide. Reviewers can switch paths or browse the overview. A path changes the reading order.
+In **Edit guide → Reading paths**, create a Product path through **Requester status** and **Denied requests**, and a Security path through **Approval boundary** and **Denied requests**. Choose each section in reading order, move or remove sections as needed, and save the Guide. To make advanced changes to the full [authored Guide Markdown](../build/guided-reviews.md), open **Edit guide source**. Reviewers can switch paths or browse the overview. A path changes the reading order.
 
 Use **Request review** to ask the appropriate person for feedback or approval. Include what you need, point to the relevant material or path when offered, and confirm the Review version. A whole-Guide request opens the overview. A section request opens the addressed passage on the requested version.
 

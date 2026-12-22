@@ -11,7 +11,7 @@ order: 11
 
 Use exact acceptance when a human must accept a specific set of deliverables and evidence before downstream work proceeds. The acceptance record is an Interaction Decision bound to an exact Session, Resource, source, requirement, evidence revision set, and proposed action. Open the Review response or the requested Inbox item to read the human decision.
 
-For a [planning delivery](verify-a-delivery.md), start with **All perspectives**, inspect outstanding findings and confirm the selected baseline. Check whether the request names one applied Profile or the whole delivery before responding. A new publication needs its own response.
+For a [planning delivery](verify-a-delivery.md), choose **All perspectives** in **Review Profile**, inspect outstanding findings and confirm the selected baseline. Check whether the request names one applied Profile or the whole delivery before responding. A new publication needs its own response.
 
 ## Prepare a complete target set
 
