@@ -23,7 +23,7 @@ Install `@commentary-dev/sdk` once. Choose the entry point that runs in your env
 | Connect an isolated Review component | `@commentary-dev/sdk/review-component` |
 | Render a custom Tracker view | `@commentary-dev/sdk/tracker` |
 
-Load the two browser bridges only inside the page that needs them. Bundle isolated renderers with their client. Keep agent credentials on the server.
+For plain HTML, use the [Live Preview script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js) or the [Forms script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js). Copy the script tag with its checksum from the [Live Preview setup](build/live-preview-sdk.md#plain-html) or [Forms setup](build/forms.md#plain-html). Load each bridge once on the page that needs it.
 
 - [Full CLI reference](build/cli.md)
 - [CLI Draft Review walkthrough](build/cli-draft-reviews.md)

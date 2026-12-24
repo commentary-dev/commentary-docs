@@ -31,7 +31,24 @@ if (import.meta.env.VITE_COMMENTARY_REVIEW === "true") {
 }
 ```
 
-The CDN alternative is `https://cdn.commentary.dev/review-sdk/latest/commentary-review-sdk.js`. Set the same globals in a preceding script tag. Optional `data-commentary-component` and `data-commentary-source` attributes make an element easier to identify.
+### Plain HTML
+
+For a preview without a bundler, set the exact parent origin before loading the [Live Preview script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js). Use this script or the import above. Loading both attaches the bridge twice.
+
+```html
+<script>
+  window.__COMMENTARY_PARENT_ORIGIN__ = "https://commentary.dev";
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js"
+  integrity="sha384-gNe6UIaZrbmnGfaeK6XfRd+rt7LO5yVRd8WsJh5jx0gpXP4/e7HJB+wC8HsBzGh4"
+  crossorigin="anonymous"
+></script>
+```
+
+Each URL is pinned to the npm release. When upgrading, update the version and checksum together. If the page enforces a script policy, allow the exact asset URL or serve the same bytes from your own origin.
+
+Optional `data-commentary-component` and `data-commentary-source` attributes help identify the selected element.
 
 ## Configure delivery
 

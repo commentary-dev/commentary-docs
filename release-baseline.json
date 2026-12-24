@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
   "appImageDigest": "sha256:9055b5dd2cbc7dfb0c9030cdba1f503aa55ca2c99ffa2ad47fa1e1d159739e99",
-  "verifiedAt": "2026-12-24T12:40:16.408Z",
-  "evidence": "Signed hosted verification https://github.com/srulyt/commentary/actions/runs/51473844367, successful live staging smoke https://github.com/srulyt/commentary/actions/runs/51479445702, and successful signed production deployment https://github.com/srulyt/commentary/actions/runs/51482674205. Production web and worker exact digest verified healthy, PostgreSQL writable and 15 previous public assets retained. CLI 0.8.0 npm provenance release and actual registry artifact verified. Unified SDK 0.1.0 installed from the public registry and matched the exact archive from https://github.com/srulyt/commentary/actions/runs/51581620119. Skills v0.10.1 verified against all six public release archives.",
+  "verifiedAt": "2026-12-24T14:48:27.770Z",
+  "evidence": "Signed hosted verification https://github.com/srulyt/commentary/actions/runs/51473844367, successful live staging smoke https://github.com/srulyt/commentary/actions/runs/51479445702, and successful signed production deployment https://github.com/srulyt/commentary/actions/runs/51482674205. Production web and worker exact digest verified healthy, PostgreSQL writable and 15 previous public assets retained. CLI 0.8.0 npm provenance release and actual registry artifact verified. Unified SDK 0.1.0 installed from the public registry and matched the exact archive from https://github.com/srulyt/commentary/actions/runs/51581620119. Skills v0.10.2 verified against all six public release archives.",
   "packages": {
     "@commentary-dev/cli": "0.8.0",
     "@commentary-dev/review-sdk": "0.3.4",
     "@commentary-dev/forms-sdk": "0.1.0",
-    "commentary-skills": "0.10.1",
+    "commentary-skills": "0.10.2",
     "@commentary-dev/sdk": "0.1.0"
   },
   "unpublishedPackages": [
@@ -24,8 +24,8 @@
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
-    "ref": "v0.10.1",
-    "sourceSha": "b0cca31eea47ec3c13940eb82586f025cd5c4439",
-    "publishedAt": "2026-12-24T12:38:51Z"
+    "ref": "v0.10.2",
+    "sourceSha": "c2883979132df4da6a57011548bc22f880415a22",
+    "publishedAt": "2026-12-24T14:47:39Z"
   }
 }

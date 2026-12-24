@@ -95,7 +95,18 @@ Custom renderers submit:
 
 Final submissions are validated server-side against the current Form Contract before they become final. Validation failures return machine-readable diagnostics to the renderer and are saved as draft validation failures. Source UI and renderer metadata are marked untrusted in agent context; the structured values remain Form Contract data.
 
-Use `@commentary-dev/forms-sdk` or `https://cdn.commentary.dev/forms-sdk/latest/commentary-forms-sdk.js` for the bridge:
+In a bundled app, use `@commentary-dev/sdk/forms`. For plain HTML, set the parent origin and load the Forms bridge before submitting:
+
+```html
+<script>
+  window.__COMMENTARY_PARENT_ORIGIN__ = "https://commentary.dev";
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js"
+  integrity="sha384-OCMsfit9bDbHvvKe3s3Zv0s40MnB1c5yTRko5zqVxt4agDL4C6AM+m1OciTHIg+/"
+  crossorigin="anonymous"
+></script>
+```
 
 ```js
 await window.CommentaryForms.submitForm({
@@ -117,7 +128,7 @@ See [Commentary Forms](./commentary-forms.md).
 
 ## Review SDK
 
-Preview apps opt in by loading the Commentary Review SDK only in review or preview builds. The SDK is available as the npm package `@commentary-dev/review-sdk` and from the Commentary CDN at `https://cdn.commentary.dev/review-sdk/latest/commentary-review-sdk.js`.
+Load `@commentary-dev/sdk/live-preview` from `@commentary-dev/sdk@0.1.0` only in the review build. For static HTML, use the pinned browser script below.
 
 NPM-style usage:
 
@@ -128,7 +139,7 @@ if (import.meta.env.VITE_COMMENTARY_REVIEW === "true") {
   window.__COMMENTARY_COMMIT_SHA__ = import.meta.env.VITE_COMMIT_SHA;
   window.__COMMENTARY_BUILD_ID__ = import.meta.env.VITE_BUILD_ID;
 
-  await import("@commentary-dev/review-sdk");
+  await import("@commentary-dev/sdk/live-preview");
 }
 ```
 
@@ -141,7 +152,11 @@ Script-tag usage:
   window.__COMMENTARY_BUILD_ID__ = "preview-123";
   window.__COMMENTARY_COMMIT_SHA__ = "abcdef123456";
 </script>
-<script src="https://cdn.commentary.dev/review-sdk/latest/commentary-review-sdk.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js"
+  integrity="sha384-gNe6UIaZrbmnGfaeK6XfRd+rt7LO5yVRd8WsJh5jx0gpXP4/e7HJB+wC8HsBzGh4"
+  crossorigin="anonymous"
+></script>
 ```
 
 The SDK is framework-agnostic, but it is browser and DOM specific. It needs browser DOM APIs, routing events, and the supported embedded or standalone communication bridge. React, Next.js, Vue, Svelte, Angular, Astro, Vite, and plain HTML previews can use it when the reviewed page renders selectable DOM elements.

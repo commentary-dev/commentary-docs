@@ -160,7 +160,7 @@ Malformed git result files are returned as diagnostics instead of crashing sync.
 
 ## Custom Renderers
 
-Live Preview apps can render customer-owned form UI while Commentary keeps the Form Contract, validation, submissions, and agent-readable results authoritative. Custom renderers submit structured values through `@commentary-dev/forms-sdk` or the Commentary Forms SDK CDN inside an existing Live Preview Review iframe.
+Live Preview apps can render customer-owned form UI while Commentary keeps the Form Contract, validation, submissions, and agent-readable results authoritative. Custom renderers submit structured values through `@commentary-dev/sdk/forms` or the [pinned browser bridge](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js) inside an existing Live Preview Review iframe.
 
 The bridge is nonce-bound, origin-aware, iframe-window-aware, and size-limited. Commentary does not fetch renderer URLs server-side and does not execute customer JavaScript inside Commentary.
 

@@ -5,7 +5,7 @@ slug: workflows/review-a-live-preview
 section: workflows
 contentType: workflow
 published: true
-updated: 2026-12-13
+updated: 2026-12-24
 appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 5
 ---
@@ -29,7 +29,7 @@ Private LAN addresses are rejected by default. Do not disable production securit
 
 ## Enable element comments in your preview build
 
-Install the published `@commentary-dev/review-sdk` package or load the supported CDN script only in preview/review builds. Set Commentary's parent origin and optional build metadata before loading the SDK:
+Install `@commentary-dev/sdk@0.1.0` for a bundled preview or use the [pinned script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js) in static HTML. See [the browser setup](../build/live-preview-sdk.md#plain-html) for the checksum and loading order. Set Commentary's parent origin and optional build metadata before loading the SDK:
 
 ```ts
 if (import.meta.env.VITE_COMMENTARY_REVIEW === "true") {
@@ -37,7 +37,7 @@ if (import.meta.env.VITE_COMMENTARY_REVIEW === "true") {
   window.__COMMENTARY_PARENT_ORIGINS__ = ["https://commentary.dev"];
   window.__COMMENTARY_COMMIT_SHA__ = import.meta.env.VITE_COMMIT_SHA;
   window.__COMMENTARY_BUILD_ID__ = import.meta.env.VITE_BUILD_ID;
-  await import("@commentary-dev/review-sdk");
+  await import("@commentary-dev/sdk/live-preview");
 }
 ```
 

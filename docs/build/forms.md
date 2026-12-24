@@ -23,7 +23,7 @@ The server is authoritative for final validation. Client-side validation improve
 
 - **Native renderer:** use Markdown/MDX form blocks or standalone contracts for Commentary's built-in renderer.
 - **Static HTML binding:** mark supported fields with `data-commentary-field`; sanitized controls use the parent-frame bridge. Form actions and inline handlers are not trusted.
-- **Custom renderer:** run inside an existing Live Preview Review and use `@commentary-dev/sdk/forms` or the Forms SDK CDN. The nonce-bound, origin-aware bridge submits values to Commentary, which validates the current contract.
+- **Custom renderer:** run inside an existing Live Preview Review and use `@commentary-dev/sdk/forms` or the [pinned Forms script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js). The nonce-bound, origin-aware bridge submits values to Commentary, which validates the current contract.
 
 Install the Commentary SDK in the preview app. Load the Forms bridge inside the renderer before submitting values.
 
@@ -31,10 +31,30 @@ Install the Commentary SDK in the preview app. Load the Forms bridge inside the 
 npm install @commentary-dev/sdk@0.1.0
 ```
 
-Custom renderer example:
+For a bundled renderer, initialize the bridge with `await import("@commentary-dev/sdk/forms")`.
+
+### Plain HTML
+
+For a custom renderer without a bundler, load the [Forms script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js) before running the submit handler. Set the parent origin to the exact site hosting your review.
+
+```html
+<script>
+  window.__COMMENTARY_PARENT_ORIGIN__ = "https://commentary.dev";
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/forms/index.js"
+  integrity="sha384-OCMsfit9bDbHvvKe3s3Zv0s40MnB1c5yTRko5zqVxt4agDL4C6AM+m1OciTHIg+/"
+  crossorigin="anonymous"
+></script>
+```
+
+Each URL is pinned to the npm release. When upgrading, update the version and checksum together. If the page enforces a script policy, allow the exact asset URL or serve the same bytes from your own origin.
+
+### Submit values
+
+After the bridge loads, submit from your form handler:
 
 ```js
-await import("@commentary-dev/sdk/forms");
 await window.CommentaryForms.submitForm({
   formId: "customer-intake",
   formVersionHash: "fnv1a32:...",

@@ -142,7 +142,7 @@ The deployment must support the channel before it is offered. Only enabled chann
 
 ### Why does my preview show SDK not detected?
 
-The reviewed app must load the Commentary Review SDK in the preview page. Add `@commentary-dev/review-sdk` or the CDN script only in review or preview builds, then reload the review.
+In the preview build, set the authorized parent origin before importing `@commentary-dev/sdk/live-preview` or loading the [pinned browser script](https://cdn.jsdelivr.net/npm/@commentary-dev/sdk@0.1.0/dist/live-preview/index.js). Check that the script loaded once and that its integrity digest matches the version. Reload the review.
 
 ### Why is my preview blocked in the frame?
 

@@ -116,3 +116,21 @@ test("DOCS-002 every released MCP tool has its canonical public reference and in
     assert.ok(files.has(route + ".md"), "Missing Markdown reference: " + route);
   }
 });
+
+test("DOCS-002 pinned SDK browser scripts match the declared npm release in every plain HTML recipe", async () => {
+  const name = "@commentary-dev/sdk";
+  const version = baseline.packages[name];
+  for (const [slug, bridge] of [["build/live-preview-sdk", "live-preview"], ["build/forms", "forms"]]) {
+    const page = manifest.files.find(file => file.publicPath === "/docs/" + slug + ".md");
+    assert.ok(page, slug);
+    const text = await fs.readFile(path.join(root, "dist", page.path), "utf8");
+    const snippet = text.split("```html").slice(1).map(block => block.split("```")[0]).find(block => block.includes("cdn.jsdelivr.net/npm/"));
+    assert.ok(snippet, slug);
+    const asset = "https://cdn.jsdelivr.net/npm/" + name + "@" + version + "/dist/" + bridge + "/index.js";
+    assert.equal(snippet.split(asset).length, 2, slug);
+    const setup = snippet.indexOf("window.__COMMENTARY_PARENT_ORIGIN__");
+    assert.ok(setup >= 0 && snippet.indexOf(asset) > setup, slug);
+    assert.match(snippet, /integrity="sha384-[a-zA-Z0-9+/]{64}"\s+crossorigin="anonymous"/u);
+    assert.doesNotMatch(text, /(?:review|forms)-sdk\/latest\//u);
+  }
+});
