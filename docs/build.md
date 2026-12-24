@@ -5,8 +5,8 @@ slug: build
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 1
 ---
 
@@ -21,6 +21,7 @@ Use the transport that matches your environment. The CLI sends local file conten
 - [Decision, Knowledge, and Conversations integration](build/decision-knowledge.md)
 - [Reliable agent communication](build/agent-communication.md)
 - [Author guided Reviews](build/guided-reviews.md)
+- [Publish an isolated Review component](build/review-components.md)
 - [Run Review conversations and a dedicated responder](build/review-conversations.md)
 - [Automate exact Review workflows](build/review-api-workflows.md)
 - [Review SDK for live previews](build/live-preview-sdk.md)

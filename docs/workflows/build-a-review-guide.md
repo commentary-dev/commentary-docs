@@ -5,8 +5,8 @@ slug: workflows/build-a-review-guide
 section: workflows
 contentType: tutorial
 published: true
-updated: 2026-12-13
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 3
 ---
 
@@ -22,7 +22,7 @@ For your own Guide, start with a saved Review that you can manage. From a native
 
 ## 2. Write the overview and sections
 
-In **Guide**, choose **Create guide** or **Edit guide**. Explain what changed, what reviewers should decide, and which evidence they should inspect. Use one page for a short brief. For this example, add three sections named **Requester status**, **Approval boundary**, and **Denied requests**. Lead each with the question the reviewer should answer, then cite the exact Source review passage or supporting item.
+In **Guide**, select **Edit**, then choose **Create guide** or **Edit guide**. Explain what changed, what reviewers should decide, and which evidence they should inspect. Use one page for a short brief. For this example, add three sections named **Requester status**, **Approval boundary**, and **Denied requests**. Lead each with the relevant proposal or claim, then cite the exact Source review passage or supporting item. Keep questions for genuine open issues.
 
 Put reusable criteria and the full set of supporting claims in **Expectations & evidence**. Surface the relevant ones in the narrative. If a restricted repository cannot be connected, choose **Open review → Guide with excerpts**. Paste only the material you can share, add the optional **GitHub source permalink** and select **Create private guide**. Commentary stores the excerpts you submit. Reviewers use their own GitHub access when opening the original source.
 
@@ -30,11 +30,11 @@ Put reusable criteria and the full set of supporting claims in **Expectations & 
 
 In **Edit guide source**, use [authored Guide Markdown](../build/guided-reviews.md) to define a Product path through **Requester status** and **Denied requests**, and a Security path through **Approval boundary** and **Denied requests**. Keep shared section IDs stable and save the Guide. Reviewers can switch paths or browse the overview. A path changes the reading order.
 
-Use **Request review** to ask the appropriate person for feedback or approval. Include what you need, point to the relevant material or path when offered, and confirm the Review version. A whole-Guide request opens the overview. A section request opens the addressed passage on the requested version.
+In Edit mode, use **Request review** to ask the appropriate person for feedback or approval. Include what you need, point to the relevant material or path when offered, and confirm the Review version. A whole-Guide request opens the overview. A section request opens the addressed passage on the requested version.
 
 ## 4. Walk it as a reviewer
 
-Open the request from Inbox. Read the section, follow its citation into Source review, and return to the Guide. If you began a response before inspecting the source, verify it is still there on return. Use **Conversations** to discuss a Guide passage or a linked criterion. Put feedback on the native source when it belongs to a specific line or block. Respond from the offered request when you’re ready.
+Open the request from Inbox. In Review mode, read the section, follow its citation into Source review, and return to the Guide. If you began a response before inspecting the source, verify it is still there on return. Use **Conversations** to discuss a Guide passage or a linked criterion. Put feedback on the native source when it belongs to a specific line or block. Respond from the offered request when you’re ready.
 
 If reviewers can open the Guide but a citation is unavailable, have the source owner grant access or correct the citation to the intended exact material. A Guide’s visibility does not grant repository access. If the material was revised, send a response request for the updated scope.
 

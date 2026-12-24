@@ -5,8 +5,8 @@ slug: build/guided-reviews
 section: build
 contentType: guide
 published: true
-updated: 2026-12-13
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 Put the story in one Review’s `purposeMarkdown` and pin the material by resource,
@@ -42,10 +42,10 @@ on its own line in a named section. Use the exact requirement revision returned
 for the Review. You can first create the Review and its expectations, then
 publish its authored guide once those identifiers are available. Keep section
 IDs stable. Use Markdown for the narrative and Mermaid where a diagram helps.
-The product owns reading navigation, source inspection, feedback and Decisions.
+The Guide is a presentation of the proposal, with authored narrative, plan, options and recorded evidence. The review reader follows a path through shared sections. Enter Edit to prepare or correct the presentation. A reviewer acts in the linked Decision, Tracker, source reader, Form or native response task.
 
 Expectations & evidence is the complete review record. Write expectations and
-review questions there, attach supported claims and evidence, and disclose what
+open questions there, attach supported claims and evidence, and disclose what
 was observed, reported or remains unresolved. A guide may surface a subset.
 Use a published Review Profile version when it captures a stakeholder’s review
 criteria. A Profile or reading path does not change anyone’s access.
@@ -56,5 +56,9 @@ file or document. Request formal feedback or an exact human Decision through the
 Review’s response request, optionally directing the recipient to a reading path.
 Keep the returned revision, source digest, and response scope. Reconcile missing
 or revoked sources with the author and preserve the original references.
+
+Use an [isolated interactive component](review-components.md) when an authored visualization adds meaningful clarity. Keep its written summary available at all times.
+
+For a proposal that will be delivered later, publish the stable intent, plan steps and acceptance criteria, retain the selected planning baseline, and link execution to a Tracker when useful. [Verify delivery against that plan](../workflows/verify-a-delivery.md) with attributed evidence and a scoped native response.
 
 For a complete authoring and reviewer walkthrough, see [Build a Review Guide](../workflows/build-a-review-guide.md). See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).

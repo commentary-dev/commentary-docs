@@ -1,27 +1,30 @@
 {
   "schemaVersion": 1,
-  "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
-  "appImageDigest": "sha256:389f425ea156c0d8482961703acbd80d1ce29e843d46cf3ab1349764f2dfcf89",
-  "verifiedAt": "2026-12-20T15:09:21.081Z",
-  "evidence": "Successful signed production deployment https://github.com/srulyt/commentary/actions/runs/50639490259. Exact deployed source and signed image digest independently verified, production PostgreSQL writable and 15 previous assets retained. Public OpenAPI matched the deployed source. CLI 0.7.0 npm registry and Skills v0.9.0 release verified.",
+  "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
+  "appImageDigest": "sha256:9055b5dd2cbc7dfb0c9030cdba1f503aa55ca2c99ffa2ad47fa1e1d159739e99",
+  "verifiedAt": "2026-12-24T03:37:43.0124463+02:00",
+  "evidence": "Signed hosted verification https://github.com/srulyt/commentary/actions/runs/51473844367, successful live staging smoke https://github.com/srulyt/commentary/actions/runs/51479445702, and successful signed production deployment https://github.com/srulyt/commentary/actions/runs/51482674205. Production web and worker exact digest verified healthy, PostgreSQL writable and 15 previous public assets retained. CLI 0.8.0 npm provenance release and actual registry artifact verified; Skills v0.10.0 six release ZIPs and checksums verified. Three new SDKs are pending first npm publication authorization.",
   "packages": {
-    "@commentary-dev/cli": "0.7.0",
+    "@commentary-dev/cli": "0.8.0",
     "@commentary-dev/review-sdk": "0.3.4",
     "@commentary-dev/forms-sdk": "0.1.0",
-    "commentary-skills": "0.9.0"
+    "commentary-skills": "0.10.0"
   },
   "unpublishedPackages": [
     "@commentary-dev/agent-sdk",
-    "@commentary-dev/tracker-sdk"
+    "@commentary-dev/tracker-sdk",
+    "@commentary-dev/review-component-sdk"
   ],
   "contracts": {
-    "docs/api/openapi.json": "7fb2ec3750328c48009c729f68ed4981b63fc4335187d530041d2b440523bd2e",
-    "docs/api/mcp-tools.md": "ba0feffbaa8b3e9c0eec0fc626725dc1cc1a26399e1aaf41ccbdcb9b119e81d4"
+    "docs/api/openapi.json": "29d0a889f146b39cc397d8e37b493c0826452f8accf104a4ca6e48cc1031d649",
+    "docs/api/openapi.yaml": "34c22b16b69a7d8060ed9aad46142c32dabce2e9620b5a8aa17886caf22ec9de",
+    "docs/api/mcp-tools.md": "09ed4c83deb2a2d598776c37c7d5c1dad23190cd9fe1c6708d3c14e7f36d1b64",
+    "docs/api/projects-agent-v1.json": "8c379ee79c07ca200dcfd6a8dbbc4bd2cb06001540d6aa30a39703cafd392878"
   },
   "skillsSource": {
     "repository": "commentary-dev/commentary-skills",
-    "ref": "v0.9.0",
-    "sourceSha": "25a219fbb944c9e7c54c5622aedb19e8dcf08953",
-    "publishedAt": "2026-12-20T15:10:33Z"
+    "ref": "v0.10.0",
+    "sourceSha": "40f67c5cfad5ec4ea442fb1345671bec1507dcf2",
+    "publishedAt": "2026-12-24T01:38:12Z"
   }
 }

@@ -6,27 +6,26 @@ slug: use/review-guides
 section: use
 contentType: guide
 published: true
-updated: 2026-12-13
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
-Open a Review and choose **Prepare review** from **Review actions**. If the work is already prepared, choose **Open review guide**. A prepared Review opens the Guide, Expectations & evidence, and Source review together. Reviewers can move among them while staying in the same Review.
+Open a Review to read the proposal, preparer, exact version and requested response. A short review may contain a description and source material. A longer Review offers reading paths that use shared sections and Profile guidance.
 
-A Guide tells reviewers what to look at and why. A [Review Profile](../workflows/set-up-a-review-profile.md) provides reusable expectations. You can bring both into the same Review. Follow [Build a Review Guide](../workflows/build-a-review-guide.md) for a complete example, or [walk through a Review](../workflows/review-and-decide.md) as a reviewer.
+The Guide is a presentation of the work. Its optional structured content explains the intent, options considered, plan, criteria and current evidence. When options have shared assessment criteria, the comparison shows them in a single table with the approach, trade-offs, attributed judgments and evidence aligned under the corresponding option. Simple options can use a list. A missing assessment stays visible and a disagreement retains the original authors' judgments.
 
-## Read the Guide and inspect the source
+Execution status comes from linked Tracker records. Follow their links to update execution. Delivery verification retains the original planning baseline, evidence and criteria, including meaningful changes. Agreement, independent observations and human acceptance have separate recorded meanings.
 
-1. Choose the reading path that fits the work you are doing. Switch paths from the Guide whenever you need a different perspective.
-2. Follow the sections in order or use the contents to jump to a specific section. A guide may include Markdown, diagrams, excerpts, and links to exact material.
-3. Open a source excerpt to see the complete file and its review tools. Use the guide return link to resume the section you came from.
-4. Open **Expectations & evidence** for the Review’s complete set of questions, expectations, claims, and supporting evidence. The Guide can highlight selected entries.
+[Verify a delivery against its plan](../workflows/verify-a-delivery.md) for an example of reading these results and following up on missing evidence.
 
-## Discuss and decide
+Use the conversation-plus action beside a section, step, evidence item or option to attach its exact context to a conversation. Discuss a concern, request further evidence or ask the author or their agent to investigate. Open the linked Decision to make a formal choice, the native source reader to comment on the artifact, the Form to submit structured answers, or the native response and assessment destinations to act on an exact request. The Guide stays focused on reading and presentation.
 
-Open **Conversations** to start or resume a shared thread. Use the context action on a section, selected text, record entry, or source range to attach an exact citation. Keep comments anchored in Source review when the feedback belongs on the source itself.
+Review mode is the default. Edit mode lets authorized authors prepare and correct content and publish its exact version. Review Profiles remain routed editors. Markdown capabilities are available immediately. Native execution, evaluation and deliberation have their own destinations.
 
-A conversation can propose an update to Expectations & evidence. An eligible editor checks and applies it from the thread. For an explicit decision or formal feedback, send a response request from the Review. The recipient can use the relevant reading path, inspect the material, and respond at the requested version.
+When an authored interactive component helps explain the work, its written summary remains available. Open interactive view loads the exact isolated publication under the existing bounded bridge. Close it to continue reading.
 
-For a workspace case, select the relevant Guide section or source material and choose **Review actions → Draft a decision**. Review the suggested question and context, then save or open the case. **Cancel** returns to the same Review location without creating a case. To bring together multiple questions, recommendations, and linked outcomes, follow [Plan a rollout from a Review Guide](planning-with-decisions.md).
+## Follow a reading path
 
-For guide syntax, exact material links, and the responder, see [Build guided Reviews](/docs/build/guided-reviews) and [Review conversations](/docs/build/review-conversations).
+Choose the path relevant to your perspective, or use the full guide. Follow the sections in order and open cited material for its exact source. Use the return link to resume the same place. A [Review Profile](../workflows/set-up-a-review-profile.md) provides reusable expectations and never grants source access.
+
+If a conversation proposes an update, an authorized editor can review and apply it. Responses are recorded against the exact requested version. See [Build a Review Guide](../workflows/build-a-review-guide.md) and [Review conversations](/docs/build/review-conversations).

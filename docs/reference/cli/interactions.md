@@ -5,8 +5,8 @@ slug: reference/cli/interactions
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
-updated: 2026-12-20
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+updated: 2026-12-24
 ---
 
 Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.
@@ -25,6 +25,7 @@ Options:
 
 Commands:
   pass                                          Author and read guided Decision passes.
+  agreement [options] <reviewId>                Create a native Decision draft for one exact plan and its expectations.
   case                                          Read and contribute to workspace Decision cases.
   get [options] <interaction-id> <decision-id>  Get one privacy-safe immutable Decision receipt.
   wait [options] <interaction-id>               Poll until a Decision receipt is available or the timeout expires.
@@ -33,9 +34,25 @@ Commands:
 HTTP v1 Interaction receipts are read-only: agents cannot approve, reject, choose, answer, or otherwise write receipts. Use decision case for workspace proposals and contributions.
 
 Examples:
+  commentary decision agreement review_123 --revision version_1 --idempotency-key agree-1 --json
   commentary decision get ixn_123 ixd_123 --json
   commentary decision wait ixn_123 --timeout 300 --json
   commentary decision wait ixn_123 --after ixd_previous --timeout 300 --json
+```
+
+### `commentary decision agreement --help`
+
+```text
+Usage: commentary decision agreement [options] <reviewId>
+
+Create a native Decision draft for one exact plan and its expectations.
+
+Options:
+  --correlation-id <id>    Request correlation id.
+  --idempotency-key <key>  Reuse for an identical retry.
+  --revision <id>          Exact Review publication.
+  --open                   Open the Decision immediately.
+  -h, --help               display help for command
 ```
 
 ### `commentary decision case --help`
@@ -53,7 +70,9 @@ Commands:
                                      questions.
   get [options] <case-id>            Read an authorized case and its current
                                      proposal.
-  create [options]                   Create a Decision draft from exact terms.
+  create [options]                   Create a Decision draft from exact terms,
+                                     including origin and ordered comparison
+                                     alternatives.
   import [options]                   Import or update a register of Decision
                                      drafts.
   open [options] <case-id>           Open a draft and send its requests.
@@ -107,7 +126,8 @@ Options:
 ```text
 Usage: commentary decision case create [options]
 
-Create a Decision draft from exact terms.
+Create a Decision draft from exact terms, including origin and ordered
+comparison alternatives.
 
 Options:
   --correlation-id <id>    Request correlation id.

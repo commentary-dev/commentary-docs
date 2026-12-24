@@ -11,11 +11,11 @@ package identity and executable hash.
 
 The checked-in snapshot is pinned to:
 
-- Package: `@commentary-dev/cli@0.7.0`
-- App baseline: `94e51feebfd018a10906b904c0c3ed190c18e9a7`
-- npm tarball SHA-256: `e8c203ce7087cce5bbb70f835cd768419f487dd2ba91cf4da5a22bf903a036d1`
-- Packaged `dist/index.js` SHA-256: `93711c65e1422027ef6f325ef917d83832d8f019f0c6c209718c870f179242d5`
-- Capture date: `2026-12-20`
+- Package: `@commentary-dev/cli@0.8.0`
+- App baseline: `17463bd5326b46af7b6c83c2b76f99fb6f406300`
+- npm tarball SHA-256: `aa9b03816acbd7c4291c97b65d96befc0c2db9a8ad66da8a685252a51b71b274`
+- Packaged `dist/index.js` SHA-256: `75753c5f502fd4dbddbc0c48b833f65415d64c39856f10d76c0beb775a237179`
+- Capture date: `2026-12-24`
 
 The published package covers guided Reviews, Expectations & evidence, the dedicated Review responder, scoped Conversations, Decision cases, and Knowledge. Its executable and recursive help are captured from the exact registry tarball.
 
@@ -23,8 +23,8 @@ From the commentary repository root, retrieve and unpack the exact package:
 
 ```powershell
 New-Item -ItemType Directory -Force .data\cli-release-audit | Out-Null
-npm pack @commentary-dev/cli@0.7.0 --pack-destination .data\cli-release-audit
-tar -xzf .data\cli-release-audit\commentary-dev-cli-0.7.0.tgz -C .data\cli-release-audit
+npm pack @commentary-dev/cli@0.8.0 --pack-destination .data\cli-release-audit
+tar -xzf .data\cli-release-audit\commentary-dev-cli-0.8.0.tgz -C .data\cli-release-audit
 npm install --prefix .data\cli-release-audit\package --omit=dev --ignore-scripts --no-audit --no-fund
 ```
 
@@ -35,7 +35,7 @@ root that contains `release-content.json` and `migration-ledger.csv`:
 Push-Location C:\code\commentary-docs
 node docs\scripts\capture-cli-help.mjs `
   --package-dir C:\code\commentary\.data\cli-release-audit\package `
-  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.7.0.tgz
+  --tarball C:\code\commentary\.data\cli-release-audit\commentary-dev-cli-0.8.0.tgz
 Pop-Location
 ```
 

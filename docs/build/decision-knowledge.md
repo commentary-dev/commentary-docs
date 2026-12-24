@@ -5,8 +5,8 @@ slug: build/decision-knowledge
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 Use a registered Agent connection in the workspace that owns the case or reference. Configure a scoped credential in [Developer access](developer-access.md). Discover MCP tools with the current credential before choosing this transport. Workspace, case, and linked source authorization apply throughout. Use [agent communication](agent-communication.md) to discover ordinary unmentioned case messages and wait for clarification or a resulting Decision.
@@ -50,6 +50,6 @@ Presence reporting uses `commentary.agents.presence`. Start with a stable runtim
 
 ## Choose the released client
 
-Use the published [CLI 0.7.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
+Use the published [CLI 0.8.0](cli.md#work-with-conversations-decisions-and-knowledge) for `conversation`, `decision case`, and `knowledge` workflows. The dedicated Review responder still serves assigned Review threads. Use HTTP or MCP to report listener presence for a custom runtime. For Interaction receipts, use the separate `decision get` and `decision wait` commands.
 
-The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.9.0/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.
+The released [Workspace Discovery skill](skills/commentary-workspace.md) includes a [workflow reference for Decisions, Knowledge, and scoped Conversations](https://github.com/commentary-dev/commentary-skills/blob/v0.10.0/skills/commentary-workspace/references/workspace-conversations.md). Install it on its own or use the Inbox, Review, Projects, or Engineering Review bundle. Match the exact source and active grant before replying or proposing a change.

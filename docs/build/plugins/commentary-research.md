@@ -5,8 +5,8 @@ slug: build/plugins/commentary-research
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 Use the Research plugin to connect a product question to a credible study plan and disciplined study participation. It pairs research-design practice with technical guidance for working inside an existing Commentary Research Study.
@@ -37,7 +37,7 @@ Use the Research plugin to plan a study of whether first-time users can find the
 
 ## Included skills
 
-The [published v0.9.0 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.9.0/catalog/plugins.yaml) contains 2 skills in this bundle (plugin version 0.1.3). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
+The [published v0.10.0 catalog](https://github.com/commentary-dev/commentary-skills/blob/v0.10.0/catalog/plugins.yaml) contains 3 skills in this bundle (plugin version 0.2.0). Technical skills operate Commentary; practice skills improve the quality of the work. Each linked page has its own invocation, workflow, and limits.
 
 | Skill | What it contributes |
 | --- | --- |
@@ -70,15 +70,16 @@ copilot plugin marketplace add commentary-dev/commentary-skills
 copilot plugin install commentary-research@commentary-skills
 ```
 
-These marketplace commands use the repository's current default branch, which can be newer than the v0.9.0 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.9.0 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.9.0/commentary-research-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
+These marketplace commands use the repository's current default branch, which can be newer than the v0.10.0 contents described here. For the documented release, use the pinned individual-skill commands below or the [v0.10.0 plugin ZIP](https://github.com/commentary-dev/commentary-skills/releases/download/v0.10.0/commentary-research-cowork.zip) in Microsoft Copilot Cowork. See [installation choices](../plugins.md#choose-an-installation-method) for setup and version details.
 
 ### Other agents: install the skills with npx
 
-Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.9.0:
+Use Node.js 22.20 or newer and run a command for each skill you want. The installer lets you choose your supported agent and installation scope; it downloads the complete skill folder without a manual clone. These commands are pinned to v0.10.0:
 
 ```bash
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/commentary-research-workflow
-npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.9.0/skills/design-product-research
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.10.0/skills/commentary-research-workflow
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.10.0/skills/design-product-research
+npx skills add https://github.com/commentary-dev/commentary-skills/tree/v0.10.0/skills/commentary-communication
 ```
 
 This installs standalone skills, not the native plugin wrapper or MCP configuration. Connect [MCP](../mcp.md) or install and authenticate the [CLI](../cli.md) when the selected workflow requires it. See [all installation methods](../plugins.md#choose-an-installation-method), including GitHub CLI and Microsoft Copilot Cowork.

@@ -5,8 +5,8 @@ slug: build/developer-access
 section: build
 contentType: guide
 published: true
-updated: 2026-12-10
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 3
 ---
 
@@ -31,9 +31,9 @@ Example target forms include `github:owner/repo`, `github:owner/repo:pull:123`, 
 
 ## Approve access for a client
 
-OAuth and device sign-in let you expand permission groups, select them as a group, or choose individual permissions. **Select all** requests the ordinary login permissions available to that client. Specialist creation stays a separate, explicit choice.
+OAuth and device sign-in offer broad or scoped consent. For eligible clients, full access includes current and future ordinary permissions, eligible workspaces, and owned agents. Scoped access lets you select permission groups or individual permissions and choose workspaces and registered agents. Specialist creation remains an explicit separate choice.
 
-Register workspace agents before authorizing a shared connection. Choose **Share this connection with named agents** to select the identities available on that login and set narrower access. Revoke one binding in **Settings → Connections** on the agent’s profile or revoke the entire connection from Developer access.
+An authorized connection can make permission requests later if that option is enabled. Full-catalog access already includes future ordinary permissions. Revoke one binding in **Settings → Connections** on the agent’s profile or revoke the entire connection from Developer access.
 
 ## Use and revoke safely
 

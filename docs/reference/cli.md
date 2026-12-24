@@ -1,17 +1,17 @@
 ---
 title: "Commentary CLI reference"
-description: "Complete recursive command and option reference captured from the published Commentary CLI 0.7.0 binary."
+description: "Complete recursive command and option reference captured from the published Commentary CLI 0.8.0 binary."
 slug: reference/cli
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
-updated: 2026-12-20
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+updated: 2026-12-24
 ---
 
-This command reference is captured from the published `@commentary-dev/cli@0.7.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
+This command reference is captured from the published `@commentary-dev/cli@0.8.0` package. It records the executable’s own `--help` output, including command descriptions, options, required arguments, aliases, and nested command lists. The capture uses read-only help invocations; no authenticated or write command runs.
 
-The npm tarball SHA-256 is `e8c203ce7087cce5bbb70f835cd768419f487dd2ba91cf4da5a22bf903a036d1`; the packaged executable SHA-256 is `93711c65e1422027ef6f325ef917d83832d8f019f0c6c209718c870f179242d5`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
+The npm tarball SHA-256 is `aa9b03816acbd7c4291c97b65d96befc0c2db9a8ad66da8a685252a51b71b274`; the packaged executable SHA-256 is `75753c5f502fd4dbddbc0c48b833f65415d64c39856f10d76c0beb775a237179`. The generator verifies both receipts when `--tarball` is supplied and always verifies the executable hash before running it.
 
 Family pages preserve the recursive help snapshots for every command family and subcommand. For task-oriented installation and examples, see [CLI setup and workflows](/docs/build/cli) and [Draft Review CLI workflow](/docs/build/cli-draft-reviews).
 

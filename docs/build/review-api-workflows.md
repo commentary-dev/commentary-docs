@@ -6,8 +6,8 @@ slug: build/review-api-workflows
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 Select the explicitly granted workspace. Discover available operations through
@@ -31,6 +31,30 @@ Send the exact target set and any updated guide or expectations. Keep the
 returned `revisionId`, `manifestSha256`, strong ETag, and expectations reference.
 Reuse the idempotency key only for an identical write. Refetch and reconcile
 before changing a stale write. Preserve historical links.
+
+## Prepare and verify a planning Review
+
+For an initial Review without saved target material, `createReview` accepts a
+title, workspace ID and `planningNarrative`. The returned private Draft gives
+you its exact source target. Publish intent and plan using `reviseReview` with
+the current ETag, exact target set, and a fresh idempotency key. For example,
+include stable step IDs with a title and description in `plan.steps` and
+retain those IDs when a later publication revises the steps.
+
+Publish options, shared comparison dimensions, and attributed evaluations via
+`publishReviewComparison`. An evaluation names the exact alternative and
+dimension pins and includes a conclusion, rationale, and any exact evidence.
+Read these published contributions through `getReviewComparison`; retain each
+author and version. Explain the options and recorded evaluations together in
+the Guide. If a formal choice is required, open a linked Decision and retain
+its actual receipt.
+
+When publishing delivered work, include the prior planning publication in
+`deliveryBaselineRevisionId`. The coverage query in `getReview` can select the
+baseline and Profile version and page through the authorized results. Read
+the complete record before claiming whole-delivery coverage. Keep original and
+delivered requirement pins, source digests, supplied claims, independent
+findings, and eligible human acceptance separate. See [verify a delivery](../workflows/verify-a-delivery.md).
 
 ## Inspect and discuss
 

@@ -5,20 +5,20 @@ slug: use/planning-with-decisions
 section: use
 contentType: tutorial
 published: true
-updated: 2026-12-13
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 14
 ---
 
-Your team is launching scheduled reports. It needs to settle when the first reports run, what happens when a delivery fails, and how support will know a report has been delayed. The rollout Guide describes the choices. The delivery spec and support playbook should reflect the outcomes.
+Your team is launching scheduled reports. It needs to settle when the first reports run, what happens when a delivery fails, and how support will know a report has been delayed. The rollout Guide presents the proposal, recommended approach, alternatives considered and evidence. Formal choices take place in the linked Decisions. The delivery spec and support playbook should reflect the outcomes.
 
 New to these controls? [Build a Review Guide](../workflows/build-a-review-guide.md) and [make a workspace Decision](../workflows/make-a-workspace-decision.md) first.
 
-## 1. Write the Guide around the open questions
+## 1. Write the proposal and explain the choices
 
-Use an existing Project to bring together the rollout Review, delivery spec and support playbook. In the Review Guide, give each group of questions an identifiable section. Under **Delivery and recovery**, record the existing behavior, why the launch will change it, and which sections in the spec and playbook will need updates.
+Use an existing Project to bring together the rollout Review, delivery spec and support playbook. In the Review Guide, give each part of the proposal an identifiable section. Under **Delivery and recovery**, record the existing behavior, why the launch will change it, and which sections in the spec and playbook will need updates. Show the recommended approach, its trade-offs and any supporting observations.
 
-Separate questions when they have different owners, evidence or approval requirements. For example, run reports at 08:00 in the recipient’s time zone, retry failed deliveries twice, and show a delayed status after the final retry. Each question has an outcome a reviewer can verify in the final materials.
+Identify distinct choices when they have different owners, evidence or approval requirements. For example, run reports at 08:00 in the recipient’s time zone, retry failed deliveries twice, and show a delayed status after the final retry. Each choice has an outcome a reviewer can verify in the final materials.
 
 ## 2. Draft the Decisions from their passages
 

@@ -5,8 +5,8 @@ slug: reference/cli/packages
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
-updated: 2026-12-20
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+updated: 2026-12-24
 ---
 
 Released command help for validating and publishing static walkthrough packages.
@@ -35,9 +35,9 @@ Commands:
   activity [options] <packageId>
   feedback [options] <packageId>
   upload
+  renderers                                    Manage isolated renderer publications.
   files
   indexing
-  renderers
   impact [options] <package-id>                comparePackageRevisions; scopes: commentary.review_packages.read.
   help [command]                               display help for command
 ```
@@ -219,10 +219,13 @@ Options:
 ```text
 Usage: commentary package renderers [options] [command]
 
+Manage isolated renderer publications.
+
 Options:
   -h, --help                     display help for command
 
 Commands:
+  upload [options] <directory>
   list [options] <package-id>    listPackageRenderers; scopes:
                                  commentary.review_packages.read.
   manage [options] <package-id>  managePackageRendererPublication; scopes:
@@ -255,6 +258,18 @@ Options:
   --file <path>          JSON/core YAML request object.
   --stdin                Read the request object from standard input.
   -h, --help             display help for command
+```
+
+#### `commentary package renderers upload --help`
+
+```text
+Usage: commentary package renderers upload [options] <directory>
+
+Options:
+  --package <id>           Bind the upload to an existing package.
+  --idempotency-key <key>  Stable retry key for this exact bundle.
+  --dry-run                Validate and hash without transferring.
+  -h, --help               display help for command
 ```
 
 ### `commentary package revisions --help`

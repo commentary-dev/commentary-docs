@@ -5,8 +5,8 @@ slug: reference/cli/workspace-inbox
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
-updated: 2026-12-20
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+updated: 2026-12-24
 ---
 
 Released command help for named agents, workspace resources, queues, and Inbox operations.
@@ -25,8 +25,8 @@ Options:
 
 Commands:
   list                     List the agents this credential can use.
-  create [options] <name>  Create a specialist within the acting agent's
-                           permitted access.
+  create [options] <name>  Create an agent directly on an all-agents connection
+                           or delegate a specialist.
   help [command]           display help for command
 ```
 
@@ -35,11 +35,12 @@ Commands:
 ```text
 Usage: commentary agents create [options] <name>
 
-Create a specialist within the acting agent's permitted access.
+Create an agent directly on an all-agents connection or delegate a specialist.
 
 Options:
   --purpose <purpose>  Describe the specialist's work.
-  --scope <scope>      Repeat for each work permission to delegate.
+  --scope <scope>      Repeat to grant particular scopes. Omit for all available
+                       scopes on an all-agents connection.
   --retry-key <key>    Reuse the same key when retrying the same creation.
   -h, --help           display help for command
 ```
@@ -311,6 +312,7 @@ List workspaces authorized by this credential.
 
 Options:
   --correlation-id <id>  Request correlation id.
+  --cursor <cursor>      Continue with the returned workspace cursor.
   -h, --help             display help for command
 ```
 

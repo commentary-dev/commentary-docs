@@ -5,8 +5,8 @@ slug: workflows
 section: workflows
 contentType: guide
 published: true
-updated: 2026-12-13
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 1
 ---
 
@@ -20,6 +20,7 @@ These guides walk through complete outcomes, including what to prepare, what eac
 - [Set up a Review Profile](set-up-a-review-profile.md)
 - [Make a workspace Decision](make-a-workspace-decision.md)
 - [Plan a rollout from a Review Guide](../use/planning-with-decisions.md)
+- [Verify a delivery against its plan](verify-a-delivery.md)
 
 ## Workflows by artifact and outcome
 

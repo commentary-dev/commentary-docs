@@ -5,8 +5,8 @@ slug: reference/cli/review-sessions-evidence
 section: reference
 contentType: reference
 published: true
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
-updated: 2026-12-20
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+updated: 2026-12-24
 ---
 
 Released command help for Reviews, reading paths, conversations, profiles, assessments, and evidence.
@@ -25,17 +25,26 @@ Options:
   -h, --help                    display help for command
 
 Commands:
+  comparison
+  tracking
   capabilities [options]        getAssuranceCapabilities; Scopes:
                                 commentary.reviews.read.
   final
   list [options]                listReviews; Scopes: commentary.reviews.read.
   native
-  create [options]              createReview; Scopes: commentary.reviews.read,
+  create [options]              createReview; Start a planning Draft with
+                                --markdown and --title, or supply saved
+                                material. Scopes: commentary.reviews.read,
                                 commentary.reviews.write.
-  get [options] <reviewId>      getReview; Scopes: commentary.reviews.read.
+  get [options] <reviewId>      getReview; Use --revision-id with --include-plan
+                                true, --include-intent true or --coverage JSON.
+                                Scopes: commentary.reviews.read.
   update [options] <reviewId>   updateReview; Scopes: commentary.reviews.read,
                                 commentary.reviews.write.
-  publish [options] <reviewId>  reviseReview; Scopes: commentary.reviews.read,
+  publish [options] <reviewId>  reviseReview; Publish exact targets with intent,
+                                plan, selection, Guide paths or
+                                deliveryBaselineRevisionId. Scopes:
+                                commentary.reviews.read,
                                 commentary.reviews.write.
   versions
   contents
@@ -46,7 +55,8 @@ Commands:
   people
   materials
   expectations
-  request [options] <reviewId>  requestReviewResponse; Scopes:
+  request [options] <reviewId>  requestReviewResponse; Request a native response
+                                on the selected Review. Scopes:
                                 commentary.reviews.read,
                                 commentary.reviews.write,
                                 commentary.interactions.create.
@@ -62,6 +72,10 @@ Commands:
   assessment
   room
   responder
+  plan                          Read immutable Review publications and compare
+                                stable step IDs.
+  components                    Prepare exact hosted components for a Review
+                                Guide or Decision alternative.
   help [command]                display help for command
 ```
 
@@ -121,6 +135,91 @@ Options:
   -h, --help             display help for command
 ```
 
+### `commentary reviews comparison --help`
+
+```text
+Usage: commentary reviews comparison [options] [command]
+
+Options:
+  -h, --help                    display help for command
+
+Commands:
+  list [options] <reviewId>     getReviewComparison; Read exact --revision-ids
+                                as a JSON array, or page with --history-id and
+                                --after. Scopes: commentary.reviews.read.
+  publish [options] <reviewId>  publishReviewComparison; Publish alternative
+                                (inputs for synthesis), dimension, evaluation or
+                                withdrawal. Revise with previous and reason.
+                                Scopes: commentary.reviews.read,
+                                commentary.reviews.write.
+  help [command]                display help for command
+```
+
+#### `commentary reviews comparison list --help`
+
+```text
+Usage: commentary reviews comparison list [options] <reviewId>
+
+getReviewComparison; Read exact --revision-ids as a JSON array, or page with
+--history-id and --after. Scopes: commentary.reviews.read.
+
+Options:
+  --correlation-id <id>   Request correlation ID.
+  --revision-ids <value>  Server revisionIds query.
+  --history-id <value>    Server historyId query.
+  --after <value>         Server after query.
+  --limit <value>         Server limit query. (default: "20")
+  -h, --help              display help for command
+```
+
+#### `commentary reviews comparison publish --help`
+
+```text
+Usage: commentary reviews comparison publish [options] <reviewId>
+
+publishReviewComparison; Publish alternative (inputs for synthesis), dimension,
+evaluation or withdrawal. Revise with previous and reason. Scopes:
+commentary.reviews.read, commentary.reviews.write.
+
+Options:
+  --correlation-id <id>    Request correlation ID.
+  --idempotency-key <key>  Reuse for an exact retry only.
+  --file <path>            JSON/core YAML request.
+  --stdin                  Read request from standard input.
+  --markdown <file>        Alternative narrative Markdown. Supply content.title
+                           and summary in the payload.
+  -h, --help               display help for command
+```
+
+### `commentary reviews components --help`
+
+```text
+Usage: commentary reviews components [options] [command]
+
+Prepare exact hosted components for a Review Guide or Decision alternative.
+
+Options:
+  -h, --help             display help for command
+
+Commands:
+  declaration [options]  Validate the component pin and emit its portable
+                         Markdown declaration.
+  help [command]         display help for command
+```
+
+#### `commentary reviews components declaration --help`
+
+```text
+Usage: commentary reviews components declaration [options]
+
+Validate the component pin and emit its portable Markdown declaration.
+
+Options:
+  --file <path>  Read a component placement JSON file.
+  --stdin        Read a component placement JSON object from standard input.
+  -h, --help     display help for command
+```
+
 ### `commentary reviews contents --help`
 
 ```text
@@ -154,13 +253,20 @@ Options:
 ```text
 Usage: commentary reviews create [options]
 
-createReview; Scopes: commentary.reviews.read, commentary.reviews.write.
+createReview; Start a planning Draft with --markdown and --title, or supply
+saved material. Scopes: commentary.reviews.read, commentary.reviews.write.
 
 Options:
   --correlation-id <id>    Request correlation ID.
   --idempotency-key <key>  Reuse for an exact retry only.
   --file <path>            JSON/core YAML request.
   --stdin                  Read request from standard input.
+  --markdown <file>        Planning Draft Markdown.
+  --title <title>          Planning Draft title.
+  --guide <file>           Guide Markdown including optional ReviewPath blocks.
+  --intent <file>          Intent narrative Markdown.
+  --plan <file>            Plan narrative Markdown. Supply plan.title in the
+                           payload.
   -h, --help               display help for command
 ```
 
@@ -386,10 +492,14 @@ Options:
 ```text
 Usage: commentary reviews get [options] <reviewId>
 
-getReview; Scopes: commentary.reviews.read.
+getReview; Use --revision-id with --include-plan true, --include-intent true or
+--coverage JSON. Scopes: commentary.reviews.read.
 
 Options:
   --correlation-id <id>         Request correlation ID.
+  --coverage <value>            Server coverage query.
+  --include-plan <value>        Server includePlan query.
+  --include-intent <value>      Server includeIntent query.
   --revision-id <value>         Server revisionId query.
   --native-revision-id <value>  Server nativeRevisionId query.
   --targets <value>             Server targets query.
@@ -547,6 +657,164 @@ Options:
   -h, --help               display help for command
 ```
 
+### `commentary reviews plan --help`
+
+```text
+Usage: commentary reviews plan [options] [command]
+
+Read immutable Review publications and compare stable step IDs.
+
+Options:
+  -h, --help                     display help for command
+
+Commands:
+  check [options]                Check HTTP v1 Review and comparison
+                                 capabilities for this caller.
+  progress [options] <reviewId>  Read native execution progress and the current
+                                 mapping revision for an exact plan.
+  map [options] <reviewId>       Link one plan step to an authorized native
+                                 Tracker record.
+  track [options] <reviewId>     Create a checklist Tracker for the selected
+                                 plan steps.
+  unmap [options] <reviewId>     Remove the native Tracker mapping from the
+                                 selected plan steps.
+  compare [options] <reviewId>   Compare two exact publications, preserving both
+                                 native records.
+  step [options] <reviewId>      Read one exact step.
+  baseline [options] <reviewId>  Read the baseline, Intent and plan for an exact
+                                 publication.
+  coverage [options] <reviewId>  Read verification facts for an exact delivery
+                                 and baseline.
+  help [command]                 display help for command
+```
+
+#### `commentary reviews plan baseline --help`
+
+```text
+Usage: commentary reviews plan baseline [options] <reviewId>
+
+Read the baseline, Intent and plan for an exact publication.
+
+Options:
+  --revision-id <id>  Exact Review publication.
+  -h, --help          display help for command
+```
+
+#### `commentary reviews plan check --help`
+
+```text
+Usage: commentary reviews plan check [options]
+
+Check HTTP v1 Review and comparison capabilities for this caller.
+
+Options:
+  --write     Require create, publish and comparison writes too.
+  -h, --help  display help for command
+```
+
+#### `commentary reviews plan compare --help`
+
+```text
+Usage: commentary reviews plan compare [options] <reviewId>
+
+Compare two exact publications, preserving both native records.
+
+Options:
+  --revision-id <id>  Exact Review publication.
+  --from <id>         Earlier publication.
+  -h, --help          display help for command
+```
+
+#### `commentary reviews plan coverage --help`
+
+```text
+Usage: commentary reviews plan coverage [options] <reviewId>
+
+Read verification facts for an exact delivery and baseline.
+
+Options:
+  --revision-id <id>      Exact Review publication.
+  --baseline <id>         Baseline Review revision.
+  --profile-version <id>
+  --fact <fact>
+  --limit <count>         1 to 20. (default: "20")
+  --offset <offset>       0 to 200. (default: "0")
+  -h, --help              display help for command
+```
+
+#### `commentary reviews plan map --help`
+
+```text
+Usage: commentary reviews plan map [options] <reviewId>
+
+Link one plan step to an authorized native Tracker record.
+
+Options:
+  --revision-id <id>          Exact Review publication.
+  --mapping-version <number>  Current mapping revision from plan progress.
+  --step <ids...>             Stable step IDs.
+  --idempotency-key <key>     Reuse only for the same mapping intent.
+  --tracker <id>              Tracker ID.
+  --record <id>               Tracker record ID.
+  -h, --help                  display help for command
+```
+
+#### `commentary reviews plan progress --help`
+
+```text
+Usage: commentary reviews plan progress [options] <reviewId>
+
+Read native execution progress and the current mapping revision for an exact
+plan.
+
+Options:
+  --revision-id <id>  Exact Review publication.
+  -h, --help          display help for command
+```
+
+#### `commentary reviews plan step --help`
+
+```text
+Usage: commentary reviews plan step [options] <reviewId>
+
+Read one exact step.
+
+Options:
+  --revision-id <id>  Exact Review publication.
+  --step <id>         Stable step ID.
+  -h, --help          display help for command
+```
+
+#### `commentary reviews plan track --help`
+
+```text
+Usage: commentary reviews plan track [options] <reviewId>
+
+Create a checklist Tracker for the selected plan steps.
+
+Options:
+  --revision-id <id>          Exact Review publication.
+  --mapping-version <number>  Current mapping revision from plan progress.
+  --step <ids...>             Stable step IDs.
+  --idempotency-key <key>     Reuse only for the same mapping intent.
+  -h, --help                  display help for command
+```
+
+#### `commentary reviews plan unmap --help`
+
+```text
+Usage: commentary reviews plan unmap [options] <reviewId>
+
+Remove the native Tracker mapping from the selected plan steps.
+
+Options:
+  --revision-id <id>          Exact Review publication.
+  --mapping-version <number>  Current mapping revision from plan progress.
+  --step <ids...>             Stable step IDs.
+  --idempotency-key <key>     Reuse only for the same mapping intent.
+  -h, --help                  display help for command
+```
+
 ### `commentary reviews profiles --help`
 
 ```text
@@ -581,7 +849,9 @@ Options:
 ```text
 Usage: commentary reviews publish [options] <reviewId>
 
-reviseReview; Scopes: commentary.reviews.read, commentary.reviews.write.
+reviseReview; Publish exact targets with intent, plan, selection, Guide paths or
+deliveryBaselineRevisionId. Scopes: commentary.reviews.read,
+commentary.reviews.write.
 
 Options:
   --correlation-id <id>    Request correlation ID.
@@ -589,6 +859,10 @@ Options:
   --idempotency-key <key>  Reuse for an exact retry only.
   --file <path>            JSON/core YAML request.
   --stdin                  Read request from standard input.
+  --guide <file>           Guide Markdown including optional ReviewPath blocks.
+  --intent <file>          Intent narrative Markdown.
+  --plan <file>            Plan narrative Markdown. Supply plan.title in the
+                           payload.
   -h, --help               display help for command
 ```
 
@@ -644,8 +918,9 @@ Options:
 ```text
 Usage: commentary reviews request [options] <reviewId>
 
-requestReviewResponse; Scopes: commentary.reviews.read,
-commentary.reviews.write, commentary.interactions.create.
+requestReviewResponse; Request a native response on the selected Review. Scopes:
+commentary.reviews.read, commentary.reviews.write,
+commentary.interactions.create.
 
 Options:
   --correlation-id <id>    Request correlation ID.
@@ -760,18 +1035,26 @@ Options:
 Usage: commentary reviews room [options] [command]
 
 Options:
-  -h, --help                  display help for command
+  -h, --help                    display help for command
 
 Commands:
-  read [options] <reviewId>   readReviewRoom; Read a conversation, Expectations
-                              & evidence, invitations, or an authorized source
-                              passage at an exact Review revision. Scopes:
-                              commentary.reviews.read.
-  write [options] <reviewId>  writeReviewRoom; Send, propose, or apply a change
-                              at an exact Review revision. Include revision and
-                              an exact-intent retry ID in the payload. Scopes:
-                              commentary.reviews.read, commentary.reviews.write.
-  help [command]              display help for command
+  request [options] <reviewId>  requestReviewPlanningWork; Request focused
+                                contribution, challenge, investigation or
+                                synthesis with an exact target, thread and
+                                recipient. Explicit Interaction creation consent
+                                is required. Scopes: commentary.reviews.read,
+                                commentary.reviews.write,
+                                commentary.interactions.create.
+  read [options] <reviewId>     readReviewRoom; Read a conversation,
+                                Expectations & evidence, invitations, or an
+                                authorized source passage at an exact Review
+                                revision. Scopes: commentary.reviews.read.
+  write [options] <reviewId>    writeReviewRoom; Send, propose, or apply a
+                                change at an exact Review revision. Include
+                                revision and an exact-intent retry ID in the
+                                payload. Scopes: commentary.reviews.read,
+                                commentary.reviews.write.
+  help [command]                display help for command
 ```
 
 #### `commentary reviews room read --help`
@@ -801,6 +1084,24 @@ Options:
   -h, --help                   display help for command
 ```
 
+#### `commentary reviews room request --help`
+
+```text
+Usage: commentary reviews room request [options] <reviewId>
+
+requestReviewPlanningWork; Request focused contribution, challenge,
+investigation or synthesis with an exact target, thread and recipient. Explicit
+Interaction creation consent is required. Scopes: commentary.reviews.read,
+commentary.reviews.write, commentary.interactions.create.
+
+Options:
+  --correlation-id <id>    Request correlation ID.
+  --idempotency-key <key>  Reuse for an exact retry only.
+  --file <path>            JSON/core YAML request.
+  --stdin                  Read request from standard input.
+  -h, --help               display help for command
+```
+
 #### `commentary reviews room write --help`
 
 ```text
@@ -814,6 +1115,10 @@ Options:
   --correlation-id <id>  Request correlation ID.
   --file <path>          JSON/core YAML request.
   --stdin                Read request from standard input.
+  --cite <json>          Exact ReviewRoomCitation JSON object.
+  --request-agent <id>   Mention one agent on a cited work message.
+  --reply-to <id>        Return a draft against the original work request.
+  --work-kind <kind>     contribute, challenge, investigate or synthesize.
   -h, --help             display help for command
 ```
 
@@ -875,6 +1180,54 @@ Options:
   --cursor <value>              Server cursor query.
   --limit <value>               Server limit query. (default: "25")
   -h, --help                    display help for command
+```
+
+### `commentary reviews tracking --help`
+
+```text
+Usage: commentary reviews tracking [options] [command]
+
+Options:
+  -h, --help                 display help for command
+
+Commands:
+  get [options] <reviewId>   getReviewPlanTracking; Scopes:
+                             commentary.reviews.read, commentary.trackers.read.
+  save [options] <reviewId>  saveReviewPlanTracking; Scopes:
+                             commentary.reviews.read, commentary.reviews.write,
+                             commentary.trackers.read,
+                             commentary.trackers.write.
+  help [command]             display help for command
+```
+
+#### `commentary reviews tracking get --help`
+
+```text
+Usage: commentary reviews tracking get [options] <reviewId>
+
+getReviewPlanTracking; Scopes: commentary.reviews.read,
+commentary.trackers.read.
+
+Options:
+  --correlation-id <id>  Request correlation ID.
+  --revision <value>     Server revision query.
+  -h, --help             display help for command
+```
+
+#### `commentary reviews tracking save --help`
+
+```text
+Usage: commentary reviews tracking save [options] <reviewId>
+
+saveReviewPlanTracking; Scopes: commentary.reviews.read,
+commentary.reviews.write, commentary.trackers.read, commentary.trackers.write.
+
+Options:
+  --correlation-id <id>    Request correlation ID.
+  --idempotency-key <key>  Reuse for an exact retry only.
+  --file <path>            JSON/core YAML request.
+  --stdin                  Read request from standard input.
+  -h, --help               display help for command
 ```
 
 ### `commentary reviews update --help`
@@ -2566,6 +2919,10 @@ requestReviewAgentAssessment; scopes: commentary.assessments.request,
 commentary.reviews.read, commentary.reviews.write.
 
 Options:
+  --baseline <revision>    Exact assessment baseline.
+  --criterion <id...>      Agreed criterion IDs.
+  --profile-version <id>   Original Profile version.
+  --binding <id>           Original Profile binding.
   --correlation-id <id>    Request correlation ID.
   --etag <etag>            Exact strong ETag from the previous read.
   --idempotency-key <key>  Reuse only for an exact retry.

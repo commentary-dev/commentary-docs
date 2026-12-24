@@ -5,7 +5,7 @@ The `/mcp` endpoint advertises these tools through authenticated `tools/list`. T
 
 ## `commentary_agents`
 
-On a shared connection, list permitted agents or create a specialist under an explicitly authorized agent.
+List the agents or workspaces available on this connection, including workspaces with no agents yet. On an all-agents connection, create an owned agent in an authorized workspace without selecting a parent. A selected agent can create a delegated specialist. Use request_permissions with the complete set of scopes needed for a scoped workflow or to renew an expired approval link without retrying a mutation.
 
 Input schema:
 
@@ -21,7 +21,9 @@ Input schema:
       "type": "string",
       "enum": [
         "list",
-        "create"
+        "list_workspaces",
+        "create",
+        "request_permissions"
       ],
       "description": "Operation to perform. Choose one advertised value; the remaining parameters are interpreted for that action."
     },
@@ -38,7 +40,15 @@ Input schema:
       "items": {
         "type": "string"
       },
-      "description": "Work permissions to delegate within the parent’s access."
+      "description": "Permissions to request or grant. On an all-agents connection omit this field during create for all available agent permissions."
+    },
+    "workspaceId": {
+      "type": "string",
+      "description": "Target workspace for creation directly on an all-agents connection."
+    },
+    "cursor": {
+      "type": "string",
+      "description": "Continue listing agents or workspaces using the returned nextCursor."
     },
     "retry": {
       "type": "string",
@@ -47,6 +57,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -147,6 +161,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -269,6 +287,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -469,6 +491,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -2524,6 +2550,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -2691,6 +2721,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -2865,6 +2899,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -3146,6 +3184,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   }
 }
@@ -3277,6 +3319,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -3360,6 +3406,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -3775,6 +3825,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4194,6 +4248,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4561,6 +4619,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4652,6 +4714,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -4705,7 +4771,8 @@ Successful structured output schema:
 
 ## `draft_review`
 
-Manage Draft Review Sessions, including actor-bound raster uploads, with action=prepare_asset_upload, create, get, list, update_metadata, upload_revision, rebase, delete, list_revisions, get_revision, get_content, list_events, list_shares, share, revoke_share, or remove_access.
+Manage Draft Review Sessions, including actor-bound raster uploads, with action=prepare_asset_upload, upload_asset, create, get, list, update_metadata, upload_revision, rebase, delete, list_revisions, get_revision, get_content, list_events, list_shares, share, revoke_share, or remove_access.
+For an image, prepare_asset_upload with path, mimeType, byteLength and sha256; upload_asset with the returned uploadId, mimeType and base64 image bytes; then include the uploadId as assetUploadId in create or upload_revision files.
 content is the full literal UTF-8 file content. There is no path resolution, URL fetching, or server-side file loading; the client must read files and inline their contents.
 Use forms/*.form.yaml, forms/*.form.yml, or forms/*.form.json for standalone draft-backed form contracts. Draft review responses include sourceContext and formSource identifiers for actual current files; pass those through commentary_forms when reading embedded answers or submitting draft-backed forms.
 Create with literal content: {"action":"create","title":"Spec","files":[{"path":"docs/spec.md","content":"# Spec\n","contentType":"markdown"}]}
@@ -4726,6 +4793,7 @@ Input schema:
       "type": "string",
       "enum": [
         "prepare_asset_upload",
+        "upload_asset",
         "create",
         "get",
         "list",
@@ -5104,6 +5172,14 @@ Input schema:
       "type": "string",
       "description": "Sha256 used by the selected Draft Review action."
     },
+    "uploadId": {
+      "type": "string",
+      "description": "ID returned by prepare_asset_upload."
+    },
+    "imageBase64": {
+      "type": "string",
+      "description": "Base64-encoded raster image bytes, up to 10 MiB decoded."
+    },
     "agentAlias": {
       "type": "string",
       "description": "Stable display attribution for authored work on unregistered connections. Shared connections use actingAgentId."
@@ -5139,6 +5215,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -5965,6 +6045,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -6572,6 +6656,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -6718,6 +6806,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -7227,6 +7319,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -7724,6 +7820,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "allOf": [
@@ -8225,6 +8325,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8338,6 +8442,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8462,6 +8570,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8515,7 +8627,7 @@ Successful structured output schema:
 
 ## `commentary_reviews`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -8526,6 +8638,10 @@ Input schema:
     "action": {
       "type": "string",
       "enum": [
+        "comparison",
+        "comparison_publish",
+        "plan_tracking",
+        "plan_tracking_save",
         "capabilities",
         "final_choices",
         "final_save",
@@ -8563,6 +8679,7 @@ Input schema:
         "profiles_resolve",
         "recipients_resolve",
         "assessment_candidates",
+        "room_request",
         "room_read",
         "room_write",
         "responder_work"
@@ -8586,6 +8703,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -8594,6 +8715,140 @@ Input schema:
   ],
   "additionalProperties": false,
   "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "comparison"
+        },
+        "input": {
+          "$ref": "#/$defs/getReviewComparisonInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "comparison_publish"
+        },
+        "input": {
+          "$ref": "#/$defs/publishReviewComparisonInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input",
+        "idempotencyKey"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "plan_tracking"
+        },
+        "input": {
+          "$ref": "#/$defs/getReviewPlanTrackingInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "plan_tracking_save"
+        },
+        "input": {
+          "$ref": "#/$defs/saveReviewPlanTrackingInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input",
+        "idempotencyKey"
+      ]
+    },
     {
       "type": "object",
       "additionalProperties": false,
@@ -8616,6 +8871,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8645,6 +8904,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8674,6 +8937,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8704,6 +8971,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8733,6 +9004,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8762,6 +9037,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8792,6 +9071,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8821,6 +9104,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8852,6 +9139,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8883,6 +9174,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8912,6 +9207,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8941,6 +9240,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -8972,6 +9275,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9003,6 +9310,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9034,6 +9345,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9065,6 +9380,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9094,6 +9413,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9123,6 +9446,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9154,6 +9481,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9183,6 +9514,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9212,6 +9547,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9241,6 +9580,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9270,6 +9613,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9301,6 +9648,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9330,6 +9681,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9359,6 +9714,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9390,6 +9749,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9421,6 +9784,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9450,6 +9817,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9479,6 +9850,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9508,6 +9883,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9537,6 +9916,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9566,6 +9949,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9595,6 +9982,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9624,6 +10015,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9653,6 +10048,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9682,11 +10081,49 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
         "action",
         "input"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "room_request"
+        },
+        "input": {
+          "$ref": "#/$defs/requestReviewPlanningWorkInput"
+        },
+        "etag": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "actingAgentId": {
+          "type": "string",
+          "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
+        }
+      },
+      "required": [
+        "action",
+        "input",
+        "idempotencyKey"
       ]
     },
     {
@@ -9711,6 +10148,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9740,6 +10181,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9769,6 +10214,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -9778,6 +10227,937 @@ Input schema:
     }
   ],
   "$defs": {
+    "getReviewComparisonInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 12,
+          "minItems": 1
+        },
+        "historyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "reviewId"
+      ]
+    },
+    "getReviewComparisonOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ComparisonEntry"
+              },
+              "maxItems": 20,
+              "minItems": 0
+            },
+            "next": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "ComparisonEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "author": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "content": {
+          "$ref": "#/$defs/ComparisonContent"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "prior": {
+          "type": "boolean"
+        },
+        "reviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reviewHref": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contribute": {
+              "type": "boolean"
+            },
+            "evaluate": {
+              "type": "boolean"
+            },
+            "organize": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "contribute",
+            "evaluate",
+            "organize"
+          ]
+        }
+      },
+      "required": [
+        "pin",
+        "author",
+        "content",
+        "version",
+        "reviewVersionId",
+        "createdAt",
+        "reviewHref",
+        "capabilities"
+      ]
+    },
+    "ReviewAlternativePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "alternative"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ReviewDimensionPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "dimension"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ComparisonContent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "alternative"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "narrative": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "assumptions": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "strengths": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "tradeoffs": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reviewVersionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "reviewVersionId",
+                  "target"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 1
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              },
+              "maxItems": 6,
+              "minItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "dimension"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              },
+              "maxItems": 12,
+              "minItems": 1
+            },
+            "intent": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pin": {
+                  "$ref": "#/$defs/ReviewIntentPin"
+                },
+                "entryId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "pin",
+                "entryId"
+              ]
+            },
+            "expectation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewVersionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewVersionId",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "evaluation"
+            },
+            "option": {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            "dimension": {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            "conclusion": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reviewVersionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "reviewVersionId",
+                  "target"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "option",
+            "dimension",
+            "conclusion",
+            "rationale"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "withdrawal"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "ReviewIntentPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "intent"
+        },
+        "id": {
+          "const": "intent"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "publishReviewComparisonInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "content": {
+          "$ref": "#/$defs/ComparisonContent"
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "reviewId",
+        "content"
+      ]
+    },
+    "publishReviewComparisonOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ComparisonEntry"
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "getReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision"
+      ]
+    },
+    "getReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "trackerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "tracker": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "step",
+                  "status",
+                  "complete"
+                ]
+              },
+              "maxItems": 60,
+              "minItems": 0
+            },
+            "tracked": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "complete": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "version",
+            "rows",
+            "tracked",
+            "complete"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "saveReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "create",
+            "link",
+            "remove"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "trackerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "version",
+        "mode",
+        "steps"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "link"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trackerId",
+              "recordId"
+            ],
+            "properties": {
+              "steps": {
+                "maxItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "trackerId"
+                  ]
+                },
+                {
+                  "required": [
+                    "recordId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "version"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "getAssuranceCapabilitiesInput": {
       "type": "object",
       "additionalProperties": false,
@@ -10658,6 +12038,120 @@ Input schema:
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "baselineManifestSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "baselineManifestSha256"
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/DeliveryCoverage"
+        },
+        "baseline": {
+          "$ref": "#/$defs/ReviewBaseline"
+        },
+        "reviewHref": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "planning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selection": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/ReviewIntentPin"
+                  },
+                  {
+                    "$ref": "#/$defs/ReviewPlanPin"
+                  },
+                  {
+                    "$ref": "#/$defs/ReviewAlternativePin"
+                  }
+                ]
+              },
+              "maxItems": 14,
+              "minItems": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "selection",
+            "sha256"
+          ]
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlan"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
+        "planAuthor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "intentAuthor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
         "id": {
           "type": "string",
           "minLength": 1,
@@ -10685,7 +12179,11 @@ Input schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "version": {
           "type": "integer",
@@ -10960,6 +12458,1609 @@ Input schema:
         "expectations"
       ]
     },
+    "DeliveryCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "deliveryManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "agreement": {
+          "type": "string",
+          "enum": [
+            "agreed",
+            "proposed"
+          ]
+        },
+        "acceptance": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "unrecorded"
+          ]
+        },
+        "receiptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 500,
+          "minItems": 0
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "nextOffset": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreementReceiptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 500,
+          "minItems": 0
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "interactionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileVersionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "status": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "receiptIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "interactionId",
+              "status",
+              "receiptIds"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "application": {
+                "$ref": "#/$defs/ReviewExpectationApplication"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "maxItems": 10,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "application",
+              "changes"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "covered",
+                        "failed",
+                        "inconclusive",
+                        "missing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state"
+                  ]
+                },
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "resultId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "outcome": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "requirementRevisionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 100,
+                "minItems": 0
+              },
+              "materialRevisionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "materialRevisionIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "maxItems": 20,
+                      "minItems": 0
+                    },
+                    "criterionIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "maxItems": 100,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state",
+                    "materialRevisionIds"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "independent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "resultId",
+              "outcome",
+              "scope",
+              "requirementRevisionIds",
+              "materialRevisionIds",
+              "findings",
+              "independent"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "lineage": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "unresolved",
+                  "withdrawn",
+                  "changed",
+                  "unchanged"
+                ]
+              },
+              "original": {
+                "$ref": "#/$defs/CoverageCriterion"
+              },
+              "current": {
+                "$ref": "#/$defs/CoverageCriterion"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "profileVersionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 200,
+                "minItems": 0
+              },
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "facts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "requirementRevisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "claim",
+                        "evidence"
+                      ]
+                    },
+                    "provenance": {
+                      "type": "string",
+                      "enum": [
+                        "observed",
+                        "provider_verified",
+                        "reported"
+                      ]
+                    },
+                    "currency": {
+                      "type": "string",
+                      "enum": [
+                        "current",
+                        "stale",
+                        "revoked"
+                      ]
+                    },
+                    "exact": {
+                      "type": "boolean"
+                    },
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "passed",
+                        "failed",
+                        "unknown"
+                      ]
+                    },
+                    "receiptId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "negative": {
+                      "type": "boolean"
+                    },
+                    "suppliedReport": {
+                      "const": true
+                    },
+                    "actorType": {
+                      "type": "string",
+                      "enum": [
+                        "user",
+                        "agent"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "revisionId",
+                    "requirementRevisionId",
+                    "kind",
+                    "provenance",
+                    "currency",
+                    "exact"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "lineage",
+              "profileVersionIds",
+              "assessmentIds",
+              "facts",
+              "truncated",
+              "records"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "baselineRevisionId",
+        "deliveryManifestSha256",
+        "agreement",
+        "acceptance",
+        "receiptIds",
+        "partial",
+        "nextOffset",
+        "agreementReceiptIds",
+        "responses",
+        "profiles",
+        "assessments",
+        "rows"
+      ]
+    },
+    "ReviewExpectationApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "versionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "bindingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "scope": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "workspace",
+                    "project",
+                    "organization"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "repository"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "ownerId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "ownerId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "stakeholder_group"
+                },
+                "workspaceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "workspaceId",
+                "id"
+              ]
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "sourceEntryKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "maxItems": 10,
+          "minItems": 0
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scope": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ruleId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "scope",
+            "version",
+            "ruleId"
+          ]
+        }
+      },
+      "required": [
+        "profileId",
+        "versionId",
+        "state",
+        "reasons"
+      ]
+    },
+    "CoverageCriterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidenceGuidance": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "requirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "mandatory"
+      ]
+    },
+    "ReviewBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "manifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ReviewIntentPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewPlanPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              }
+            ]
+          },
+          "maxItems": 14,
+          "minItems": 0
+        },
+        "expectations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewExpectationSet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "agreed"
+          ]
+        },
+        "previousRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "phase": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "revision",
+            "phase"
+          ]
+        },
+        "receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 500,
+              "minItems": 1
+            },
+            "interactionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "decisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "outcomeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "ids"
+          ]
+        }
+      },
+      "required": [
+        "revisionId",
+        "manifestSha256",
+        "selection",
+        "expectations",
+        "status"
+      ]
+    },
+    "ReviewPlanPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "id": {
+          "const": "plan"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ReviewExpectationSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationItem"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "requirement": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "revisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "revisionId",
+                  "sha256"
+                ]
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale",
+              "requirement"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "applications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationApplication"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "reviewId",
+        "revisionId",
+        "sha256",
+        "createdAt",
+        "items",
+        "applications"
+      ]
+    },
+    "ReviewExpectationItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reviewId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "intent",
+                  "step",
+                  "alternative"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revisionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "reviewId",
+              "kind",
+              "id",
+              "revisionId",
+              "sha256"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "previousRequirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "question",
+            "criterion"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "criterionId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidenceGuidance": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "local"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "profile"
+                },
+                "profileId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "bindingId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "profileId",
+                "versionId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "policy"
+                },
+                "scope": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "kind",
+                "scope",
+                "version"
+              ]
+            }
+          ]
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationApplication"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "criterionIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "adjusted": {
+          "const": true
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "requirement",
+                      "claim",
+                      "evidence"
+                    ]
+                  },
+                  "revisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "revisionId"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "resource"
+                    ]
+                  },
+                  "target": {
+                    "$ref": "#/$defs/ExactTarget"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "target"
+                ]
+              }
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "requirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "mandatory",
+        "origin"
+      ]
+    },
+    "ReviewPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "agent"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 59,
+                "minItems": 0
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "reviewVersionId",
+                    "target"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revisionId",
+                    "sha256",
+                    "reviewVersionId"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision",
+                    "version"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "description"
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "title",
+        "narrative"
+      ]
+    },
+    "ReviewIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000,
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "previousRevisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              }
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 0
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "previousRevisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              }
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 0
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revisionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "reviewVersionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "id",
+              "revisionId",
+              "sha256",
+              "reviewVersionId"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "version"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "narrative"
+      ]
+    },
     "ReviewSubject": {
       "oneOf": [
         {
@@ -11158,441 +14259,71 @@ Input schema:
         }
       ]
     },
-    "ReviewExpectationSet": {
+    "ReviewComponentPlacement": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "publicationId",
+        "digest",
+        "packageId",
+        "packageRevisionId",
+        "anchorId",
+        "fallback",
+        "operations"
+      ],
       "properties": {
         "id": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "reviewId": {
+        "title": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "maxLength": 160,
+          "pattern": "\\S"
         },
-        "revisionId": {
+        "publicationId": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "sha256": {
+        "digest": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         },
-        "createdAt": {
+        "packageId": {
           "type": "string",
-          "maxLength": 100
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ReviewExpectationItem"
-          },
-          "maxItems": 100,
-          "minItems": 0
+        "packageRevisionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "applications": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ReviewExpectationApplication"
-          },
-          "maxItems": 100,
-          "minItems": 0
-        }
-      },
-      "required": [
-        "id",
-        "reviewId",
-        "revisionId",
-        "sha256",
-        "createdAt",
-        "items",
-        "applications"
-      ]
-    },
-    "ReviewExpectationItem": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "id": {
+        "anchorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
+        },
+        "fallback": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "maxLength": 2400,
+          "pattern": "\\S"
         },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "question",
-            "criterion"
-          ]
-        },
-        "text": {
-          "type": "string",
-          "maxLength": 32768
-        },
-        "evidenceGuidance": {
-          "type": "string",
-          "maxLength": 32768
-        },
-        "mandatory": {
-          "type": "boolean"
-        },
-        "origin": {
-          "oneOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "local"
-                }
-              },
-              "required": [
-                "kind"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "profile"
-                },
-                "profileId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "versionId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "bindingId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "profileId",
-                "versionId"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "policy"
-                },
-                "scope": {
-                  "type": "string",
-                  "maxLength": 1000
-                },
-                "version": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "kind",
-                "scope",
-                "version"
-              ]
-            }
-          ]
-        },
-        "origins": {
+        "operations": {
           "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/ReviewExpectationApplication"
-          },
-          "maxItems": 100,
-          "minItems": 0
-        },
-        "criterionIndex": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "adjusted": {
-          "const": true
-        },
-        "support": {
-          "type": "array",
-          "items": {
-            "oneOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "requirement",
-                      "claim",
-                      "evidence"
-                    ]
-                  },
-                  "revisionId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 512,
-                    "pattern": "^[^\\s]+$"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "revisionId"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "resource"
-                    ]
-                  },
-                  "target": {
-                    "$ref": "#/$defs/ExactTarget"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "target"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "readContext",
+              "addContext",
+              "openResource"
             ]
-          },
-          "maxItems": 20,
-          "minItems": 0
-        },
-        "requirement": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            },
-            "revisionId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            },
-            "sha256": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            }
-          },
-          "required": [
-            "id",
-            "revisionId",
-            "sha256"
-          ]
+          }
         }
-      },
-      "required": [
-        "id",
-        "kind",
-        "text",
-        "mandatory",
-        "origin"
-      ]
-    },
-    "ReviewExpectationApplication": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "profileId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "versionId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "state": {
-          "type": "string",
-          "enum": [
-            "applicable",
-            "not_applicable",
-            "unknown"
-          ]
-        },
-        "reasons": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 2000
-          },
-          "maxItems": 100,
-          "minItems": 0
-        },
-        "bindingId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "scope": {
-          "oneOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "type": "string",
-                  "enum": [
-                    "workspace",
-                    "project",
-                    "organization"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "id"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "type": "string",
-                  "enum": [
-                    "repository"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "ownerId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "id",
-                "ownerId"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "stakeholder_group"
-                },
-                "workspaceId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "id": {
-                  "type": "string",
-                  "maxLength": 80,
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "kind",
-                "workspaceId",
-                "id"
-              ]
-            }
-          ]
-        },
-        "name": {
-          "type": "string",
-          "maxLength": 200
-        },
-        "version": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "mandatory": {
-          "type": "boolean"
-        },
-        "sourceEntryKeys": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "maxItems": 10,
-          "minItems": 0
-        },
-        "policy": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "scope": {
-              "type": "string",
-              "maxLength": 1000
-            },
-            "version": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991
-            },
-            "ruleId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            }
-          },
-          "required": [
-            "scope",
-            "version",
-            "ruleId"
-          ]
-        }
-      },
-      "required": [
-        "profileId",
-        "versionId",
-        "state",
-        "reasons"
-      ]
+      }
     },
     "getNativeReviewContextInput": {
       "type": "object",
@@ -11653,6 +14384,16 @@ Input schema:
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "planningNarrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlanInput"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
         "workspaceId": {
           "type": "string",
           "minLength": 1,
@@ -11669,7 +14410,11 @@ Input schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "visibility": {
           "type": "string",
@@ -11732,16 +14477,342 @@ Input schema:
         "title"
       ]
     },
+    "ReviewPlanInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "agent"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 59,
+                "minItems": 0
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "reviewVersionId",
+                    "target"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revisionId",
+                    "sha256",
+                    "reviewVersionId"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision",
+                    "version"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "title",
+              "description"
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "title",
+        "narrative"
+      ]
+    },
     "ReviewExpectationDraft": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -12019,6 +15090,15 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "coverage": {
+          "$ref": "#/$defs/ReviewCoverageQuery"
+        },
+        "includePlan": {
+          "type": "boolean"
+        },
+        "includeIntent": {
+          "type": "boolean"
+        },
         "revisionId": {
           "type": "string",
           "minLength": 1,
@@ -12042,6 +15122,41 @@ Input schema:
       },
       "required": [
         "reviewId"
+      ]
+    },
+    "ReviewCoverageQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "profileVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "fact": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "baselineRevisionId"
       ]
     },
     "getReviewOutput": {
@@ -12076,7 +15191,11 @@ Input schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "visibility": {
           "type": "string",
@@ -12115,6 +15234,36 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "deliveryBaselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlanInput"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ReviewIntentPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewPlanPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              }
+            ]
+          },
+          "maxItems": 14,
+          "minItems": 0
+        },
         "title": {
           "type": "string",
           "maxLength": 200,
@@ -12122,7 +15271,11 @@ Input schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "targets": {
           "type": "array",
@@ -12626,12 +15779,151 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -12895,12 +16187,151 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -13385,12 +16816,151 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -15555,6 +19125,9 @@ Input schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "includePlan": {
+          "type": "boolean"
+        },
         "revisionId": {
           "type": "string",
           "minLength": 1,
@@ -16004,6 +19577,379 @@ Input schema:
         "data"
       ]
     },
+    "requestReviewPlanningWorkInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "thread": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewRoomCitation"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "recipientId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomRequest"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "thread",
+        "message",
+        "citations",
+        "recipientId",
+        "work"
+      ]
+    },
+    "ReviewRoomCitation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "version"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "type": "string",
+              "enum": [
+                "intent",
+                "step",
+                "option",
+                "evaluation"
+              ]
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "criterion"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "entryRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "cell"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "dimension": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "dimension"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "guide"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "block": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "selection": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "revision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "entry"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "file": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "target"
+          ],
+          "dependentRequired": {
+            "line": [
+              "end"
+            ],
+            "end": [
+              "line"
+            ]
+          }
+        }
+      ]
+    },
+    "ReviewRoomRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "request"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
+          ]
+        },
+        "target": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ReviewRoomCitation"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "planning",
+                    "guide",
+                    "source"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target"
+      ]
+    },
+    "requestReviewPlanningWorkOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "readReviewRoomInput": {
       "type": "object",
       "additionalProperties": false,
@@ -16179,6 +20125,9 @@ Input schema:
           "minLength": 1,
           "pattern": "\\S"
         },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomResponse"
+        },
         "citations": {
           "type": "array",
           "items": {
@@ -16269,6 +20218,11 @@ Input schema:
                 "required": [
                   "proposal"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -16355,6 +20309,11 @@ Input schema:
                 "required": [
                   "proposal"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -16395,6 +20354,11 @@ Input schema:
               {
                 "required": [
                   "proposal"
+                ]
+              },
+              {
+                "required": [
+                  "work"
                 ]
               }
             ]
@@ -16440,6 +20404,11 @@ Input schema:
               {
                 "required": [
                   "messages"
+                ]
+              },
+              {
+                "required": [
+                  "work"
                 ]
               }
             ]
@@ -16490,6 +20459,11 @@ Input schema:
                 "required": [
                   "messages"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -16539,134 +20513,67 @@ Input schema:
                 "required": [
                   "messages"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
         }
       ]
     },
-    "ReviewRoomCitation": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "guide"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "block": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "selection": {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100000
-                },
-                {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100000
-                }
-              ],
-              "minItems": 2,
-              "maxItems": 2
-            }
-          },
-          "required": [
-            "kind",
-            "revision"
+    "ReviewRoomResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "draft"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
           ]
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "entry"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "entry"
-          ]
+        "target": {
+          "$ref": "#/$defs/ReviewRoomCitation"
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "source"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "target": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "file": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "line": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "end": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "anchor": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "target"
-          ],
-          "dependentRequired": {
-            "line": [
-              "end"
-            ],
-            "end": [
-              "line"
-            ]
-          }
+        "requestId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 5000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "declined",
+            "limited"
+          ]
         }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target",
+        "requestId",
+        "title",
+        "body"
       ]
     },
     "ReviewRoomEntryUpdate": {
@@ -17112,6 +21019,10 @@ Successful structured output schema:
     "action": {
       "type": "string",
       "enum": [
+        "comparison",
+        "comparison_publish",
+        "plan_tracking",
+        "plan_tracking_save",
         "capabilities",
         "final_choices",
         "final_save",
@@ -17149,6 +21060,7 @@ Successful structured output schema:
         "profiles_resolve",
         "recipients_resolve",
         "assessment_candidates",
+        "room_request",
         "room_read",
         "room_write",
         "responder_work"
@@ -17160,6 +21072,138 @@ Successful structured output schema:
       "properties": {
         "data": {
           "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ComparisonEntry"
+                  },
+                  "maxItems": 20,
+                  "minItems": 0
+                },
+                "next": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "items",
+                "next"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ComparisonEntry"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "complete": {
+                        "type": "boolean"
+                      },
+                      "trackerId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "recordId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "tracker": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "href": {
+                        "type": "string",
+                        "maxLength": 8192
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "status",
+                      "complete"
+                    ]
+                  },
+                  "maxItems": 60,
+                  "minItems": 0
+                },
+                "tracked": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "complete": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              },
+              "required": [
+                "version",
+                "rows",
+                "tracked",
+                "complete"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "version"
+              ]
+            },
             {
               "type": "object",
               "additionalProperties": false,
@@ -18488,6 +22532,19 @@ Successful structured output schema:
             },
             {
               "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[\\w.:-]{1,200}$"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "type": "object",
               "additionalProperties": true,
               "description": "Thread and message pages, Expectations & evidence, mention recipients, an exact report, agent invitations, or a source file page or line window."
             },
@@ -18639,6 +22696,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -18657,6 +22718,937 @@ Successful structured output schema:
     "result"
   ],
   "$defs": {
+    "getReviewComparisonInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 12,
+          "minItems": 1
+        },
+        "historyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "reviewId"
+      ]
+    },
+    "getReviewComparisonOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ComparisonEntry"
+              },
+              "maxItems": 20,
+              "minItems": 0
+            },
+            "next": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "ComparisonEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "author": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "content": {
+          "$ref": "#/$defs/ComparisonContent"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "prior": {
+          "type": "boolean"
+        },
+        "reviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reviewHref": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contribute": {
+              "type": "boolean"
+            },
+            "evaluate": {
+              "type": "boolean"
+            },
+            "organize": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "contribute",
+            "evaluate",
+            "organize"
+          ]
+        }
+      },
+      "required": [
+        "pin",
+        "author",
+        "content",
+        "version",
+        "reviewVersionId",
+        "createdAt",
+        "reviewHref",
+        "capabilities"
+      ]
+    },
+    "ReviewAlternativePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "alternative"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ReviewDimensionPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "dimension"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ComparisonContent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "alternative"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "narrative": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "assumptions": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "strengths": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "tradeoffs": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reviewVersionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "reviewVersionId",
+                  "target"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 1
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              },
+              "maxItems": 6,
+              "minItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "dimension"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              },
+              "maxItems": 12,
+              "minItems": 1
+            },
+            "intent": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pin": {
+                  "$ref": "#/$defs/ReviewIntentPin"
+                },
+                "entryId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "pin",
+                "entryId"
+              ]
+            },
+            "expectation": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewVersionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewVersionId",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "evaluation"
+            },
+            "option": {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            "dimension": {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            "conclusion": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "rationale": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reviewVersionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "reviewVersionId",
+                  "target"
+                ]
+              },
+              "maxItems": 4,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "option",
+            "dimension",
+            "conclusion",
+            "rationale"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "withdrawal"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "ReviewIntentPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "intent"
+        },
+        "id": {
+          "const": "intent"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "publishReviewComparisonInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "content": {
+          "$ref": "#/$defs/ComparisonContent"
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReviewAlternativePin"
+            },
+            {
+              "$ref": "#/$defs/ReviewDimensionPin"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "kind": {
+                  "const": "evaluation"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "reviewId",
+                "kind",
+                "id",
+                "revisionId",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "reviewId",
+        "content"
+      ]
+    },
+    "publishReviewComparisonOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ComparisonEntry"
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "getReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision"
+      ]
+    },
+    "getReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "complete": {
+                    "type": "boolean"
+                  },
+                  "trackerId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "tracker": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "step",
+                  "status",
+                  "complete"
+                ]
+              },
+              "maxItems": 60,
+              "minItems": 0
+            },
+            "tracked": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "complete": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "version",
+            "rows",
+            "tracked",
+            "complete"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "saveReviewPlanTrackingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "create",
+            "link",
+            "remove"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "trackerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "version",
+        "mode",
+        "steps"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "link"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trackerId",
+              "recordId"
+            ],
+            "properties": {
+              "steps": {
+                "maxItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "trackerId"
+                  ]
+                },
+                {
+                  "required": [
+                    "recordId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveReviewPlanTrackingOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "version"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "getAssuranceCapabilitiesInput": {
       "type": "object",
       "additionalProperties": false,
@@ -19537,6 +24529,120 @@ Successful structured output schema:
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "baselineManifestSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "baselineManifestSha256"
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/DeliveryCoverage"
+        },
+        "baseline": {
+          "$ref": "#/$defs/ReviewBaseline"
+        },
+        "reviewHref": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "planning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selection": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/ReviewIntentPin"
+                  },
+                  {
+                    "$ref": "#/$defs/ReviewPlanPin"
+                  },
+                  {
+                    "$ref": "#/$defs/ReviewAlternativePin"
+                  }
+                ]
+              },
+              "maxItems": 14,
+              "minItems": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "selection",
+            "sha256"
+          ]
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlan"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
+        "planAuthor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "intentAuthor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
         "id": {
           "type": "string",
           "minLength": 1,
@@ -19564,7 +24670,11 @@ Successful structured output schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "version": {
           "type": "integer",
@@ -19839,6 +24949,1609 @@ Successful structured output schema:
         "expectations"
       ]
     },
+    "DeliveryCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "deliveryManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "agreement": {
+          "type": "string",
+          "enum": [
+            "agreed",
+            "proposed"
+          ]
+        },
+        "acceptance": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "unrecorded"
+          ]
+        },
+        "receiptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 500,
+          "minItems": 0
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "nextOffset": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreementReceiptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s]+$"
+          },
+          "maxItems": 500,
+          "minItems": 0
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "interactionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileVersionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "status": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "receiptIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "interactionId",
+              "status",
+              "receiptIds"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "application": {
+                "$ref": "#/$defs/ReviewExpectationApplication"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "maxItems": 10,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "application",
+              "changes"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "covered",
+                        "failed",
+                        "inconclusive",
+                        "missing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state"
+                  ]
+                },
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "resultId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "outcome": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "requirementRevisionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 100,
+                "minItems": 0
+              },
+              "materialRevisionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "materialRevisionIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "maxItems": 20,
+                      "minItems": 0
+                    },
+                    "criterionIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "maxItems": 100,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state",
+                    "materialRevisionIds"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "independent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "resultId",
+              "outcome",
+              "scope",
+              "requirementRevisionIds",
+              "materialRevisionIds",
+              "findings",
+              "independent"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "lineage": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "unresolved",
+                  "withdrawn",
+                  "changed",
+                  "unchanged"
+                ]
+              },
+              "original": {
+                "$ref": "#/$defs/CoverageCriterion"
+              },
+              "current": {
+                "$ref": "#/$defs/CoverageCriterion"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "profileVersionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 200,
+                "minItems": 0
+              },
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "facts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "maxItems": 20,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "requirementRevisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "claim",
+                        "evidence"
+                      ]
+                    },
+                    "provenance": {
+                      "type": "string",
+                      "enum": [
+                        "observed",
+                        "provider_verified",
+                        "reported"
+                      ]
+                    },
+                    "currency": {
+                      "type": "string",
+                      "enum": [
+                        "current",
+                        "stale",
+                        "revoked"
+                      ]
+                    },
+                    "exact": {
+                      "type": "boolean"
+                    },
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "passed",
+                        "failed",
+                        "unknown"
+                      ]
+                    },
+                    "receiptId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "negative": {
+                      "type": "boolean"
+                    },
+                    "suppliedReport": {
+                      "const": true
+                    },
+                    "actorType": {
+                      "type": "string",
+                      "enum": [
+                        "user",
+                        "agent"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "revisionId",
+                    "requirementRevisionId",
+                    "kind",
+                    "provenance",
+                    "currency",
+                    "exact"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "lineage",
+              "profileVersionIds",
+              "assessmentIds",
+              "facts",
+              "truncated",
+              "records"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "baselineRevisionId",
+        "deliveryManifestSha256",
+        "agreement",
+        "acceptance",
+        "receiptIds",
+        "partial",
+        "nextOffset",
+        "agreementReceiptIds",
+        "responses",
+        "profiles",
+        "assessments",
+        "rows"
+      ]
+    },
+    "ReviewExpectationApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "versionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "bindingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "scope": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "workspace",
+                    "project",
+                    "organization"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "repository"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "ownerId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "ownerId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "stakeholder_group"
+                },
+                "workspaceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "workspaceId",
+                "id"
+              ]
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "sourceEntryKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "maxItems": 10,
+          "minItems": 0
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scope": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ruleId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "scope",
+            "version",
+            "ruleId"
+          ]
+        }
+      },
+      "required": [
+        "profileId",
+        "versionId",
+        "state",
+        "reasons"
+      ]
+    },
+    "CoverageCriterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidenceGuidance": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "requirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "mandatory"
+      ]
+    },
+    "ReviewBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "manifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ReviewIntentPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewPlanPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              }
+            ]
+          },
+          "maxItems": 14,
+          "minItems": 0
+        },
+        "expectations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewExpectationSet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "agreed"
+          ]
+        },
+        "previousRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "phase": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "revision",
+            "phase"
+          ]
+        },
+        "receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 500,
+              "minItems": 1
+            },
+            "interactionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "decisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "outcomeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "ids"
+          ]
+        }
+      },
+      "required": [
+        "revisionId",
+        "manifestSha256",
+        "selection",
+        "expectations",
+        "status"
+      ]
+    },
+    "ReviewPlanPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "id": {
+          "const": "plan"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "reviewId",
+        "kind",
+        "id",
+        "revisionId",
+        "sha256"
+      ]
+    },
+    "ReviewExpectationSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationItem"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "requirement": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "revisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "revisionId",
+                  "sha256"
+                ]
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale",
+              "requirement"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "applications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationApplication"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "reviewId",
+        "revisionId",
+        "sha256",
+        "createdAt",
+        "items",
+        "applications"
+      ]
+    },
+    "ReviewExpectationItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reviewId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "intent",
+                  "step",
+                  "alternative"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revisionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "reviewId",
+              "kind",
+              "id",
+              "revisionId",
+              "sha256"
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "previousRequirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "question",
+            "criterion"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "criterionId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidenceGuidance": {
+          "type": "string",
+          "maxLength": 32768
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "local"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "profile"
+                },
+                "profileId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "bindingId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                }
+              },
+              "required": [
+                "kind",
+                "profileId",
+                "versionId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "policy"
+                },
+                "scope": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "kind",
+                "scope",
+                "version"
+              ]
+            }
+          ]
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewExpectationApplication"
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "criterionIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "adjusted": {
+          "const": true
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "requirement",
+                      "claim",
+                      "evidence"
+                    ]
+                  },
+                  "revisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "revisionId"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "resource"
+                    ]
+                  },
+                  "target": {
+                    "$ref": "#/$defs/ExactTarget"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "target"
+                ]
+              }
+            ]
+          },
+          "maxItems": 20,
+          "minItems": 0
+        },
+        "requirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "revisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "revisionId",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "mandatory",
+        "origin"
+      ]
+    },
+    "ReviewPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "agent"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 59,
+                "minItems": 0
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "reviewVersionId",
+                    "target"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revisionId",
+                    "sha256",
+                    "reviewVersionId"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision",
+                    "version"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "description"
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "title",
+        "narrative"
+      ]
+    },
+    "ReviewIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000,
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "previousRevisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              }
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 0
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "previousRevisionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ]
+              }
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 0
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revisionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "reviewVersionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "id",
+              "revisionId",
+              "sha256",
+              "reviewVersionId"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "version"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "narrative"
+      ]
+    },
     "ReviewSubject": {
       "oneOf": [
         {
@@ -20037,441 +26750,71 @@ Successful structured output schema:
         }
       ]
     },
-    "ReviewExpectationSet": {
+    "ReviewComponentPlacement": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "publicationId",
+        "digest",
+        "packageId",
+        "packageRevisionId",
+        "anchorId",
+        "fallback",
+        "operations"
+      ],
       "properties": {
         "id": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "reviewId": {
+        "title": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "maxLength": 160,
+          "pattern": "\\S"
         },
-        "revisionId": {
+        "publicationId": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "sha256": {
+        "digest": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         },
-        "createdAt": {
+        "packageId": {
           "type": "string",
-          "maxLength": 100
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ReviewExpectationItem"
-          },
-          "maxItems": 100,
-          "minItems": 0
+        "packageRevisionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
         },
-        "applications": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ReviewExpectationApplication"
-          },
-          "maxItems": 100,
-          "minItems": 0
-        }
-      },
-      "required": [
-        "id",
-        "reviewId",
-        "revisionId",
-        "sha256",
-        "createdAt",
-        "items",
-        "applications"
-      ]
-    },
-    "ReviewExpectationItem": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "id": {
+        "anchorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][\\w.:-]{0,127}$"
+        },
+        "fallback": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
+          "maxLength": 2400,
+          "pattern": "\\S"
         },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "question",
-            "criterion"
-          ]
-        },
-        "text": {
-          "type": "string",
-          "maxLength": 32768
-        },
-        "evidenceGuidance": {
-          "type": "string",
-          "maxLength": 32768
-        },
-        "mandatory": {
-          "type": "boolean"
-        },
-        "origin": {
-          "oneOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "local"
-                }
-              },
-              "required": [
-                "kind"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "profile"
-                },
-                "profileId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "versionId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "bindingId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "profileId",
-                "versionId"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "policy"
-                },
-                "scope": {
-                  "type": "string",
-                  "maxLength": 1000
-                },
-                "version": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                }
-              },
-              "required": [
-                "kind",
-                "scope",
-                "version"
-              ]
-            }
-          ]
-        },
-        "origins": {
+        "operations": {
           "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/ReviewExpectationApplication"
-          },
-          "maxItems": 100,
-          "minItems": 0
-        },
-        "criterionIndex": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "adjusted": {
-          "const": true
-        },
-        "support": {
-          "type": "array",
-          "items": {
-            "oneOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "requirement",
-                      "claim",
-                      "evidence"
-                    ]
-                  },
-                  "revisionId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 512,
-                    "pattern": "^[^\\s]+$"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "revisionId"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "resource"
-                    ]
-                  },
-                  "target": {
-                    "$ref": "#/$defs/ExactTarget"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "target"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "readContext",
+              "addContext",
+              "openResource"
             ]
-          },
-          "maxItems": 20,
-          "minItems": 0
-        },
-        "requirement": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            },
-            "revisionId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            },
-            "sha256": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            }
-          },
-          "required": [
-            "id",
-            "revisionId",
-            "sha256"
-          ]
+          }
         }
-      },
-      "required": [
-        "id",
-        "kind",
-        "text",
-        "mandatory",
-        "origin"
-      ]
-    },
-    "ReviewExpectationApplication": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "profileId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "versionId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "state": {
-          "type": "string",
-          "enum": [
-            "applicable",
-            "not_applicable",
-            "unknown"
-          ]
-        },
-        "reasons": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 2000
-          },
-          "maxItems": 100,
-          "minItems": 0
-        },
-        "bindingId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512,
-          "pattern": "^[^\\s]+$"
-        },
-        "scope": {
-          "oneOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "type": "string",
-                  "enum": [
-                    "workspace",
-                    "project",
-                    "organization"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "id"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "type": "string",
-                  "enum": [
-                    "repository"
-                  ]
-                },
-                "id": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "ownerId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                }
-              },
-              "required": [
-                "kind",
-                "id",
-                "ownerId"
-              ]
-            },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "stakeholder_group"
-                },
-                "workspaceId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
-                  "pattern": "^[^\\s]+$"
-                },
-                "id": {
-                  "type": "string",
-                  "maxLength": 80,
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "kind",
-                "workspaceId",
-                "id"
-              ]
-            }
-          ]
-        },
-        "name": {
-          "type": "string",
-          "maxLength": 200
-        },
-        "version": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "mandatory": {
-          "type": "boolean"
-        },
-        "sourceEntryKeys": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "maxItems": 10,
-          "minItems": 0
-        },
-        "policy": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "scope": {
-              "type": "string",
-              "maxLength": 1000
-            },
-            "version": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991
-            },
-            "ruleId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512,
-              "pattern": "^[^\\s]+$"
-            }
-          },
-          "required": [
-            "scope",
-            "version",
-            "ruleId"
-          ]
-        }
-      },
-      "required": [
-        "profileId",
-        "versionId",
-        "state",
-        "reasons"
-      ]
+      }
     },
     "getNativeReviewContextInput": {
       "type": "object",
@@ -20532,6 +26875,16 @@ Successful structured output schema:
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "planningNarrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlanInput"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
         "workspaceId": {
           "type": "string",
           "minLength": 1,
@@ -20548,7 +26901,11 @@ Successful structured output schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "visibility": {
           "type": "string",
@@ -20611,16 +26968,342 @@ Successful structured output schema:
         "title"
       ]
     },
+    "ReviewPlanInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "predecessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "agent"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "maxItems": 59,
+                "minItems": 0
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "reviewVersionId",
+                    "target"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "reviewVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revisionId",
+                    "sha256",
+                    "reviewVersionId"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision",
+                    "version"
+                  ]
+                },
+                "maxItems": 8,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "title",
+              "description"
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "title",
+        "narrative"
+      ]
+    },
     "ReviewExpectationDraft": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -20898,6 +27581,15 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "coverage": {
+          "$ref": "#/$defs/ReviewCoverageQuery"
+        },
+        "includePlan": {
+          "type": "boolean"
+        },
+        "includeIntent": {
+          "type": "boolean"
+        },
         "revisionId": {
           "type": "string",
           "minLength": 1,
@@ -20921,6 +27613,41 @@ Successful structured output schema:
       },
       "required": [
         "reviewId"
+      ]
+    },
+    "ReviewCoverageQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "profileVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "fact": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "baselineRevisionId"
       ]
     },
     "getReviewOutput": {
@@ -20955,7 +27682,11 @@ Successful structured output schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "visibility": {
           "type": "string",
@@ -20994,6 +27725,36 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "deliveryBaselineRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "plan": {
+          "$ref": "#/$defs/ReviewPlanInput"
+        },
+        "intent": {
+          "$ref": "#/$defs/ReviewIntent"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ReviewIntentPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewPlanPin"
+              },
+              {
+                "$ref": "#/$defs/ReviewAlternativePin"
+              }
+            ]
+          },
+          "maxItems": 14,
+          "minItems": 0
+        },
         "title": {
           "type": "string",
           "maxLength": 200,
@@ -21001,7 +27762,11 @@ Successful structured output schema:
         },
         "purposeMarkdown": {
           "type": "string",
-          "maxLength": 32768
+          "maxLength": 32768,
+          "description": "Authored Guide Markdown. Optional commentary-component fenced JSON declarations use ReviewComponentPlacement and are retained by the native exact revision.",
+          "x-commentary-component-placement": {
+            "$ref": "#/$defs/ReviewComponentPlacement"
+          }
         },
         "targets": {
           "type": "array",
@@ -21505,12 +28270,151 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -21774,12 +28678,151 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -22264,12 +29307,151 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "planning": {
+          "const": true
+        },
+        "priorReviewVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "withdrawals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              }
+            },
+            "required": [
+              "priorId",
+              "rationale"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
+        "profileLineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "profileId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "criterionId": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "bindingId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              }
+            },
+            "required": [
+              "priorId",
+              "profileId",
+              "versionId",
+              "criterionId",
+              "bindingId"
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 0
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "priorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "reviewId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "intent",
+                        "step",
+                        "alternative"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "reviewId",
+                    "kind",
+                    "id",
+                    "revisionId",
+                    "sha256"
+                  ]
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -24434,6 +31616,9 @@ Successful structured output schema:
           "maxLength": 512,
           "pattern": "^[^\\s]+$"
         },
+        "includePlan": {
+          "type": "boolean"
+        },
         "revisionId": {
           "type": "string",
           "minLength": 1,
@@ -24883,6 +32068,379 @@ Successful structured output schema:
         "data"
       ]
     },
+    "requestReviewPlanningWorkInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "thread": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewRoomCitation"
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "recipientId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomRequest"
+        }
+      },
+      "required": [
+        "reviewId",
+        "revision",
+        "thread",
+        "message",
+        "citations",
+        "recipientId",
+        "work"
+      ]
+    },
+    "ReviewRoomCitation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "version"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "type": "string",
+              "enum": [
+                "intent",
+                "step",
+                "option",
+                "evaluation"
+              ]
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "criterion"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "entryRevision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "planning"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "resource": {
+              "const": "cell"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "dimension": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "resource",
+            "entry",
+            "dimension"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "guide"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "block": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "selection": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "revision"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "entry"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entry": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "entryRevision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "entry"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "file": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "kind",
+            "revision",
+            "target"
+          ],
+          "dependentRequired": {
+            "line": [
+              "end"
+            ],
+            "end": [
+              "line"
+            ]
+          }
+        }
+      ]
+    },
+    "ReviewRoomRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "request"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
+          ]
+        },
+        "target": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ReviewRoomCitation"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "planning",
+                    "guide",
+                    "source"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target"
+      ]
+    },
+    "requestReviewPlanningWorkOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w.:-]{1,200}$"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "idempotencyReplayed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
     "readReviewRoomInput": {
       "type": "object",
       "additionalProperties": false,
@@ -25058,6 +32616,9 @@ Successful structured output schema:
           "minLength": 1,
           "pattern": "\\S"
         },
+        "work": {
+          "$ref": "#/$defs/ReviewRoomResponse"
+        },
         "citations": {
           "type": "array",
           "items": {
@@ -25148,6 +32709,11 @@ Successful structured output schema:
                 "required": [
                   "proposal"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -25234,6 +32800,11 @@ Successful structured output schema:
                 "required": [
                   "proposal"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -25274,6 +32845,11 @@ Successful structured output schema:
               {
                 "required": [
                   "proposal"
+                ]
+              },
+              {
+                "required": [
+                  "work"
                 ]
               }
             ]
@@ -25319,6 +32895,11 @@ Successful structured output schema:
               {
                 "required": [
                   "messages"
+                ]
+              },
+              {
+                "required": [
+                  "work"
                 ]
               }
             ]
@@ -25369,6 +32950,11 @@ Successful structured output schema:
                 "required": [
                   "messages"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
@@ -25418,134 +33004,67 @@ Successful structured output schema:
                 "required": [
                   "messages"
                 ]
+              },
+              {
+                "required": [
+                  "work"
+                ]
               }
             ]
           }
         }
       ]
     },
-    "ReviewRoomCitation": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "guide"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "section": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "block": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "selection": {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100000
-                },
-                {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 100000
-                }
-              ],
-              "minItems": 2,
-              "maxItems": 2
-            }
-          },
-          "required": [
-            "kind",
-            "revision"
+    "ReviewRoomResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "const": "draft"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "contribute",
+            "challenge",
+            "investigate",
+            "synthesize"
           ]
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "entry"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entry": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "entryRevision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "entry"
-          ]
+        "target": {
+          "$ref": "#/$defs/ReviewRoomCitation"
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "source"
-            },
-            "revision": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            },
-            "target": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "file": {
-              "type": "string",
-              "maxLength": 1000,
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "line": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "end": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            "anchor": {
-              "type": "string",
-              "pattern": "^[\\w.:-]{1,200}$"
-            }
-          },
-          "required": [
-            "kind",
-            "revision",
-            "target"
-          ],
-          "dependentRequired": {
-            "line": [
-              "end"
-            ],
-            "end": [
-              "line"
-            ]
-          }
+        "requestId": {
+          "type": "string",
+          "pattern": "^[\\w.:-]{1,200}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 5000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "declined",
+            "limited"
+          ]
         }
+      },
+      "required": [
+        "phase",
+        "kind",
+        "target",
+        "requestId",
+        "title",
+        "body"
       ]
     },
     "ReviewRoomEntryUpdate": {
@@ -25971,7 +33490,7 @@ Successful structured output schema:
 
 ## `commentary_assessments`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -26020,6 +33539,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -26050,6 +33573,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26081,6 +33608,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26110,6 +33641,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26139,6 +33674,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26168,6 +33707,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26197,6 +33740,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26228,6 +33775,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26259,6 +33810,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26290,6 +33845,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26321,6 +33880,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26352,6 +33915,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26383,6 +33950,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26412,6 +33983,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26441,6 +34016,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26470,6 +34049,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26501,6 +34084,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26532,6 +34119,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26563,6 +34154,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -26601,6 +34196,45 @@ Input schema:
             {
               "type": "null"
             }
+          ]
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "criterionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 100,
+              "minItems": 1
+            },
+            "profileVersionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "bindingId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "criterionIds"
           ]
         }
       },
@@ -26939,6 +34573,17 @@ Input schema:
                                     },
                                     "maxItems": 20,
                                     "minItems": 1
+                                  },
+                                  "criterionIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 512,
+                                      "pattern": "^[^\\s]+$"
+                                    },
+                                    "maxItems": 100,
+                                    "minItems": 1
                                   }
                                 },
                                 "required": [
@@ -27029,6 +34674,36 @@ Input schema:
                                 "limitations": {
                                   "type": "string",
                                   "maxLength": 4000
+                                },
+                                "criteria": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 512,
+                                        "pattern": "^[^\\s]+$"
+                                      },
+                                      "state": {
+                                        "type": "string",
+                                        "enum": [
+                                          "covered",
+                                          "failed",
+                                          "inconclusive",
+                                          "missing"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "state"
+                                    ]
+                                  },
+                                  "maxItems": 100,
+                                  "minItems": 1
                                 }
                               },
                               "required": [
@@ -27268,6 +34943,192 @@ Input schema:
           },
           "maxItems": 100,
           "minItems": 0
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "criterionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 100,
+              "minItems": 1
+            },
+            "profileVersionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "bindingId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "criterionIds"
+          ]
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewVersion": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            "expectationSet": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExactTarget"
+              },
+              "maxItems": 20,
+              "minItems": 1
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "original": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "revisionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "revisionId",
+                      "sha256"
+                    ]
+                  },
+                  "delivered": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512,
+                            "pattern": "^[^\\s]+$"
+                          },
+                          "revisionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512,
+                            "pattern": "^[^\\s]+$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "revisionId",
+                          "sha256"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "original",
+                  "delivered"
+                ]
+              },
+              "maxItems": 100,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "reviewVersion",
+            "expectationSet",
+            "materials",
+            "criteria"
+          ]
+        },
+        "reviewerDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       },
       "required": [
@@ -27736,6 +35597,17 @@ Input schema:
                             },
                             "maxItems": 20,
                             "minItems": 1
+                          },
+                          "criterionIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 512,
+                              "pattern": "^[^\\s]+$"
+                            },
+                            "maxItems": 100,
+                            "minItems": 1
                           }
                         },
                         "required": [
@@ -27826,6 +35698,36 @@ Input schema:
                         "limitations": {
                           "type": "string",
                           "maxLength": 4000
+                        },
+                        "criteria": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 512,
+                                "pattern": "^[^\\s]+$"
+                              },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "covered",
+                                  "failed",
+                                  "inconclusive",
+                                  "missing"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "state"
+                            ]
+                          },
+                          "maxItems": 100,
+                          "minItems": 1
                         }
                       },
                       "required": [
@@ -27993,7 +35895,11 @@ Input schema:
                   "type": "boolean"
                 },
                 "independence": {
-                  "const": "not_established"
+                  "type": "string",
+                  "enum": [
+                    "not_established",
+                    "distinct_owner"
+                  ]
                 }
               },
               "required": [
@@ -28143,6 +36049,17 @@ Input schema:
                     },
                     "maxItems": 20,
                     "minItems": 1
+                  },
+                  "criterionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "maxItems": 100,
+                    "minItems": 1
                   }
                 },
                 "required": [
@@ -28233,6 +36150,36 @@ Input schema:
                 "limitations": {
                   "type": "string",
                   "maxLength": 4000
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "covered",
+                          "failed",
+                          "inconclusive",
+                          "missing"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state"
+                    ]
+                  },
+                  "maxItems": 100,
+                  "minItems": 1
                 }
               },
               "required": [
@@ -29289,7 +37236,11 @@ Successful structured output schema:
                       "type": "boolean"
                     },
                     "independence": {
-                      "const": "not_established"
+                      "type": "string",
+                      "enum": [
+                        "not_established",
+                        "distinct_owner"
+                      ]
                     }
                   },
                   "required": [
@@ -29426,6 +37377,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -29471,6 +37426,45 @@ Successful structured output schema:
             {
               "type": "null"
             }
+          ]
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "criterionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 100,
+              "minItems": 1
+            },
+            "profileVersionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "bindingId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "criterionIds"
           ]
         }
       },
@@ -29809,6 +37803,17 @@ Successful structured output schema:
                                     },
                                     "maxItems": 20,
                                     "minItems": 1
+                                  },
+                                  "criterionIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 512,
+                                      "pattern": "^[^\\s]+$"
+                                    },
+                                    "maxItems": 100,
+                                    "minItems": 1
                                   }
                                 },
                                 "required": [
@@ -29899,6 +37904,36 @@ Successful structured output schema:
                                 "limitations": {
                                   "type": "string",
                                   "maxLength": 4000
+                                },
+                                "criteria": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 512,
+                                        "pattern": "^[^\\s]+$"
+                                      },
+                                      "state": {
+                                        "type": "string",
+                                        "enum": [
+                                          "covered",
+                                          "failed",
+                                          "inconclusive",
+                                          "missing"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "state"
+                                    ]
+                                  },
+                                  "maxItems": 100,
+                                  "minItems": 1
                                 }
                               },
                               "required": [
@@ -30138,6 +38173,192 @@ Successful structured output schema:
           },
           "maxItems": 100,
           "minItems": 0
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baselineRevisionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "criterionIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s]+$"
+              },
+              "maxItems": 100,
+              "minItems": 1
+            },
+            "profileVersionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            },
+            "bindingId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s]+$"
+            }
+          },
+          "required": [
+            "baselineRevisionId",
+            "criterionIds"
+          ]
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewVersion": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            "expectationSet": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "sha256"
+              ]
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ExactTarget"
+              },
+              "maxItems": 20,
+              "minItems": 1
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s]+$"
+                  },
+                  "original": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "revisionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "revisionId",
+                      "sha256"
+                    ]
+                  },
+                  "delivered": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512,
+                            "pattern": "^[^\\s]+$"
+                          },
+                          "revisionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512,
+                            "pattern": "^[^\\s]+$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "revisionId",
+                          "sha256"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "original",
+                  "delivered"
+                ]
+              },
+              "maxItems": 100,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "reviewVersion",
+            "expectationSet",
+            "materials",
+            "criteria"
+          ]
+        },
+        "reviewerDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       },
       "required": [
@@ -30606,6 +38827,17 @@ Successful structured output schema:
                             },
                             "maxItems": 20,
                             "minItems": 1
+                          },
+                          "criterionIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 512,
+                              "pattern": "^[^\\s]+$"
+                            },
+                            "maxItems": 100,
+                            "minItems": 1
                           }
                         },
                         "required": [
@@ -30696,6 +38928,36 @@ Successful structured output schema:
                         "limitations": {
                           "type": "string",
                           "maxLength": 4000
+                        },
+                        "criteria": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 512,
+                                "pattern": "^[^\\s]+$"
+                              },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "covered",
+                                  "failed",
+                                  "inconclusive",
+                                  "missing"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "state"
+                            ]
+                          },
+                          "maxItems": 100,
+                          "minItems": 1
                         }
                       },
                       "required": [
@@ -30863,7 +39125,11 @@ Successful structured output schema:
                   "type": "boolean"
                 },
                 "independence": {
-                  "const": "not_established"
+                  "type": "string",
+                  "enum": [
+                    "not_established",
+                    "distinct_owner"
+                  ]
                 }
               },
               "required": [
@@ -31013,6 +39279,17 @@ Successful structured output schema:
                     },
                     "maxItems": 20,
                     "minItems": 1
+                  },
+                  "criterionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s]+$"
+                    },
+                    "maxItems": 100,
+                    "minItems": 1
                   }
                 },
                 "required": [
@@ -31103,6 +39380,36 @@ Successful structured output schema:
                 "limitations": {
                   "type": "string",
                   "maxLength": 4000
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s]+$"
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "covered",
+                          "failed",
+                          "inconclusive",
+                          "missing"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state"
+                    ]
+                  },
+                  "maxItems": 100,
+                  "minItems": 1
                 }
               },
               "required": [
@@ -32021,7 +40328,7 @@ Successful structured output schema:
 
 ## `commentary_review_profiles`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -32067,6 +40374,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -32097,6 +40408,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32127,6 +40442,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32156,6 +40475,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32185,6 +40508,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32214,6 +40541,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32243,6 +40574,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32274,6 +40609,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32305,6 +40644,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32334,6 +40677,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32363,6 +40710,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32394,6 +40745,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32425,6 +40780,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32454,6 +40813,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32483,6 +40846,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32512,6 +40879,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -32655,6 +41026,33 @@ Input schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -32968,6 +41366,33 @@ Input schema:
               "maxItems": 32,
               "minItems": 0
             },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
             "reviewerCriteria": {
               "type": "string",
               "maxLength": 2000
@@ -33127,6 +41552,33 @@ Input schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -33663,6 +42115,33 @@ Input schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -35007,6 +43486,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -35157,6 +43640,33 @@ Successful structured output schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -35470,6 +43980,33 @@ Successful structured output schema:
               "maxItems": 32,
               "minItems": 0
             },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
             "reviewerCriteria": {
               "type": "string",
               "maxLength": 2000
@@ -35629,6 +44166,33 @@ Successful structured output schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -36165,6 +44729,33 @@ Successful structured output schema:
                 "type": "string",
                 "maxLength": 2000,
                 "minLength": 1
+              },
+              "maxItems": 32,
+              "minItems": 0
+            },
+            "criterionDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "evidenceGuidance": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "id"
+                ]
               },
               "maxItems": 32,
               "minItems": 0
@@ -37247,7 +45838,7 @@ Successful structured output schema:
 
 ## `commentary_projects`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -37308,6 +45899,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -37338,6 +45933,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37368,6 +45967,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37397,6 +46000,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37426,6 +46033,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37455,6 +46066,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37486,6 +46101,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37517,6 +46136,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37546,6 +46169,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37575,6 +46202,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37606,6 +46237,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37637,6 +46272,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37668,6 +46307,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37699,6 +46342,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37730,6 +46377,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37759,6 +46410,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37790,6 +46445,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37821,6 +46480,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37852,6 +46515,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37881,6 +46548,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37912,6 +46583,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37943,6 +46618,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -37972,6 +46651,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38003,6 +46686,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38034,6 +46721,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38063,6 +46754,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38094,6 +46789,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38125,6 +46824,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38154,6 +46857,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38185,6 +46892,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -38214,6 +46925,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -41746,6 +50461,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -44803,7 +53522,7 @@ Successful structured output schema:
 
 ## `commentary_trackers`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -44886,6 +53605,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -44916,6 +53639,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44945,6 +53672,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -44976,6 +53707,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45005,6 +53740,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45036,6 +53775,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45067,6 +53810,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45098,6 +53845,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45127,6 +53878,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45157,6 +53912,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45186,6 +53945,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45215,6 +53978,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45246,6 +54013,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45275,6 +54046,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45304,6 +54079,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45334,6 +54113,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45365,6 +54148,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45396,6 +54183,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45427,6 +54218,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45456,6 +54251,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45485,6 +54284,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45514,6 +54317,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45544,6 +54351,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45575,6 +54386,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45606,6 +54421,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45636,6 +54455,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45667,6 +54490,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45696,6 +54523,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45725,6 +54556,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45755,6 +54590,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45786,6 +54625,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45817,6 +54660,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45846,6 +54693,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45877,6 +54728,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45907,6 +54762,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45938,6 +54797,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45967,6 +54830,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -45998,6 +54865,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46029,6 +54900,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46060,6 +54935,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46091,6 +54970,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46122,6 +55005,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46151,6 +55038,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46180,6 +55071,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46211,6 +55106,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46242,6 +55141,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46273,6 +55176,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46304,6 +55211,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46335,6 +55246,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46366,6 +55281,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46395,6 +55314,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46424,6 +55347,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -46453,6 +55380,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -55443,6 +64374,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -63773,7 +72708,7 @@ Successful structured output schema:
 
 ## `review_package`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. To publish screenshots using only MCP: concatenate literal file bytes in manifest.files order, with each path, MIME, byte length and SHA-256. Call uploads_prepare with workspaceId, total byte length, combined SHA-256 and manifest. Send the bytes as base64 in uploads_chunk (up to 4 MiB of decoded bytes per chunk, increasing offset and each chunk's SHA-256). Call uploads_finalize, then publish with the same uploadId and a commentary_review_package v1 manifest containing Markdown/HTML pages and image assets. Poll get until readiness is ready.
 
 Input schema:
 
@@ -63823,6 +72758,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -63853,6 +72792,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -63883,6 +72826,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -63912,6 +72859,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -63942,6 +72893,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -63972,6 +72927,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64002,6 +72961,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64032,6 +72995,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64061,6 +73028,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64090,6 +73061,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64121,6 +73096,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64150,6 +73129,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64179,6 +73162,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64209,6 +73196,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64238,6 +73229,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64267,6 +73262,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64296,6 +73295,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64325,6 +73328,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64354,6 +73361,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -64383,6 +73394,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -68501,6 +77516,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -72188,7 +81207,7 @@ Successful structured output schema:
 
 ## `project_review_session`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -72242,6 +81261,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -72272,6 +81295,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72302,6 +81329,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72331,6 +81362,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72360,6 +81395,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72389,6 +81428,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72420,6 +81463,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72449,6 +81496,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72480,6 +81531,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72511,6 +81566,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72542,6 +81601,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72571,6 +81634,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72600,6 +81667,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72631,6 +81702,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72662,6 +81737,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72691,6 +81770,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72722,6 +81805,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72751,6 +81838,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72782,6 +81873,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72813,6 +81908,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72844,6 +81943,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72873,6 +81976,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72902,6 +82009,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -72931,6 +82042,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -76207,6 +85322,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -79039,7 +88158,7 @@ Successful structured output schema:
 
 ## `codebase_review`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -79083,6 +88202,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -79113,6 +88236,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79143,6 +88270,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79172,6 +88303,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79201,6 +88336,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79230,6 +88369,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79259,6 +88402,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79290,6 +88437,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79321,6 +88472,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79352,6 +88507,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79381,6 +88540,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79410,6 +88573,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79439,6 +88606,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -79469,6 +88640,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -81652,6 +90827,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [
@@ -83509,7 +92688,7 @@ Successful structured output schema:
 
 ## `project_evidence`
 
-Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported; local filesystem collection/watch requires CLI. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts.
+Authorized domain actions. Supply the selected action's full parameters in input; etag and idempotencyKey are transport controls. Linked source access is independent. Literal bounded uploads are supported. Agent reports cannot create human Decisions. Use Interaction tools for human requests and immutable receipts. Local filesystem collection and watching use the CLI.
 
 Input schema:
 
@@ -83565,6 +92744,10 @@ Input schema:
     "actingAgentId": {
       "type": "string",
       "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+    },
+    "actingWorkspaceId": {
+      "type": "string",
+      "description": "Workspace ID for an all-agents connection acting without a named agent."
     }
   },
   "required": [
@@ -83595,6 +92778,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83625,6 +92812,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83655,6 +92846,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83685,6 +92880,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83714,6 +92913,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83743,6 +92946,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83774,6 +92981,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83805,6 +93016,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83834,6 +93049,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83863,6 +93082,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83894,6 +93117,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83925,6 +93152,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83954,6 +93185,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -83983,6 +93218,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84014,6 +93253,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84045,6 +93288,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84074,6 +93321,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84105,6 +93356,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84134,6 +93389,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84163,6 +93422,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84193,6 +93456,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84224,6 +93491,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84253,6 +93524,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84284,6 +93559,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -84315,6 +93594,10 @@ Input schema:
         "actingAgentId": {
           "type": "string",
           "description": "Stable agent ID from commentary_agents for this task on a shared connection."
+        },
+        "actingWorkspaceId": {
+          "type": "string",
+          "description": "Workspace ID for an all-agents connection acting without a named agent."
         }
       },
       "required": [
@@ -88391,6 +97674,10 @@ Successful structured output schema:
             "string",
             "null"
           ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
         }
       },
       "required": [

@@ -5,8 +5,8 @@ slug: build/review-conversations
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 Discover the deployed `commentary_reviews` actions with the current credential.
@@ -85,4 +85,4 @@ committed replies. Access remains subject to the Review and source grants.
 
 See [use Review guides](/docs/use/review-guides) and [CLI setup](/docs/build/cli).
 
-For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.9.0/skills/commentary-project-feedback-loop/references/review-responder.md).
+For installation, operating limits and the host adapter, see the [released responder skill](https://github.com/commentary-dev/commentary-skills/blob/v0.10.0/skills/commentary-project-feedback-loop/references/review-responder.md).

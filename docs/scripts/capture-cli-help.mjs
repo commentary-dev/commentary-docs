@@ -6,12 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACKAGE_NAME = "@commentary-dev/cli";
-const PACKAGE_VERSION = "0.7.0";
-const DIST_SHA256 = "93711c65e1422027ef6f325ef917d83832d8f019f0c6c209718c870f179242d5";
-const TARBALL_SHA256 = "e8c203ce7087cce5bbb70f835cd768419f487dd2ba91cf4da5a22bf903a036d1";
-const APP_BASELINE_SHA = "94e51feebfd018a10906b904c0c3ed190c18e9a7";
+const PACKAGE_VERSION = "0.8.0";
+const DIST_SHA256 = "75753c5f502fd4dbddbc0c48b833f65415d64c39856f10d76c0beb775a237179";
+const TARBALL_SHA256 = "aa9b03816acbd7c4291c97b65d96befc0c2db9a8ad66da8a685252a51b71b274";
+const APP_BASELINE_SHA = "17463bd5326b46af7b6c83c2b76f99fb6f406300";
 const SOURCE_DOC = "docs/commentary-cli.md";
-const CAPTURE_DATE = "2026-12-20";
+const CAPTURE_DATE = "2026-12-24";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultOutputRoot = path.resolve(scriptDir, "../..");
 const runFile = promisify(execFile);

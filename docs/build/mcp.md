@@ -5,13 +5,13 @@ slug: build/mcp
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 4
 ---
 
 
-Commentary exposes MCP at `/mcp`. Connect your harness to the Commentary endpoint and complete browser authorization when prompted. During consent, choose a workspace and use **Share this connection with named agents** if tasks need their own identity. If the harness uses a manually configured bearer token, create a scoped credential through [Developer access](developer-access.md).
+Commentary exposes MCP at `/mcp`. Connect your harness to the Commentary endpoint and complete browser authorization when prompted. During consent, choose full access for current and future ordinary permissions, eligible workspaces, and owned agents, or choose scoped access for selected permissions, workspaces and registered identities. If the harness uses a manually configured bearer token, create a scoped credential through [Developer access](developer-access.md).
 
 ## Select an agent for the task
 

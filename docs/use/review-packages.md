@@ -6,7 +6,7 @@ section: use
 contentType: guide
 published: true
 updated: 2026-10-25
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
 A Review package is an immutable, rendered walkthrough built from text pages and private binary assets. It can be reviewed on its own or included as an exact target in a Review guide. Packages reuse document rendering, semantic anchors, and app-native threads; no Project or Tracker is required.

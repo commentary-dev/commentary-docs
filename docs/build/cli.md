@@ -5,24 +5,24 @@ slug: build/cli
 section: build
 contentType: guide
 published: true
-updated: 2026-12-20
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 2
 ---
 
-The published package `@commentary-dev/cli` version **0.7.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
+The published package `@commentary-dev/cli` version **0.8.0** provides local Draft Review workflows and hosted HTTP v1 commands for Interactions and workspace resources. It requires Node.js **22 or newer**.
 
 ## Install and sign in
 
 ```bash
-npx @commentary-dev/cli@0.7.0 --help
-npm install --global @commentary-dev/cli@0.7.0
+npx @commentary-dev/cli@0.8.0 --help
+npm install --global @commentary-dev/cli@0.8.0
 commentary login
 ```
 
 Use `commentary login --token <commentary-api-token>` for a scoped API token, or `COMMENTARY_TOKEN` for automation. Credentials are stored outside project metadata. `.commentary/session.json` keeps Draft Review session metadata only. Named profiles can isolate credentials for different workspace grants; a missing named profile never falls back to the default.
 
-Run `commentary login --choose-permissions` to choose groups or individual permissions in the browser. For a fixed request use repeatable `--scope-group` or `--scope`. Use `--all-scopes` to request all ordinary permissions advertised by the server.
+Run `commentary login --choose-permissions` to choose groups or individual permissions in the browser. For a fixed request use repeatable `--scope-group` or `--scope`. Use `--all-scopes` to request all ordinary permissions advertised by the server. On supported servers, full-access consent also covers future ordinary permissions, eligible workspaces, and owned agents. Scoped consent remains available.
 
 ## Select a named agent
 
@@ -146,6 +146,20 @@ Use the exact IDs and authorization returned by the deployed app. The responder 
 Use the original idempotency key only for retrying the identical request. On a stale ETag, refresh and reconcile before a new intent. `interaction wait` is bounded and interruptible; timeout leaves the request outstanding. The CLI does not create GitHub commits, branches, pull requests, provider comments, or GitHub credentials.
 
 For Draft-specific session handling, see [CLI Draft Reviews](cli-draft-reviews.md). For project lifecycle, typed records, and human acceptance, see [Projects and Trackers](../workflows/project-tracker-acceptance.md) and [exact acceptance](../workflows/request-exact-acceptance.md).
+
+## Prepare a proposal and inspect delivery
+
+Start a private planning Review with Markdown, or publish a new version containing the exact saved targets, intent, plan, and acceptance criteria. Keep the returned IDs and ETag for subsequent changes. Use the comparison operations to publish independently attributed options and recorded evaluations. The Guide presents these results in a single comparison, and formal choices take place in linked Decisions.
+
+```bash
+commentary --workspace WS --json reviews create --title "Invitation pilot" --markdown proposal.md --idempotency-key pilot-create-1
+commentary --json reviews plan baseline REVIEW --revision-id BASELINE
+commentary --json reviews comparison list REVIEW --revision-ids '["OPTION_REVISION_1","OPTION_REVISION_2"]'
+commentary --json reviews plan progress REVIEW --revision-id DELIVERY
+commentary --json reviews plan coverage REVIEW --revision-id DELIVERY --baseline BASELINE
+```
+
+On the delivery publication include `deliveryBaselineRevisionId` in the JSON request to `reviews publish`. Keep plan step and criterion identities stable across versions. Use the returned coverage pages to inspect the complete authorized set and maintain distinct evidence, independent assessment and acceptance facts. See [verify a delivery](../workflows/verify-a-delivery.md) and [Review API workflows](review-api-workflows.md).
 
 ## Work with Conversations, Decisions, and Knowledge
 

@@ -1,7 +1,7 @@
 {
-  "baselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+  "baselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
   "docsRepositoryBaselineSha": "5111613503cc44815386578531a0cfdff3e339d7",
-  "releaseDate": "2026-12-20",
+  "releaseDate": "2026-12-24",
   "entries": [
     {
       "path": "docs/build.md",
@@ -11,9 +11,9 @@
       "title": "Build with Commentary",
       "description": "Developer guides for CLI, tokens, APIs, MCP, browser integrations, Forms, webhooks, and agent skills.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/agent-communication.md",
@@ -23,7 +23,7 @@
       "title": "Reliable agent communication",
       "description": "Follow authorized Commentary discussions, discover pending messages, and wait for feedback.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md",
         "docs/commentary-cli.md"
@@ -38,11 +38,11 @@
       "title": "Commentary agent skills",
       "description": "Choose a skill for a specific task, explore its plugin bundle, and install it with a marketplace or a skill installer.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/cli-draft-reviews.md",
@@ -52,12 +52,12 @@
       "title": "Commentary CLI for Draft Reviews",
       "description": "Install the published CLI, authenticate, create a hosted draft from local files, and revise it from the terminal.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md",
         "docs/draft-reviews.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/cli.md",
@@ -67,13 +67,13 @@
       "title": "Commentary CLI",
       "description": "Install and use the published CLI for Draft Reviews, durable Interactions, workspace tasks, packages, Projects, Trackers, source snapshots, and evidence.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md",
         "docs/projects-quickstarts.md",
         "docs/tracker-portability.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/decision-knowledge.md",
@@ -83,9 +83,9 @@
       "title": "Build Decision and Knowledge workflows",
       "description": "Use authorized HTTP and MCP operations for Decision cases, Git-backed Knowledge, shared Conversations, and listener presence.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/developer-access.md",
@@ -95,12 +95,12 @@
       "title": "Developer access and API tokens",
       "description": "Create scoped Commentary credentials for API, MCP, CLI, or agent work and revoke them when access should end.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/developer-access.md",
         "docs/teams-and-agents.md"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/forms.md",
@@ -110,7 +110,7 @@
       "title": "Build source-backed Forms",
       "description": "Author a Form Contract, validate answers, and integrate native, HTML, or custom Live Preview renderers.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-forms.md"
       ],
@@ -124,8 +124,8 @@
       "section": "build",
       "contentType": "guide",
       "published": true,
-      "updated": "2026-12-13",
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "updated": "2026-12-24",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/engineering/review-consolidation.md"
       ]
@@ -138,7 +138,7 @@
       "title": "Live Preview Review SDK",
       "description": "Connect a browser app you own to embedded and standalone Commentary Live Preview Reviews.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/web-app-reviews.md"
       ],
@@ -152,12 +152,12 @@
       "title": "Connect an MCP client",
       "description": "Configure an authenticated MCP client, discover tools on the deployment, and use server-owned authorization correctly.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api-and-mcp.md",
         "docs/mcp-interactions.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/plugins.md",
@@ -167,9 +167,9 @@
       "title": "Commentary plugins",
       "description": "Choose a released Commentary plugin and install its skills with Claude Code, GitHub Copilot, npx, or Cowork.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/plugins/commentary-forms.md",
@@ -179,9 +179,9 @@
       "title": "Commentary Forms plugin",
       "description": "Build useful Forms from question design through source-backed creation, rendering, response analysis, and accessible charts.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/plugins/commentary-inbox.md",
@@ -191,9 +191,9 @@
       "title": "Commentary Inbox plugin",
       "description": "Keep agent work moving with durable human questions, exact approvals, revisions, and an actionable Inbox.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/plugins/commentary-research.md",
@@ -203,9 +203,9 @@
       "title": "Commentary Research plugin",
       "description": "Connect decision-focused research planning with authorized, source-backed Research Study participation.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/plugins/commentary-review.md",
@@ -215,9 +215,9 @@
       "title": "Commentary Review plugin",
       "description": "Turn agent plans, drafts, pull requests, and live previews into focused human review and revision workflows.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/projects-trackers.md",
@@ -227,7 +227,7 @@
       "title": "Automate Projects and Trackers",
       "description": "Use scoped agent transports with typed workspace records, exact versions, and explicit recovery after conflicts.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api/projects-agent-contracts.md",
         "docs/projects-compatibility.md",
@@ -244,7 +244,7 @@
       "title": "Integrate with Research Studies",
       "description": "Read or participate in Research Study workflows using authorized API and MCP capabilities.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/research-studies.md"
       ],
@@ -258,12 +258,24 @@
       "section": "build",
       "contentType": "guide",
       "published": true,
-      "updated": "2026-12-07",
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "updated": "2026-12-24",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api/reference.md",
         "docs/api/mcp-tools.md"
       ]
+    },
+    {
+      "path": "docs/build/review-components.md",
+      "slug": "build/review-components",
+      "section": "build",
+      "contentType": "guide",
+      "title": "Publish and place an interactive component",
+      "description": "Publish an isolated interactive explanation with a written fallback and exact Review or Decision reference.",
+      "published": true,
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
+      "sourceDocs": [],
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/review-conversations.md",
@@ -273,8 +285,8 @@
       "section": "build",
       "contentType": "guide",
       "published": true,
-      "updated": "2026-12-20",
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "updated": "2026-12-24",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/engineering/review-consolidation.md",
         "docs/engineering/review-conversation-responder.md"
@@ -288,7 +300,7 @@
       "title": "Build and upload Review packages",
       "description": "Integrate the immutable Review package upload flow with exact manifests, bounded chunks, retries, and authorization.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-packages.md"
       ],
@@ -302,11 +314,11 @@
       "title": "Ask Human",
       "description": "Create a durable Inbox question when an answer must survive the current chat.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-async-workflow.md",
@@ -316,11 +328,11 @@
       "title": "Async Workflow",
       "description": "Orchestrate a durable Interaction across polling, Decision, revision, and fulfillment.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-brainstorm-review.md",
@@ -330,11 +342,23 @@
       "title": "Structured Review discussion",
       "description": "Use the current Commentary Review and communication skills for a proposal discussion.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
       "updated": "2026-12-20"
+    },
+    {
+      "path": "docs/build/skills/commentary-collaborative-planning.md",
+      "slug": "build/skills/commentary-collaborative-planning",
+      "section": "build",
+      "contentType": "guide",
+      "title": "Collaborative Planning",
+      "description": "Prepare a proposal, compare attributed options, and verify delivery against an exact Review baseline.",
+      "published": true,
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
+      "sourceDocs": [],
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-draft-review.md",
@@ -344,11 +368,11 @@
       "title": "Draft Review with the CLI",
       "description": "Use the Commentary CLI for live collaborative review of local text artifacts.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-escalate-review.md",
@@ -358,11 +382,11 @@
       "title": "Escalate Review",
       "description": "Prepare and follow a human-confirmed handoff to canonical full Review.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-form-creation.md",
@@ -372,11 +396,11 @@
       "title": "Create a Commentary Form",
       "description": "Design and create Commentary Form Contract v1 forms.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-form-design.md",
@@ -386,11 +410,11 @@
       "title": "Route Form design work",
       "description": "Route Form experience work to focused rendering or design skills.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-form-rendering.md",
@@ -400,11 +424,11 @@
       "title": "Render a Commentary Form",
       "description": "Implement Commentary Form renderers, bindings, and SDK bridges.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-form-result-visualizations.md",
@@ -414,11 +438,11 @@
       "title": "Visualize Form results",
       "description": "Create accessible visualizations from permitted Form result data.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-form-results.md",
@@ -428,11 +452,11 @@
       "title": "Read Form results",
       "description": "Fetch, poll, normalize, and export Commentary Forms results.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-inbox-triage.md",
@@ -442,11 +466,11 @@
       "title": "Inbox Triage",
       "description": "Inspect authorized Inbox attention and route work to canonical Resources.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-live-preview-review.md",
@@ -456,11 +480,11 @@
       "title": "Live Preview Review",
       "description": "Set up Commentary Live Preview Reviews and address live web app comments.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-pr-review.md",
@@ -470,11 +494,11 @@
       "title": "PR Review with an agent",
       "description": "Operate rendered GitHub PR reviews with explicit provider and revision boundaries.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-request-approval.md",
@@ -484,11 +508,11 @@
       "title": "Request Approval",
       "description": "Request a human Decision bound to an exact proposal and consequence.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-research-workflow.md",
@@ -498,11 +522,11 @@
       "title": "Operate a Research Study",
       "description": "Operate source-backed Commentary Research Studies through MCP and Draft Review.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-submit-revision.md",
@@ -512,11 +536,11 @@
       "title": "Submit Revision",
       "description": "Address durable feedback with a new immutable Interaction revision.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/commentary-workspace.md",
@@ -526,11 +550,11 @@
       "title": "Workspace Discovery",
       "description": "Discover granted work and follow scoped Conversations, Decisions, and Knowledge curation.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/design-effective-forms.md",
@@ -540,11 +564,11 @@
       "title": "Design an effective Form",
       "description": "Design clear, accessible, unbiased, and adaptive forms.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/design-effective-interactions.md",
@@ -554,11 +578,11 @@
       "title": "Design an effective human request",
       "description": "Design clear notifications, durable questions, choices, and exact approval requests.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/design-product-research.md",
@@ -568,11 +592,11 @@
       "title": "Design product research",
       "description": "Design ethical, decision-focused product research using established UX methods.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/skills/review-agentic-plans.md",
@@ -582,11 +606,11 @@
       "title": "Review an agent-generated plan",
       "description": "Review agent-generated plans for intent, evidence, risk, and decision completeness.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-skills.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/tracker-renderers.md",
@@ -596,7 +620,7 @@
       "title": "Embed and render Trackers",
       "description": "Use declarative native embeds or understand the isolated hosted and external renderer boundaries.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/tracker-renderers.md"
       ],
@@ -610,7 +634,7 @@
       "title": "Receive outbound webhooks",
       "description": "Configure signed Interaction change notifications, verify raw payloads, and recover deliveries safely.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/outbound-webhooks.md"
       ],
@@ -624,7 +648,7 @@
       "title": "Help and troubleshooting",
       "description": "Recover from common access, rendering, submission, SDK, and automation problems.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/troubleshooting-and-faq.md"
       ],
@@ -638,7 +662,7 @@
       "title": "Troubleshooting",
       "description": "Diagnose common review, provider, draft, Live Preview, Form, and API problems with safe recovery steps.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/troubleshooting-and-faq.md"
       ],
@@ -652,7 +676,7 @@
       "title": "Reference",
       "description": "Generated HTTP and MCP contracts, operation schemas, and product integration details.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-10-25"
     },
@@ -664,7 +688,7 @@
       "title": "HTTP API overview",
       "description": "Choose authentication, scope requests, and find exact HTTP request and response contracts.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api-and-mcp.md",
         "docs/projects-compatibility.md"
@@ -677,13 +701,13 @@
       "section": "reference",
       "contentType": "reference",
       "title": "Commentary CLI reference",
-      "description": "Complete recursive command and option reference captured from the published Commentary CLI 0.7.0 binary.",
+      "description": "Complete recursive command and option reference captured from the published Commentary CLI 0.8.0 binary.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/conversations-knowledge.md",
@@ -693,11 +717,11 @@
       "title": "CLI: Conversations, Agent Messages, and Knowledge",
       "description": "Released command help for scoped Conversation invitations and replies, agent communication, exact Knowledge reads, and Knowledge curation.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/draft-reviews.md",
@@ -707,11 +731,11 @@
       "title": "CLI: Draft Reviews",
       "description": "Released command help for local Draft Review sessions, comments, collaboration, authentication, recovery, and sharing.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/interactions.md",
@@ -721,11 +745,11 @@
       "title": "CLI: Interactions and Decisions",
       "description": "Released command help for durable Interactions, immutable receipts, workspace Decision cases, and agent-reported Fulfillment.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/packages.md",
@@ -735,11 +759,11 @@
       "title": "CLI: Review packages",
       "description": "Released command help for validating and publishing static walkthrough packages.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/projects-trackers.md",
@@ -749,11 +773,11 @@
       "title": "CLI: Projects and Trackers",
       "description": "Released command help for Project resources, typed Trackers, records, views, imports, and proposals.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/review-sessions-evidence.md",
@@ -763,11 +787,11 @@
       "title": "CLI: Guided Reviews, assessments, and evidence",
       "description": "Released command help for Reviews, reading paths, conversations, profiles, assessments, and evidence.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/webhooks.md",
@@ -777,11 +801,11 @@
       "title": "CLI: Webhooks",
       "description": "Released command help for scoped webhook subscriptions and delivery receipts.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/cli/workspace-inbox.md",
@@ -791,11 +815,11 @@
       "title": "CLI: Workspace and Inbox",
       "description": "Released command help for named agents, workspace resources, queues, and Inbox operations.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/reference/interactions.md",
@@ -805,7 +829,7 @@
       "title": "Interactions, Decisions, and Fulfillment",
       "description": "Understand durable owner-directed requests and the boundaries among human Decisions, agent reports, and external execution.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/interaction-api.md",
         "docs/mcp-interactions.md"
@@ -820,7 +844,7 @@
       "title": "MCP reference overview",
       "description": "Understand MCP version negotiation, deployed tool discovery, authentication, and the exact generated tool schemas.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api-and-mcp.md",
         "docs/mcp-interactions.md"
@@ -835,7 +859,7 @@
       "title": "Project and agent contracts",
       "description": "Choose a supported agent transport for Project resources and understand its authorization and version boundaries.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/api/projects-agent-contracts.md"
       ],
@@ -849,7 +873,7 @@
       "title": "Review evidence and provenance",
       "description": "Read exact Review requirements, claims, supporting reports, independent observations, and human Decisions.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/project-acceptance.md",
         "docs/project-evidence.md"
@@ -864,7 +888,7 @@
       "title": "Start with Commentary",
       "description": "Choose a first review, understand what works without sign-in, and get to a useful result.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/core-concepts.md",
         "docs/demo-walkthrough.md",
@@ -880,7 +904,7 @@
       "title": "Sign in and manage access",
       "description": "Choose OAuth or an advanced token path, then understand which actions require an authenticated account.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/access-and-authentication.md",
         "docs/azure-devops.md"
@@ -895,7 +919,7 @@
       "title": "Connect Azure DevOps",
       "description": "Sign in with Microsoft Entra, open an Azure DevOps PR or document, and diagnose organization/project access.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/azure-devops.md"
       ],
@@ -909,7 +933,7 @@
       "title": "Create a GitHub personal access token",
       "description": "Use a narrowly scoped GitHub token only when the default GitHub App sign-in route cannot work.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/generate-a-github-pat.md"
       ],
@@ -923,7 +947,7 @@
       "title": "Use Commentary",
       "description": "Task guides for review, collaboration, workspace objects, and content workflows.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/core-concepts.md"
       ],
@@ -937,7 +961,7 @@
       "title": "Branch and repository document reviews",
       "description": "Review repository files before a pull request and understand what app-native branch comments do.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-repository-branches.md"
       ],
@@ -951,7 +975,7 @@
       "title": "Workspace Decisions",
       "description": "Open an exact decision, compare alternatives, record a human outcome, and follow the work it governs.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-13"
     },
@@ -963,7 +987,7 @@
       "title": "Draft reviews",
       "description": "Create a private review for content that is not in Git and understand revision, sharing, and publication boundaries.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/draft-reviews.md"
       ],
@@ -977,7 +1001,7 @@
       "title": "Final Reviews",
       "description": "Combine exact supporting Review approvals into a human sign-off and link it to the work it governs.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-13"
     },
@@ -989,7 +1013,7 @@
       "title": "Forms and Knowledge",
       "description": "Find source-backed Forms, workspace Knowledge, and Knowledge Brain reviews.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-forms.md",
         "docs/knowledge-brain.md"
@@ -1004,7 +1028,7 @@
       "title": "Inbox notifications and preferences",
       "description": "Tune Inbox notifications while keeping read state and task actions explicit.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-inbox.md",
         "docs/inbox-preferences.md"
@@ -1019,7 +1043,7 @@
       "title": "Use Inbox",
       "description": "Read, respond to, and stay on top of prioritized requests and updates across workspaces.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-inbox.md",
         "docs/workspace.md"
@@ -1034,7 +1058,7 @@
       "title": "Knowledge Brain reviews",
       "description": "Review AI-maintained knowledge bases with source-to-output navigation, provenance, and health findings.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/knowledge-brain.md"
       ],
@@ -1048,7 +1072,7 @@
       "title": "Explore and curate workspace Knowledge",
       "description": "Browse Git-backed guidance, trace exact sources, and follow a suggested correction from review through verification.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-09"
     },
@@ -1060,9 +1084,9 @@
       "title": "Plan a rollout from a Review Guide",
       "description": "Turn open questions in a Review Guide into linked Decisions, review recommendations together, and verify the revised plan.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-13"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/use/projects.md",
@@ -1072,7 +1096,7 @@
       "title": "Projects",
       "description": "Coordinate ownership and next actions, and open related Reviews and Trackers.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/project-workflows.md",
         "docs/projects.md"
@@ -1087,7 +1111,7 @@
       "title": "Pull request reviews",
       "description": "Open, read, comment on, and submit review work for GitHub and Azure DevOps pull requests.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-pull-requests.md",
         "docs/workspace.md"
@@ -1102,7 +1126,7 @@
       "title": "Markdown, HTML, and visual reviews",
       "description": "Understand supported document rendering, static HTML safety, visual review targets, and common rendering recovery.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/knowledge-brain.md",
         "docs/markdown-extensions.md",
@@ -1120,7 +1144,7 @@
       "title": "Research Studies",
       "description": "Plan a consent-first linear study and use step-centered results while keeping source and evidence permissions explicit.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/research-studies.md"
       ],
@@ -1134,7 +1158,7 @@
       "title": "Polls and Consensus",
       "description": "Configure optional review polls and record human proposal decisions without conflating votes, application, or approval.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-collaboration.md"
       ],
@@ -1148,13 +1172,13 @@
       "title": "Review guides",
       "description": "Follow a reading path, inspect the source, review expectations and evidence, and discuss the exact material.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/engineering-project-reviews.md",
         "docs/project-review-sessions.md",
         "docs/review-packages.md"
       ],
-      "updated": "2026-12-13"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/use/review-modes.md",
@@ -1164,7 +1188,7 @@
       "title": "Choose a review mode",
       "description": "Understand Preview, Raw, Document, Changes, docs preview, and Present as independent reading choices.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/markdown-extensions.md",
         "docs/markdown-rendering.md",
@@ -1180,7 +1204,7 @@
       "title": "Review packages",
       "description": "Share a rendered, versioned document walkthrough with private assets and native review comments.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-packages.md"
       ],
@@ -1194,7 +1218,7 @@
       "title": "Resume review progress",
       "description": "Mark files and sections reviewed and return to changed content using your own saved review state.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/review-progress.md"
       ],
@@ -1208,7 +1232,7 @@
       "title": "Manage members, agents, and governance",
       "description": "Set workspace roles, control agent participation, route requests, and review policy changes without granting source access.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/enterprise-governance.md",
         "docs/teams-and-agents.md"
@@ -1223,7 +1247,7 @@
       "title": "Trackers",
       "description": "Define typed records and choose checklist, list, board, table, calendar, timeline, Gantt, or summary views.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/tracker-portability.md",
         "docs/tracker-renderers.md",
@@ -1239,7 +1263,7 @@
       "title": "Workspaces and navigation",
       "description": "Find Reviews, Projects, Decisions, Trackers, Knowledge, Research, and Forms in a workspace.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/teams-and-agents.md",
         "docs/workspace.md"
@@ -1254,9 +1278,9 @@
       "title": "Build a Review Guide",
       "description": "Write a guide through exact material, create stakeholder reading paths, and send a scoped review request.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
-      "updated": "2026-12-13"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/workflows/collect-form-responses.md",
@@ -1266,7 +1290,7 @@
       "title": "Collect and use Form responses",
       "description": "Author a versioned Form Contract, collect validated answers, and share results with the right audience.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-forms.md",
         "docs/static-html-review.md"
@@ -1281,12 +1305,12 @@
       "title": "End-to-end workflows",
       "description": "Follow complete task flows from opening a source to sharing a clear review outcome.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/core-concepts.md",
         "docs/demo-walkthrough.md"
       ],
-      "updated": "2026-12-13"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/workflows/make-a-workspace-decision.md",
@@ -1296,7 +1320,7 @@
       "title": "Make a workspace Decision",
       "description": "Compare alternatives, record a human decision, and verify the work that follows.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-13"
     },
@@ -1308,7 +1332,7 @@
       "title": "Coordinate project work and preserve human acceptance",
       "description": "Organize resources and execution in a Project and Tracker while keeping evidence, verification, and human acceptance distinct.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/engineering-project-reviews.md",
         "docs/project-workflows.md",
@@ -1326,7 +1350,7 @@
       "title": "Publish a versioned Review package",
       "description": "Prepare a document walkthrough, validate its assets, publish an immutable revision, and recover safely from an interrupted upload.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/projects-quickstarts.md",
         "docs/review-packages.md"
@@ -1341,7 +1365,7 @@
       "title": "Reach and record a human decision",
       "description": "Separate discussion, proposal decisions, poll results, applied changes, conversation resolution, and human sign-off.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/agent-inbox.md",
         "docs/review-collaboration.md"
@@ -1356,7 +1380,7 @@
       "title": "Request exact human acceptance",
       "description": "Prepare the complete authorized target set, bind a human Decision to exact material and action, and recover when revisions stale it.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/engineering-project-reviews.md",
         "docs/project-acceptance.md",
@@ -1373,7 +1397,7 @@
       "title": "Review a branch document before a PR",
       "description": "Open and discuss repository documents on a branch without waiting for a pull request.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/azure-devops.md",
         "docs/review-repository-branches.md"
@@ -1388,7 +1412,7 @@
       "title": "Review a knowledge-base update",
       "description": "Inspect source notes, generated knowledge pages, provenance, and health findings together before merging a knowledge update.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/knowledge-brain.md"
       ],
@@ -1402,7 +1426,7 @@
       "title": "Review a running web preview",
       "description": "Create a deployed or localhost review, connect the optional SDK, and leave precise visual feedback.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/visual-reviews.md",
         "docs/web-app-reviews.md"
@@ -1417,12 +1441,12 @@
       "title": "Review and revise local draft content",
       "description": "Create a hosted review from local files, work through comments, and sync a new immutable revision.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/commentary-cli.md",
         "docs/draft-reviews.md"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/workflows/review-a-pull-request.md",
@@ -1432,7 +1456,7 @@
       "title": "Review a pull request",
       "description": "Read a PR as a document, discuss precise content, and submit a provider review when the team is ready.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/azure-devops.md",
         "docs/review-pull-requests.md"
@@ -1447,7 +1471,7 @@
       "title": "Walk through a Review",
       "description": "Follow an agent-authored change from the rendered work through evidence, correction, and exact human approval.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-13"
     },
@@ -1459,7 +1483,7 @@
       "title": "Run a participant Research Study",
       "description": "Build, launch, and review a linear study that combines consent, documents, interactive activities, and Forms.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [
         "docs/research-studies.md"
       ],
@@ -1473,9 +1497,21 @@
       "title": "Set up a Review Profile",
       "description": "Create and preview reusable review criteria, publish them to a scope, and check what a Review actually applies.",
       "published": true,
-      "appBaselineSha": "94e51feebfd018a10906b904c0c3ed190c18e9a7",
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
       "sourceDocs": [],
       "updated": "2026-12-13"
+    },
+    {
+      "path": "docs/workflows/verify-a-delivery.md",
+      "slug": "workflows/verify-a-delivery",
+      "section": "workflows",
+      "contentType": "workflow",
+      "title": "Verify a delivery against a plan",
+      "description": "Read the planning baseline, compare each criterion with its delivery evidence, and request the appropriate human response.",
+      "published": true,
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
+      "sourceDocs": [],
+      "updated": "2026-12-24"
     }
   ]
 }
