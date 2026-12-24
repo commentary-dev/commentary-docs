@@ -5,7 +5,7 @@ slug: build/forms
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
+updated: 2026-12-24
 appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 6
 ---
@@ -23,17 +23,18 @@ The server is authoritative for final validation. Client-side validation improve
 
 - **Native renderer:** use Markdown/MDX form blocks or standalone contracts for Commentary's built-in renderer.
 - **Static HTML binding:** mark supported fields with `data-commentary-field`; sanitized controls use the parent-frame bridge. Form actions and inline handlers are not trusted.
-- **Custom renderer:** run inside an existing Live Preview Review and use `@commentary-dev/forms-sdk` or the Forms SDK CDN. The nonce-bound, origin-aware bridge submits values to Commentary, which validates the current contract.
+- **Custom renderer:** run inside an existing Live Preview Review and use `@commentary-dev/sdk/forms` or the Forms SDK CDN. The nonce-bound, origin-aware bridge submits values to Commentary, which validates the current contract.
 
-Install the published Forms bridge package **0.1.0** in the preview app:
+Install the Commentary SDK in the preview app. Load the Forms bridge inside the renderer before submitting values.
 
 ```bash
-npm install @commentary-dev/forms-sdk@0.1.0
+npm install @commentary-dev/sdk@0.1.0
 ```
 
 Custom renderer example:
 
 ```js
+await import("@commentary-dev/sdk/forms");
 await window.CommentaryForms.submitForm({
   formId: "customer-intake",
   formVersionHash: "fnv1a32:...",

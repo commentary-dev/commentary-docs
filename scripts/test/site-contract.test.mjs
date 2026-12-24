@@ -29,10 +29,23 @@ test("publication is bounded, unique, and tied to a verified released app", () =
     else assert.ok(!f.publicPath.includes("/_releases/"));
   }
 });
-test("DOCS-002 packaged CLI guidance and help use the same released version", async () => {
+test("DOCS-002 packaged SDK and CLI guidance use the released installation commands", async () => {
   const cli = baseline.packages["@commentary-dev/cli"];
   assert.equal(manifest.packages["@commentary-dev/cli"], cli);
-  assert.equal(manifest.packages["@commentary-dev/agent-sdk"], baseline.packages["@commentary-dev/agent-sdk"]);
+  const sdk = baseline.packages['@commentary-dev/sdk'];
+  assert.match(sdk, /^\d+\.\d+\.\d+$/);
+  assert.equal(manifest.packages['@commentary-dev/sdk'], sdk);
+  assert.equal(manifest.packages['@commentary-dev/agent-sdk'], undefined);
+  const index = await fs.readFile(path.join(root, 'dist', manifest.files.find(item => item.publicPath === '/docs/build.md').path), 'utf8');
+  for (const entry of ['live-preview', 'forms', 'agent', 'review-component', 'tracker']) {
+    assert.ok(index.includes('@commentary-dev/sdk/' + entry), entry);
+  }
+  for (const guide of ['agent-sdk', 'live-preview-sdk', 'forms']) {
+    const page = manifest.files.find(entry => entry.publicPath === '/docs/build/' + guide + '.md');
+    assert.ok(page, guide);
+    const body = await fs.readFile(path.join(root, 'dist', page.path), 'utf8');
+    assert.ok(body.includes('npm install @commentary-dev/sdk@' + sdk), guide);
+  }
   for (const slug of ["build/cli", "build/cli-draft-reviews", "reference/cli"]) {
     const exportFile = manifest.files.find(file => file.publicPath === `/docs/${slug}.md`);
     assert.ok(exportFile, slug);

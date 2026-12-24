@@ -5,7 +5,7 @@ slug: use/trackers
 section: use
 contentType: guide
 published: true
-updated: 2026-12-09
+updated: 2026-12-24
 appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 12
 ---
@@ -63,6 +63,6 @@ display:
 
 Historical documents label hydrated records **Live tracker** because they are mutable and exclude them from document acceptance. If these records belong in an exact approval target, export a bounded inert snapshot and publish it in an immutable revision.
 
-For hosted or external custom rendering, see [Tracker renderer boundaries](../build/tracker-renderers.md). The Tracker SDK does not have a published npm package; do not add it as an install dependency.
+For hosted or external custom rendering, see [Tracker renderer boundaries](../build/tracker-renderers.md). Custom renderers use `@commentary-dev/sdk/tracker` from the Commentary SDK.
 
 Portable fixtures: [checklist JSON](../examples/checklist.json) and [checklist YAML](../examples/checklist.yaml). See [the workflow for preserving human acceptance](../workflows/project-tracker-acceptance.md) and [API reference](../reference/api.md).

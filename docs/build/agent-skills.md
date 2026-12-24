@@ -80,4 +80,4 @@ Use [Workspace Discovery](skills/commentary-workspace.md) to find work your agen
 
 Skills use the CLI, HTTP API, or MCP as appropriate for the installed toolchain. Install and authorize those transports separately. Prefer short-lived, narrowly scoped credentials. Never give an agent authority to fabricate a human Decision, send a message without authorization, create Git commits or PRs, or claim verification without evidence.
 
-There is no published `@commentary-dev/agent-sdk` npm package. Use HTTP or MCP. No `COMMENTARY_TOKEN` is included in or stored by a skill. Configure credentials using the transport's own secure mechanism.
+For a TypeScript integration, install `@commentary-dev/sdk` and import `@commentary-dev/sdk/agent`. Skills can also use HTTP or MCP directly. No `COMMENTARY_TOKEN` is included in or stored by a skill. Configure credentials using the transport's own secure mechanism.

@@ -19,6 +19,7 @@ Use the transport that matches your environment. The CLI sends local file conten
 - [HTTP API overview](reference/api.md)
 - [MCP clients](build/mcp.md)
 - [Decision, Knowledge, and Conversations integration](build/decision-knowledge.md)
+- [TypeScript agent client](build/agent-sdk.md)
 - [Reliable agent communication](build/agent-communication.md)
 - [Author guided Reviews](build/guided-reviews.md)
 - [Publish an isolated Review component](build/review-components.md)
@@ -38,3 +39,16 @@ Use the transport that matches your environment. The CLI sends local file conten
 
 Create credentials deliberately, use the smallest scope and target, and pass literal content rather than a local path or arbitrary URL. API and MCP data does not grant provider permission or human decision authority. Read the exact operation schema before writing; conditional versions and idempotency keys are part of several mutation contracts.
 
+## Choose an SDK import
+
+Install `@commentary-dev/sdk` once. Choose the entry point that runs in your environment.
+
+| What you want to do | Import |
+| --- | --- |
+| Let reviewers select elements in a running app | `@commentary-dev/sdk/live-preview` |
+| Submit a custom form from a preview | `@commentary-dev/sdk/forms` |
+| Read feedback or call the HTTP API from an agent | `@commentary-dev/sdk/agent` |
+| Connect an isolated Review component | `@commentary-dev/sdk/review-component` |
+| Render a custom Tracker view | `@commentary-dev/sdk/tracker` |
+
+Load the two browser bridges only inside the page that needs them. Bundle isolated renderers with their client. Keep agent credentials on the server.

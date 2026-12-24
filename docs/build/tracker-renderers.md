@@ -5,7 +5,7 @@ slug: build/tracker-renderers
 section: build
 contentType: guide
 published: true
-updated: 2026-10-25
+updated: 2026-12-24
 appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 ---
 
@@ -37,6 +37,6 @@ Hosted renderers cannot use `eval`, service workers, WASM, or customer API calls
 
 External renderer declarations require one exact approved HTTPS origin. Wildcards, arbitrary proxying, and private host access are rejected. A declaration digest identifies configuration but cannot guarantee that remote bytes stay immutable. In a hybrid Renderer, source/package/Tracker access remain separate checks.
 
-The `@commentary-dev/tracker-sdk` package is not published to npm or CDN; do not add a package install or rely on a source-only SDK candidate. Use supported declarative embeds and the currently documented registration flow. If configuration or handshake fails, return to the native view, reload capabilities, and request only the missing explicit permission. Never send a host bearer token to the renderer.
+Install `@commentary-dev/sdk` and bundle `createTrackerClient` from `@commentary-dev/sdk/tracker` into the renderer. Connect inside an approved mount and check the capabilities it grants before reading records. If configuration or handshake fails, return to the native view, reload capabilities, and request only the missing explicit permission. Never send a host bearer token to the renderer.
 
 Hosted/custom renderer and hosting features are Pro preview during the no-billing phase. See [Tracker usage](../use/trackers.md), [Projects and Tracker automation](projects-trackers.md), and [exact acceptance](../workflows/request-exact-acceptance.md).

@@ -67,10 +67,10 @@ The declaration references one immutable publication. Publishing a renderer upda
 
 ## Connect to the native workspace
 
-The `@commentary-dev/review-component-sdk` npm publication is pending. The following bridge example applies when you already have an authorized copy of the SDK locally. Bundle the framework-neutral SDK with the component. Keep the emitted module, for example `review-component-sdk.js`, beside the entry file so the isolated renderer can load it without external network access. Use the connection methods only when their declared operation is available.
+Install `@commentary-dev/sdk` and bundle `@commentary-dev/sdk/review-component` with the component. Keep the emitted module, for example `review-component-sdk.js`, beside the entry file so the isolated renderer can load it without external network access. Use the connection methods only when their declared operation is available.
 
 ```js
-import { connectReviewComponent } from './review-component-sdk.js';
+import { connectReviewComponent } from '@commentary-dev/sdk/review-component';
 const client = await connectReviewComponent();
 const context = await client.readContext();
 document.querySelector('h1').textContent = context.component;

@@ -20,10 +20,10 @@ Embeds label mutable data **Live tracker**, including in historical documents. H
 
 ## Framework-neutral SDK
 
-Tracker SDK 0.1.0 is an ESM/browser build candidate under @commentary-dev/tracker-sdk. It has not been attested as published to npm/CDN. Build or install a reviewed release artifact before using this import inside an approved mount:
+Install `@commentary-dev/sdk` and bundle the Tracker client with your renderer. Initialize it inside an approved mount:
 
 ~~~js
-import { createTrackerClient } from "@commentary-dev/tracker-sdk";
+import { createTrackerClient } from "@commentary-dev/sdk/tracker";
 const tracker = createTrackerClient({ parentOrigin: "https://commentary.example" });
 await tracker.ready;
 const { data: page } = await tracker.queryRecords({ query: { limit: 25 } });

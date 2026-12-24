@@ -5,18 +5,18 @@ slug: build/live-preview-sdk
 section: build
 contentType: guide
 published: true
-updated: 2026-12-07
+updated: 2026-12-24
 appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
 order: 5
 ---
 
 
-The published browser package is `@commentary-dev/review-sdk` version **0.3.4**. It is a browser and DOM integration for an app you own; load it only in a review or preview build. It supports selected-element comments when running inside an authorized Live Preview Review.
+Use `@commentary-dev/sdk/live-preview` for the browser bridge. It is a browser and DOM integration for an app you own; load it only in a review or preview build. It supports selected-element comments when running inside an authorized Live Preview Review.
 
 ## Install and initialize
 
 ```bash
-npm install @commentary-dev/review-sdk@0.3.4
+npm install @commentary-dev/sdk@0.1.0
 ```
 
 Set the parent origin before loading the SDK. Include only origins you intend to trust:
@@ -27,7 +27,7 @@ if (import.meta.env.VITE_COMMENTARY_REVIEW === "true") {
   window.__COMMENTARY_PARENT_ORIGINS__ = ["https://commentary.dev"];
   window.__COMMENTARY_COMMIT_SHA__ = import.meta.env.VITE_COMMIT_SHA;
   window.__COMMENTARY_BUILD_ID__ = import.meta.env.VITE_BUILD_ID;
-  await import("@commentary-dev/review-sdk");
+  await import("@commentary-dev/sdk/live-preview");
 }
 ```
 
@@ -49,4 +49,4 @@ The SDK uses a strict `postMessage` bridge. Commentary does not inspect `iframe.
 
 When the SDK is unavailable, use screenshot feedback for a framed preview. It records only the explicitly selected cropped region and cannot recover DOM selectors. Localhost is loaded directly in the reviewer browser and cannot be shared as a working target.
 
-**Package availability:** `@commentary-dev/agent-sdk` does not have a published npm package. Do not use `npm install` for it. Use the public HTTP API and MCP contracts instead. See [the Live Preview workflow](../workflows/review-a-live-preview.md).
+For server integrations, import the agent client from `@commentary-dev/sdk/agent`. See [the Live Preview workflow](../workflows/review-a-live-preview.md).

@@ -31,6 +31,20 @@
       "updated": "2026-12-20"
     },
     {
+      "path": "docs/build/agent-sdk.md",
+      "slug": "build/agent-sdk",
+      "section": "build",
+      "contentType": "guide",
+      "title": "Agent SDK",
+      "description": "Connect a TypeScript agent to the authorized Commentary HTTP API, follow feedback, and use exact conditional writes.",
+      "published": true,
+      "appBaselineSha": "17463bd5326b46af7b6c83c2b76f99fb6f406300",
+      "sourceDocs": [
+        "docs/agent-sdk.md"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
       "path": "docs/build/agent-skills.md",
       "slug": "build/agent-skills",
       "section": "build",
@@ -114,7 +128,7 @@
       "sourceDocs": [
         "docs/commentary-forms.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/guided-reviews.md",
@@ -142,7 +156,7 @@
       "sourceDocs": [
         "docs/web-app-reviews.md"
       ],
-      "updated": "2026-12-07"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/mcp.md",
@@ -624,7 +638,7 @@
       "sourceDocs": [
         "docs/tracker-renderers.md"
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/build/webhooks.md",
@@ -1253,7 +1267,7 @@
         "docs/tracker-renderers.md",
         "docs/trackers.md"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-24"
     },
     {
       "path": "docs/use/workspace.md",

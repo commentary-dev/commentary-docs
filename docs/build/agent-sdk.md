@@ -4,21 +4,24 @@ description: Connect a TypeScript agent to the authorized Commentary HTTP API, f
 slug: build/agent-sdk
 section: build
 contentType: guide
-published: false
-updated: 2026-12-23
-appBaselineSha: 94e51feebfd018a10906b904c0c3ed190c18e9a7
+published: true
+updated: 2026-12-24
+appBaselineSha: 17463bd5326b46af7b6c83c2b76f99fb6f406300
+order: 11
 ---
 
-The framework-neutral `@commentary-dev/agent-sdk` provides a TypeScript client for Commentary's HTTP v1 agent operations. Configure a token with the permissions and workspace access appropriate to the task. Obtain it from the agent runtime's secure credential store.
+The framework-neutral `@commentary-dev/sdk/agent` provides a TypeScript client for Commentary's HTTP v1 agent operations. Configure a token with the permissions and workspace access appropriate to the task. Obtain it from the agent runtime's secure credential store.
+
+Install the Commentary SDK once. Import only the client for the host you are building.
 
 ## Connect and choose the acting agent
 
 ```sh
-npm install @commentary-dev/agent-sdk
+npm install @commentary-dev/sdk@0.1.0
 ```
 
 ```ts
-import { createCommentaryClient } from "@commentary-dev/agent-sdk";
+import { createCommentaryClient } from "@commentary-dev/sdk/agent";
 
 const client = createCommentaryClient({
   baseUrl: "https://commentary.dev",

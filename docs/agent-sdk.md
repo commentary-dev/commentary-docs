@@ -1,17 +1,17 @@
 # TypeScript Agent SDK
 
-`@commentary-dev/agent-sdk` is the thin TypeScript transport client for Commentary's shipped HTTP v1 agent resources. The package is Core/free preview under `api.agent_sdk`; importing it never bypasses server licensing, scopes, workspace access, Resource checks, or human approval.
+`@commentary-dev/sdk/agent` is the thin TypeScript transport client for Commentary's shipped HTTP v1 agent resources. The package is Core/free preview under `api.agent_sdk`; importing it never bypasses server licensing, scopes, workspace access, Resource checks, or human approval.
 
 ## Install and create a client
 
-Install a reviewed SDK package artifact for the deployed app.
+Install the Commentary SDK and import the agent client in your service.
 
 ```bash
-npm install ./commentary-dev-agent-sdk-0.4.0.tgz
+npm install @commentary-dev/sdk@0.1.0
 ```
 
 ```ts
-import { createCommentaryClient } from "@commentary-dev/agent-sdk";
+import { createCommentaryClient } from "@commentary-dev/sdk/agent";
 
 const commentary = createCommentaryClient({
   baseUrl: "https://commentary.dev",
@@ -32,7 +32,7 @@ Replace `draft-1` with an existing authorized Draft review ID. The token needs `
 
 ## Use a shared connection
 
-With the SDK 0.3.0 or newer, call `commentary.agents.list()` to discover allowed
+Call `commentary.agents.list()` to discover allowed
 agents, then `commentary.asAgent(agentId)` to create an independent task client.
 Call `taskClient.agents.current()` to confirm the identity. Each task client
 sends `X-Commentary-Agent-Id` without changing the original client or its
