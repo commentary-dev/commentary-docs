@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { load } from "cheerio";
+import { parse, serialize, elements, attr, setAttr, hasToken, insertHtml } from "./html-document.mjs";
 import * as pagefind from "pagefind";
 import {
   root,
@@ -51,43 +51,46 @@ for (const file of await walk(dist)) {
         : relative.replace(/\.html$/, "").replace(/\/index$/, "");
     const article = articles.find((a) => a.slug === slug);
     if (article) {
-      const $ = load(text);
-      $(".sl-markdown-content img").each((index, element) => {
-        const img = $(element);
+      const document = parse(text);
+      const all = elements(document);
+      const content = all.filter(element => hasToken(element, "class", "sl-markdown-content"));
+      const images = content.flatMap(element => elements(element, "img"));
+      const head = all.find(element => element.tagName === "head");
+      for (const [index, img] of images.entries()) {
         const optimized = Object.values(optimizedImages).find(
-          image => img.attr("src") === `${assetPrefix}/${image.path}`,
+          image => attr(img, "src") === `${assetPrefix}/${image.path}`,
         );
-        if (optimized) img.attr({ width: optimized.width, height: optimized.height });
-        img.attr({ loading: index === 0 ? "eager" : "lazy", decoding: "async" });
-        if (index === 0) img.attr("fetchpriority", "high");
-      });
-      $("a[href]").each((_, element) => {
-        const href = $(element).attr("href");
+        if (optimized) {
+          setAttr(img, "width", optimized.width);
+          setAttr(img, "height", optimized.height);
+        }
+        setAttr(img, "loading", index === 0 ? "eager" : "lazy");
+        setAttr(img, "decoding", "async");
+        if (index === 0) setAttr(img, "fetchpriority", "high");
+      }
+      for (const element of all.filter(element => element.tagName === "a")) {
+        const href = attr(element, "href");
         if (href?.startsWith("/docs/"))
-          $(element).attr(
+          setAttr(element,
             "href",
             href
               .replace("/docs/docs/", "/docs/")
               .replace(/\/index\.html(?=#|$)/, "")
               .replace(/\.html(?=#|$)/, ""),
           );
-      });
-      $('link[rel="sitemap"]').attr("href", "/docs/sitemap.xml");
-      $('link[rel~="icon"]').each((_, element) => {
-        const href = $(element).attr("href");
-        if (href?.startsWith("/docs/"))
-          $(element).attr("href", href.replace("/docs/", `${assetPrefix}/`));
-      });
+      }
       const canonical = `${origin}/docs${slug ? `/${slug}` : ""}`;
-      $('link[rel="canonical"]').attr("href", canonical);
-      $('[property="og:url"]').attr("content", canonical);
-      $("main").attr("data-pagefind-filter", `section:${article.section}`);
-      $(".sl-markdown-content")
-        .first()
-        .attr("data-pagefind-filter", `type:${article.contentType}`);
-      $(".sl-markdown-content")
-        .first()
-        .attr(
+      for (const element of all.filter(element => element.tagName === "link")) {
+        if (attr(element, "rel") === "sitemap") setAttr(element, "href", "/docs/sitemap.xml");
+        if (attr(element, "rel") === "canonical") setAttr(element, "href", canonical);
+        const href = attr(element, "href");
+        if (hasToken(element, "rel", "icon") && href?.startsWith("/docs/"))
+          setAttr(element, "href", href.replace("/docs/", `${assetPrefix}/`));
+      }
+      for (const element of all.filter(element => attr(element, "property") === "og:url")) setAttr(element, "content", canonical);
+      for (const element of all.filter(element => element.tagName === "main")) setAttr(element, "data-pagefind-filter", `section:${article.section}`);
+      setAttr(content[0], "data-pagefind-filter", `type:${article.contentType}`);
+      setAttr(content[0],
           "data-pagefind-weight",
           article.slug.startsWith("reference/schemas/")
             ? "0.3"
@@ -104,16 +107,15 @@ for (const file of await walk(dist)) {
         dateModified: article.updated,
         publisher: { "@type": "Organization", name: "Commentary", url: origin },
       };
-      $("head").append(
+      insertHtml(head,
         `<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>`,
       );
-      $("head").append(
+      insertHtml(head,
         `<link rel="alternate" type="text/markdown" href="${canonical}${slug ? ".md" : "/index.md"}">`,
       );
-      $(".sl-markdown-content")
-        .first()
-        .prepend(
+      insertHtml(content[0],
           `<div class="docs-page-tools" data-pagefind-ignore><a href="/docs/${slug || "index"}.md">Read as Markdown</a></div>`,
+          true,
         );
       if (slug) {
         const section = articles.find((a) => a.slug === article.section);
@@ -129,16 +131,15 @@ for (const file of await walk(dist)) {
             : []),
           { name: article.title, item: canonical },
         ];
-        $(".content-panel")
-          .first()
-          .prepend(
+        insertHtml(all.find(element => hasToken(element, "class", "content-panel")),
             `<nav aria-label="Breadcrumb" class="docs-breadcrumb" data-pagefind-ignore>${crumbs.map((c, i) => (i === crumbs.length - 1 ? `<span aria-current="page">${xml(c.name)}</span>` : `<a href="${new URL(c.item).pathname}">${xml(c.name)}</a>`)).join('<span aria-hidden="true"> / </span>')}</nav>`,
+            true,
           );
-        $("head").append(
+        insertHtml(head,
           `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })) }).replaceAll("<", "\\u003c")}</script>`,
         );
       }
-      text = $.html();
+      text = serialize(document);
     }
   }
   await fs.writeFile(file, text);

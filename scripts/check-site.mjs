@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { load } from "cheerio";
+import { parse, elements, attr, textContent } from "./html-document.mjs";
 import { root, readJson, sha256 } from "./site-lib.mjs";
 const manifest = await readJson(path.join(root, ".generated/manifest.json"));
 const files = new Map(manifest.files.map((f) => [f.publicPath, f]));
@@ -11,36 +11,33 @@ for (const file of manifest.files) {
   if (bytes.length !== file.sizeBytes || sha256(bytes) !== file.sha256)
     failures.push(`Checksum mismatch: ${file.path}`);
   if (file.kind === "page") {
-    const $ = load(bytes.toString());
+    const document = parse(bytes.toString());
+    const all = elements(document);
     anchors.set(
       file.publicPath,
       new Set(
-        $("[id]")
-          .map((_, e) => $(e).attr("id"))
-          .get(),
+        all.map(element => attr(element, "id")).filter(id => id !== undefined),
       ),
     );
-    if ($("h1").length !== 1)
+    if (all.filter(element => element.tagName === "h1").length !== 1)
       failures.push(`Expected one H1: ${file.publicPath}`);
-    if (!$('meta[name="description"]').attr("content"))
+    if (!attr(all.find(element => element.tagName === "meta" && attr(element, "name") === "description"), "content"))
       failures.push(`Missing description: ${file.publicPath}`);
     if (
-      $('link[rel="canonical"]').attr("href") !==
+      attr(all.find(element => element.tagName === "link" && attr(element, "rel") === "canonical"), "href") !==
       `https://commentary.dev${file.publicPath}`
     )
       failures.push(`Wrong canonical: ${file.publicPath}`);
-    if (!$("main").text().trim())
+    if (!textContent(all.find(element => element.tagName === "main")).trim())
       failures.push(`Empty article: ${file.publicPath}`);
-    if ($('meta[name="robots"]').attr("content")?.includes("noindex"))
+    if (attr(all.find(element => element.tagName === "meta" && attr(element, "name") === "robots"), "content")?.includes("noindex"))
       failures.push(`Public page is noindex: ${file.publicPath}`);
   }
 }
 for (const file of manifest.files.filter((f) => f.kind === "page")) {
-  const $ = load(await fs.readFile(path.join(root, "dist", file.path), "utf8"));
-  for (const element of $(
-    "a[href],img[src],script[src],link[href]",
-  ).toArray()) {
-    const raw = $(element).attr(
+  const document = parse(await fs.readFile(path.join(root, "dist", file.path), "utf8"));
+  for (const element of elements(document).filter(element => ["a", "img", "script", "link"].includes(element.tagName))) {
+    const raw = attr(element,
       element.tagName === "a" || element.tagName === "link" ? "href" : "src",
     );
     if (!raw || /^(mailto:|data:|javascript:|tel:)/.test(raw)) continue;
